@@ -1,0 +1,74 @@
+/* 타이틀 시퀀스 — 소개 페이지에서만. 전체화면으로 재생되고, 스크롤을 내리면 박스가 줄며 위로 사라진다.
+   글자 크기 상한은 가장 긴 문구(WAY IN UNIVERSITY, 약 11em)가 화면 안에 들어오는 값이다(nowrap이라 줄바꿈이 없다). */
+.wrap { position: relative; height: 200svh; }
+.sticky { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; overflow: clip; }
+
+/* 헤더 전환 지점: WIU가 헤더에 닿는 높이에 둔다(시퀀스 화면의 절반쯤). */
+.trigger { position: absolute; top: 52svh; left: 0; width: 1px; height: 1px; }
+
+.box {
+  position: relative; width: 100vw; height: 100svh;
+  display: grid; place-items: center; overflow: hidden;
+  background: #000000;   /* 첫 장면 색. 투명에서 넘어오며 깜빡이지 않게 미리 깔아 둔다 */
+  will-change: transform, opacity;
+}
+
+/* 0·1·2 — 한 단어씩(흰 글자). 가운데 기준으로 확대되도록 원점을 중앙에 둔다. */
+.solo {
+  position: absolute; color: #ffffff; font-weight: 800; line-height: 1; letter-spacing: -0.045em;
+  white-space: nowrap;
+  /* 확대는 글자 크기로 한다(--k 배율). 벡터로 다시 그려지므로 몇백 배를 키워도 깨지지 않는다.
+     will-change·backface-visibility처럼 레이어를 고정시키는 힌트는 일부러 넣지 않는다. */
+  font-size: calc(clamp(40px, 13vw, 210px) * var(--k, 1));
+  /* 카메라 이동: 목표점(--tx, --ty em)을 --p만큼 화면 가운데로 끌어온다.
+     em이라 글자가 커질수록 이동량도 같이 커져 목표점이 가운데에 붙어 있는다.
+     motion이 쓰는 transform과 부딪히지 않게 개별 translate 속성을 쓴다. */
+  translate: calc(var(--p, 0) * var(--tx, 0) * -1em) calc(var(--p, 0) * var(--ty, 0) * -1em);
+  transform-origin: 50% 50%;
+}
+
+/* 글자 하나하나를 마스크 상자에 담아 아래에서 올린다.
+   이 마스크가 없으면 아직 차례가 아닌 단어까지 그대로 보여서 글자가 겹친다.
+   · 세로로만 자른다. 자간이 음수라 글자 모양이 상자 오른쪽으로 삐져나오는데, 가로까지 자르면
+     y의 팔·W·a·t의 오른쪽 끝이 깎인다. overflow-y: clip은 hidden과 달리 x를 visible로 둘 수 있다.
+   · 위아래 여백: Pretendard는 line-height 1 상자에서 y 꼬리가 1.054em까지 내려온다.
+     아래 0.24em(꼬리 밑 여유 0.19em), 위 0.12em을 두고 같은 양의 음수 margin으로 자리를 되돌린다. */
+.word { display: flex; }
+.clip {
+  display: block;
+  overflow-x: visible; overflow-y: clip;
+  padding: 0.12em 0 0.24em; margin: -0.12em 0 -0.24em;
+}
+.glyph { display: block; white-space: pre; will-change: transform; }
+
+/* 3→4 — 화면 전체를 덮는 흰 면(모양 없이 색만 건너간다) */
+.white { position: absolute; inset: 0; background: #ffffff; z-index: 1; }
+
+/* 5~8 — 검은 원 + 단어 묶음 */
+.group {
+  position: absolute; z-index: 2; display: flex; align-items: center; gap: 0.26em;
+  color: #000000; font-weight: 800; line-height: 1; letter-spacing: -0.045em;
+  font-size: clamp(26px, 6.6vw, 104px); will-change: transform, opacity;
+}
+.dotWrap { display: inline-flex; align-items: center; flex: none; }
+.dot { border-radius: 50%; background: currentColor; flex: none; }
+.lines { display: flex; gap: 0; }
+.lineWord { display: flex; align-items: baseline; white-space: nowrap; }
+
+/* 단어 마스크: 세로로만 자른다. 가로까지 자르면 음수 자간 때문에 W·I·U 오른쪽이 깎인다.
+   overflow-y: clip은 hidden과 달리 반대 축(x)을 visible로 둘 수 있다. */
+.lineMask {
+  position: relative; display: block;
+  overflow-x: visible; overflow-y: clip;
+  padding: 0.12em 0 0.24em; margin: -0.12em 0 -0.24em;   /* 위 .clip과 같은 여백 */
+}
+.lineRise { display: flex; align-items: baseline; will-change: transform; }
+.ch { display: inline-block; white-space: pre; flex: none; }
+/* 접히는 동안에만 자른다. 평소에 걸어 두면 음수 자간 때문에 글자 오른쪽이 깎인다. */
+.chClip { overflow: hidden; }
+.gap { display: inline-block; flex: none; }
+
+/* 동작 줄이기: 스크롤 구간 없이 한 화면만 쓴다(마지막 장면 WIU가 보인다). */
+@media (prefers-reduced-motion: reduce) {
+  .wrap { height: 100svh; }
+}

@@ -1,0 +1,54 @@
+/* 소개 페이지 'What is WIU?'. 밴드마다 한 가지 움직임만 보여 준다. */
+.wrap { padding: clamp(40px, 7vw, 96px) 0; }
+
+/* 섹션 머리 */
+.head {
+  max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) clamp(8px, 1.5vw, 18px);
+  font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+}
+
+/* 움직이는 낱글자는 화면에만 보이고, 읽기·복사는 아래 문장으로 한다 */
+.srOnly {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.row { display: flex; flex-wrap: wrap; }
+.band {
+  max-width: var(--max); margin: 0 auto; padding: clamp(36px, 6vw, 84px) var(--gutter);
+  border-bottom: 1px solid var(--divider);
+}
+.band:last-child { border-bottom: 0; }
+
+/* 공통 표시 타이포 */
+.rise, .focus, .wipeGhost, .wipeFill, .count {
+  font-size: clamp(30px, 6vw, 82px); font-weight: 800; line-height: 1.05;
+  letter-spacing: var(--ls-tight); color: var(--ink); margin: 0;
+}
+
+/* ① 글자가 아래에서 차례로 */
+.rise { position: relative; }
+.clip { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.glyph { display: block; white-space: pre; will-change: transform; }
+
+/* ② 단어마다 초점 */
+.focus { position: relative; }
+.focus .row { gap: 0 0.28em; }
+.focusWord { display: inline-block; will-change: filter, transform, opacity; }
+
+/* ③ 줄이 좌 → 우로 */
+.wipeBox { position: relative; }
+.wipeGhost { color: var(--divider-strong); }
+.wipeFill { position: absolute; inset: 0; color: var(--ink); will-change: clip-path; }
+.wipeBar { position: absolute; top: -4%; bottom: -4%; width: 3px; background: var(--accent); border-radius: 3px; }
+
+/* ④ 숫자 롤 */
+.count { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.22em; }
+.countNum { display: flex; color: var(--accent); font-variant-numeric: tabular-nums; }
+.digitClip { display: block; overflow: hidden; height: 1em; }
+.digitCol { display: block; will-change: transform; }
+.digitCol span { display: block; height: 1em; line-height: 1; }
+.countTail { font-size: clamp(15px, 2vw, 26px); font-weight: 700; color: var(--ink-2); letter-spacing: var(--ls-narrow); }
+
+@media (max-width: 560px) {
+  .rise, .focus, .wipeGhost, .wipeFill, .count { font-size: clamp(26px, 8vw, 44px); }
+}

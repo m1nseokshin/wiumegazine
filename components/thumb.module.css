@@ -1,0 +1,29 @@
+/* 키 이미지 타일. 사진이 없는 게시물은 엠블럼을 나란히 놓아 '무엇에 관한 기사인지' 한눈에 보이게 한다. */
+.thumb {
+  position: relative; display: block; flex: none; overflow: hidden;
+  border-radius: 10px; background: var(--paper-contents);
+  border: 1px solid var(--divider);
+}
+.img { width: 100%; height: 100%; object-fit: cover; }
+.blank { background: var(--paper-contents); }
+
+/* 시리즈별 옅은 바탕 */
+.thumb[data-series='top10'] { background: linear-gradient(135deg, var(--accent-weak), var(--paper-contents)); }
+.thumb[data-series='versus'] { background: linear-gradient(135deg, var(--paper-contents), var(--accent-weak)); }
+.thumb[data-series='tier'] { background: linear-gradient(160deg, var(--accent-weak), var(--paper-contents)); }
+.thumb[data-series='issue'] { background: var(--paper-contents); }
+
+.marks { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; }
+.mark { flex: none; }
+
+/* 크기 — 모두 가로형(약 16:10) */
+.sm { width: 76px; height: 50px; border-radius: 8px; }
+.sm .marks { gap: 4px; padding: 6px; }
+.md { width: 100%; aspect-ratio: 16 / 10; }
+.lg { width: 100%; aspect-ratio: 24 / 9; border-radius: 14px; }
+.lg .marks { gap: 28px; padding: 20px; }
+
+@media (max-width: 560px) {
+  .sm { width: 64px; height: 44px; }
+  .lg .marks { gap: 10px; }
+}

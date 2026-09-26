@@ -1,0 +1,25 @@
+# 의존성·빌드 산출물
+node_modules
+.next
+out
+wiu-magazine-site
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# 비밀정보·로컬 설정
+.env
+.env.*
+!.env.example
+
+# 운영체제·편집기
+.DS_Store
+.vscode
+.idea
+*.log
+
+# 대학 사진: 출처·라이선스가 확인되지 않은 파일(한국대학신문 등)이 섞여 있어 저장소에 올리지 않는다.
+# 파이프라인(../brand/assets/photos)에서 sync로 복사한다. 새로 쓰는 사진은 출처를 적어 public/media/에 둔다.
+public/photos
+
+# content/*.json, public/marks, public/fonts는 올린다.
+# 원래 파이프라인(../runs, ../brand)이 만드는 파일이지만, 없어도 이 저장소만으로 빌드되게 한다.

@@ -1,0 +1,140 @@
+/* 입시캘린더 — 위에 달력(월 격자), 아래에 전체 일정과 대학별 모집군. */
+.page { padding: clamp(40px, 7vw, 96px) var(--gutter) clamp(72px, 12vw, 160px); }
+
+.head { max-width: 720px; }
+.title { margin-top: 14px; font-size: clamp(30px, 5vw, 60px); font-weight: 800; letter-spacing: var(--ls-tight); line-height: 1.1; }
+.lead { margin-top: 16px; font-size: 16px; line-height: 1.7; color: var(--ink-2); }
+
+/* ── 달력 ─────────────────────────────────────────────── */
+.calBox { margin-top: clamp(28px, 4vw, 52px); }
+.calHead { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+.month { font-size: clamp(20px, 2.6vw, 30px); font-weight: 800; letter-spacing: var(--ls-tight); }
+.nav { display: flex; gap: 6px; }
+.nav button {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--divider-strong);
+  font-size: 15px; font-weight: 700; color: var(--ink); transition: background .2s, opacity .2s;
+}
+.nav button:hover:not(:disabled) { background: var(--paper-contents); }
+.nav button:disabled { opacity: .3; cursor: default; }
+
+.grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.wd { padding: 12px 6px; font-size: 12px; font-weight: 800; color: var(--ink-low); text-align: center; letter-spacing: .04em; }
+.wd[data-end] { color: var(--ink-2); }
+
+.blank { min-height: clamp(76px, 9vw, 116px); border-top: 1px solid var(--divider); }
+.day {
+  position: relative; min-height: clamp(76px, 9vw, 116px); padding: 8px; text-align: left;
+  border-top: 1px solid var(--divider); display: flex; flex-direction: column; gap: 4px;
+  transition: background .18s;
+}
+.day:hover { background: var(--paper-contents); }
+.dayNo { font-size: 13px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.day[data-end] .dayNo { color: var(--ink-low); }
+
+/* 일정이 있는 날 */
+.hasEv { background: color-mix(in srgb, var(--accent-weak) 70%, transparent); }
+.hasEv .dayNo { color: var(--ink); }
+.dayDot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-3); }
+.dayEv {
+  font-size: 12px; font-weight: 700; line-height: 1.3; color: var(--accent);
+  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+}
+.hasBig { background: var(--accent-weak); }
+.hasBig .dayEv { color: var(--accent); }
+.hasBig .dayNo { font-weight: 800; }
+
+/* 오늘: 날짜에 파란 원을 씌운다 */
+.isToday .dayNo {
+  background: var(--accent); color: #fff; font-weight: 800;
+  width: 1.85em; height: 1.85em; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin: -2px 0 0 -3px;
+}
+.isSel { box-shadow: inset 0 0 0 2px var(--accent); }
+
+/* 공휴일: 날짜를 붉게, 이름을 작게 */
+.isHoliday .dayNo { color: #d92d20; }
+.isHoliday.isToday .dayNo { color: #fff; }
+.dayHol { font-size: 11px; font-weight: 700; line-height: 1.25; color: #d92d20; }
+:global(:root[data-theme='dark']) .isHoliday .dayNo,
+:global(:root[data-theme='dark']) .dayHol { color: #ff7b72; }
+:global(:root[data-theme='dark']) .isHoliday.isToday .dayNo { color: #fff; }
+.pickedHol { margin-left: 8px; font-size: 12px; font-weight: 800; color: #d92d20; }
+:global(:root[data-theme='dark']) .pickedHol { color: #ff7b72; }
+
+/* 고른 날 */
+.picked { margin-top: 18px; padding: 18px; border: 1px solid var(--divider); border-radius: var(--radius); background: var(--paper-contents); }
+.picked > b { font-size: 14px; font-weight: 800; }
+.picked ul { list-style: none; margin-top: 10px; display: grid; gap: 10px; }
+.picked li { display: grid; gap: 3px; }
+.picked strong { font-size: 17px; font-weight: 800; }
+.picked span { font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.picked p { margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+
+/* ── 전체 일정(보조) ──────────────────────────────────── */
+.listSec { margin-top: clamp(52px, 8vw, 104px); }
+.list { list-style: none; margin-top: 12px; border-top: 1px solid var(--divider-strong); }
+.row {
+  display: grid; grid-template-columns: minmax(140px, 200px) minmax(0, 1fr); gap: clamp(14px, 2.4vw, 32px);
+  padding: clamp(16px, 2.2vw, 24px) 0; border-bottom: 1px solid var(--divider);
+}
+.when { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.when b { font-size: 15px; font-weight: 800; letter-spacing: var(--ls-narrow); font-variant-numeric: tabular-nums; }
+
+.what h3 { font-size: clamp(17px, 1.9vw, 21px); font-weight: 800; letter-spacing: var(--ls-narrow); line-height: 1.4; }
+.what p { margin-top: 6px; font-size: 14px; line-height: 1.6; color: var(--ink-2); max-width: 640px; }
+.src { margin-top: 10px; font-size: 12px; color: var(--ink-low); }
+.src a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+
+.isBig .what h3 { color: var(--accent); }
+.isPast { opacity: .5; }
+.isNext { background: var(--paper-contents); box-shadow: inset 3px 0 0 var(--accent); }
+.isNext .when, .isNext .what { padding-left: 14px; }
+
+.badgeNow, .badgeNext, .badgePast { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; letter-spacing: .04em; }
+.badgeNow { background: var(--accent); color: #fff; }
+.badgeNext { background: var(--accent-weak); color: var(--accent); }
+.badgePast { border: 1px solid var(--divider-strong); color: var(--ink-low); }
+
+/* ── 대학별 정시 모집군 ───────────────────────────────── */
+.groups { margin-top: clamp(48px, 7vw, 96px); padding-top: clamp(24px, 4vw, 40px); border-top: 2px solid var(--ink); }
+.groupsH { margin-top: 10px; font-size: clamp(22px, 3vw, 34px); font-weight: 800; letter-spacing: var(--ls-tight); }
+.groupsP { margin-top: 12px; font-size: 15px; line-height: 1.7; color: var(--ink-2); max-width: 640px; }
+.gList { list-style: none; margin-top: clamp(16px, 2.6vw, 26px); }
+.gRow {
+  display: grid; grid-template-columns: 68px minmax(92px, 170px) minmax(0, 1fr) auto;
+  gap: 14px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--divider);
+}
+.gTag { font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--paper-contents); color: var(--ink-2); text-align: center; }
+.gTag[data-g='가군'] { background: var(--accent-weak); color: var(--accent); }
+.gUniv { font-size: 16px; font-weight: 800; letter-spacing: var(--ls-narrow); }
+.gField { font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.gLink { font-size: 13px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+.note { margin-top: clamp(40px, 6vw, 80px); padding: clamp(20px, 3vw, 32px); border: 1px solid var(--divider); border-radius: var(--radius); background: var(--paper-contents); }
+.note p { margin-top: 10px; font-size: 15px; line-height: 1.7; color: var(--ink-2); max-width: 680px; }
+.link { display: inline-block; margin-top: 16px; font-weight: 800; color: var(--accent); }
+
+@media (max-width: 700px) {
+  .day, .blank { min-height: 62px; }
+  .day { padding: 6px 5px; }
+  .dayEv, .dayHol { display: none; }
+  .dayDot { width: 5px; height: 5px; }
+  .hasBig .dayDot, .hasEv .dayDot { background: var(--accent); }
+  .row { grid-template-columns: 1fr; gap: 8px; }
+  .gRow { grid-template-columns: 60px minmax(0, 1fr); row-gap: 4px; }
+  .gField, .gLink { grid-column: 2; }
+  .gLink { justify-self: start; }
+}
+
+/* 대학별 일정(데이터가 있을 때만 보인다) */
+.univ { margin-top: clamp(48px, 7vw, 96px); padding-top: clamp(24px, 4vw, 40px); border-top: 2px solid var(--ink); }
+.uList { list-style: none; margin-top: clamp(16px, 2.6vw, 26px); display: grid; gap: clamp(16px, 2.4vw, 26px); }
+.uRow { padding: clamp(16px, 2.2vw, 22px); border: 1px solid var(--divider); border-radius: var(--radius); }
+.uName { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; letter-spacing: var(--ls-narrow); }
+.uGroup { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--accent-weak); color: var(--accent); }
+.uItems { list-style: none; margin-top: 12px; display: grid; gap: 6px; }
+.uItems li { display: grid; grid-template-columns: minmax(130px, 190px) minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.uItems b { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.uItems span { font-size: 14px; color: var(--ink-2); }
+@media (max-width: 620px) { .uItems li { grid-template-columns: 1fr; gap: 2px; } }
