@@ -141,16 +141,46 @@ function Head({ no, kicker, title, lead }: { no: string; kicker: string; title: 
   );
 }
 
-/* ── 01 조형의 원리: 글자 위에 올리면 조각으로 바뀐다 ──────────── */
+/* ── 00 WIU: 매거진 소개 ──────────────────────────── */
+function About() {
+  const values = [
+    { k: '정확하게', p: '숫자는 출처와 함께 적어요. 확인하지 못한 이야기는 쓰지 않아요. 불안한 시기일수록 믿을 수 있는 한 줄이 필요하니까요.' },
+    { k: '다정하게', p: '겁주지 않아요. 같은 길을 먼저 걸어 본 선배가 옆자리에서 말해 주듯, 쉬운 말로 천천히 풀어요.' },
+    { k: '대담하게', p: '모두가 궁금해하지만 누구도 정리하지 않은 것을 먼저 꺼내요. 티어, 라이벌, 순위처럼 말하기 조심스러운 주제도 피하지 않아요.' }
+  ];
+  return (
+    <section id="about" className={s.section}>
+      <Head no="00" kicker="WIU 매거진" title={'대학으로 가는 길을\n함께 걷는 매거진'} />
+      <FillText text="입시 정보는 넘치는데, 정작 길은 잘 보이지 않아요. 경쟁률과 입결은 여기저기 흩어져 있고, 누구 말을 믿어야 할지 모르겠어요. WIU는 그 숫자들을 1차 출처에서 모아 한 장의 이야기로 엮어요. 대학 앞에서 망설이는 사람이 자기 길을 스스로 고를 수 있도록요." />
+      <div className={s.nameBlock}>
+        <Reveal className={s.nameRow}><b>W</b><span>ay</span><em>길</em></Reveal>
+        <Reveal className={s.nameRow} delay={0.06}><b>I</b><span>n</span><em>들어섬</em></Reveal>
+        <Reveal className={s.nameRow} delay={0.12}><b>U</b><span>niversity</span><em>대학</em></Reveal>
+        <Reveal delay={0.18}><p className={s.nameNote}>WIU는 Way In University, 대학으로 들어가는 길이라는 뜻이에요. 길을 찾고, 그 길에 들어서고, 마침내 대학에 닿는 세 장면을 이름에 담았어요.</p></Reveal>
+      </div>
+      <div className={s.values}>
+        {values.map((v, i) => (
+          <Reveal key={v.k} delay={i * 0.08} className={s.value}>
+            <span className={s.valueNo}>{String(i + 1).padStart(2, '0')}</span>
+            <h3>{v.k}</h3>
+            <p>{v.p}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ── 01 왜 이 조형인가: 글자 위에 올리면 조각으로 바뀐다 ──────────── */
 function Origin() {
   const items: { ch: string; kinds: Kind[]; name: string; desc: string }[] = [
-    { ch: 'w', kinds: ['tri', 'tri'], name: 'V · 길', desc: 'w의 두 골짜기. 아래로 모이는 삼각형은 방향과 길을 뜻해요.' },
-    { ch: 'i', kinds: ['dot', 'stem'], name: '점 · 사람', desc: 'i의 점은 사람, 기둥은 서 있는 자리. 콘텐츠의 주인공은 학생이에요.' },
-    { ch: 'u', kinds: ['cup'], name: '그릇 · 대학', desc: 'u의 그릇은 사람을 담는 대학. 위가 열려 있어 누구나 들어갈 수 있어요.' }
+    { ch: 'w', kinds: ['tri', 'tri'], name: '▼ 길', desc: 'w에는 골짜기가 둘 있어요. 여러 갈래의 고민이 아래로 모여 결국 한 방향을 고르는 순간과 닮았어요. 꼭짓점이 아래를 향하는 건, 길은 결국 발로 딛고 걷는 것이라서예요.' },
+    { ch: 'i', kinds: ['dot', 'stem'], name: '● 사람', desc: 'i의 점은 사람의 머리, 기둥은 그 사람이 서 있는 자리예요. 우리 이야기의 주인공은 점수나 등급이 아니라 한 사람이에요. 그래서 모서리 없이 가장 온전한 도형인 원을 골랐어요.' },
+    { ch: 'u', kinds: ['cup'], name: '◡ 대학', desc: 'u는 위가 열린 그릇이에요. 대학은 사람을 걸러 내는 곳이기 전에 받아 주는 곳이어야 한다고 믿어요. 그래서 뚜껑도 문턱도 없이 열린 모양 그대로 두었어요.' }
   ];
   return (
     <section id="origin" className={s.section}>
-      <Head no="01" kicker="조형의 원리" title={'글자를 쪼개\n세 조각을 얻었어요'} lead="WIU는 Way In University의 머리글자예요. 글자에서 가장 단단한 부분만 남기니 삼각형, 원, 그릇이 남았어요. 카드에 손을 올려 보세요." />
+      <Head no="01" kicker="왜 이 조형인가" title={'글자를 쪼개 보니\n길이 보였어요'} lead="로고를 만들며 처음 한 일은 이름을 쪼개는 거였어요. w, i, u를 하나씩 뜯어보니 저마다 하나의 장면이 남았어요. 아래로 모이는 길, 그 길 위에 선 사람, 그리고 사람을 받아 주는 그릇. 입시라는 여정이 세 글자 안에 이미 들어 있었어요. 카드에 손을 올려 보세요." />
       <div className={s.origin}>
         {items.map((it, i) => (
           <Reveal key={it.ch} delay={i * 0.08} className={s.originCard}>
@@ -167,6 +197,15 @@ function Origin() {
           </Reveal>
         ))}
       </div>
+      <div className={s.gather}>
+        <Reveal className={s.gatherArt}><Symbol size={200} tone="tile" /></Reveal>
+        <div className={s.gatherText}>
+          <Reveal><h3>흩어진 조각이 모이면, 문이 돼요</h3></Reveal>
+          <Reveal delay={0.06}><p>세 조각은 따로 있을 때 그저 도형이에요. 그런데 사람(●)을 위에, 길(▼)과 대학(◡)을 그 아래에 모으면 하나의 문이 생겨요. 들어갈 수 있는 입구, 길의 끝에서 만나는 문이에요.</p></Reveal>
+          <Reveal delay={0.12}><p>WIU가 하는 일도 같아요. 여기저기 흩어진 숫자와 소문을 모아 들어갈 수 있는 문으로 보여 주는 것. 그래서 이 조각들은 언제나 모이는 쪽으로만 움직여요.</p></Reveal>
+          <Reveal delay={0.18}><p>도형을 일부러 단순하게 남긴 데에도 뜻이 있어요. 공책 귀퉁이에 낙서처럼 따라 그려도 WIU로 읽히는 로고. 누구나 그릴 수 있어야 누구에게나 열린 길이 되니까요.</p></Reveal>
+        </div>
+      </div>
     </section>
   );
 }
@@ -176,7 +215,7 @@ function Logo() {
   const [guide, setGuide] = useState(false);
   return (
     <section id="logo" className={s.section}>
-      <Head no="02" kicker="로고" title={'심볼과 워드마크'} lead="정사각형 심볼은 앱 아이콘·프로필·파비콘에, 가로 워드마크는 헤더와 인쇄물에 써요. 두 형태 모두 같은 조각으로만 만들어요." />
+      <Head no="02" kicker="로고" title={'하나의 문,\n두 가지 모습'} lead="모인 조각은 두 가지 모습이 돼요. 세 조각이 문처럼 쌓인 정사각형 심볼은 우리를 알아보는 얼굴이고, 조각이 한 줄로 늘어선 워드마크 wiu는 우리 이름을 소리 내어 읽는 방식이에요. 어느 쪽이든 같은 조각으로만 만들어요." />
       <div className={s.logoGrid}>
         <Reveal className={`${s.logoCell} ${s.span7}`}>
           <div className={s.logoStage}>
@@ -261,7 +300,7 @@ function Grid() {
   const spec = GRID_SPEC[cols];
   return (
     <section id="grid" className={s.section}>
-      <Head no="03" kicker="그리드" title={'모든 화면은\n같은 칸 위에 놓여요'} lead="12·8·4 컬럼과 8pt 간격을 써요. 조각도 칸 하나에 하나씩 맞물려요. 아래 판 위로 마우스를 움직여 보세요." />
+      <Head no="03" kicker="그리드" title={'정해진 칸은\n약속이에요'} lead="그리드는 제약이 아니라 독자와의 약속이에요. 어떤 화면에서든 비슷한 자리에서 비슷한 정보를 찾을 수 있게 같은 칸 위에 모든 것을 놓아요. 조각도 칸 하나에 하나씩 맞물려요. 아래 판 위로 마우스를 움직이면 조각이 고개를 들어요." />
       <Reveal><FieldGrid /></Reveal>
       <div className={s.gridDemo}>
         <div className={s.seg} role="tablist" aria-label="컬럼 수">
@@ -303,7 +342,7 @@ function Color() {
   };
   return (
     <section id="color" className={s.section}>
-      <Head no="04" kicker="컬러" title={'블루 하나로\n기억되게'} lead="인스타 카드에 쓰던 #0066FF를 그대로 메인 컬러로 써요. 색은 하나만 강하게, 나머지는 회색으로 받쳐요. 칩을 누르면 색 코드가 복사돼요." />
+      <Head no="04" kicker="컬러" title={'불안한 시기에는\n차분한 파랑'} lead="입시는 마음이 흔들리는 시기예요. 그래서 들뜨거나 경고하는 색 대신 맑고 차분한 파랑을 골랐어요. 하늘처럼 늘 그 자리에 있고, 믿고 기대도 되는 색이에요. 색은 하나만 분명하게 쓰고 나머지는 회색으로 받쳐요. 칩을 누르면 색 코드가 복사돼요." />
       <Reveal className={s.hueHero}>
         <div className={s.hueBig}><span className={s.hueName}>WIU Blue</span><span className="num">#0066FF</span><span className={s.hueSub}>RGB 0 102 255</span></div>
       </Reveal>
@@ -347,8 +386,8 @@ function Type() {
   const scale = [['Display', 72, 700], ['Title 1', 48, 700], ['Title 2', 32, 700], ['Body', 18, 400], ['Caption', 13, 400]] as const;
   return (
     <section id="type" className={s.section}>
-      <Head no="05" kicker="타이포그래피" title={'숫자는 크게,\n문장은 짧게'} />
-      <FillText text="WIU는 대학과 학과의 숫자를 1차 출처에서 모아 이야기로 풀어 써요. 서체는 Pretendard 하나, 위계는 크기로만 만들어요. 숫자는 표처럼 줄을 맞추고, 문장은 한 번에 읽히게 짧게 써요." />
+      <Head no="05" kicker="타이포그래피" title={'꾸미는 글씨보다\n빨리 읽히는 글씨'} lead="시간이 가장 귀한 사람들에게 말을 걸어요. 그래서 화려한 글씨 대신 한눈에 읽히는 글씨를 골랐어요. 서체는 하나만 쓰고, 중요한 것은 크기로 말해요." />
+      <FillText text="숫자는 크게 쓰고 문장은 짧게 끊어요. 숫자는 표처럼 줄을 맞춰 비교하기 쉽게 두고, 한 문장에는 하나의 생각만 담아요. 서체는 Pretendard 하나예요." />
       <div className={s.marquee} aria-hidden>
         <div className={s.track}>
           {Array.from({ length: 2 }, (_, k) => (
@@ -414,6 +453,7 @@ export default function BrandIdentity() {
       <Hero />
       <HeaderTrigger />
       <div className={s.wrap}>
+        <About />
         <Origin />
         <Logo />
         <Grid />

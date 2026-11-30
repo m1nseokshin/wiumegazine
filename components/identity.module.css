@@ -45,7 +45,7 @@
 .origin { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--g-gutter); }
 @media (max-width: 767px) { .origin { grid-template-columns: 1fr; } }
 .originCard h3 { margin-top: 20px; font-size: 22px; letter-spacing: -0.02em; }
-.originCard p { margin-top: 8px; color: var(--ink-2); font-size: 16px; }
+.originCard p { margin-top: 8px; color: var(--ink-2); font-size: 16px; line-height: 1.7; }
 .originArt {
   position: relative; aspect-ratio: 1; border-radius: var(--radius-lg); background: var(--paper-contents);
   display: grid; place-items: center; overflow: hidden; outline-offset: 4px; cursor: default;
@@ -145,3 +145,25 @@
 .cta { display: inline-block; padding: 16px 26px; border-radius: 999px; background: var(--brand); color: #fff; font-weight: 700; transition: transform .25s var(--ease-out); }
 .cta:hover { transform: translateY(-3px); }
 .draft { font-size: 13px; color: var(--ink-low); }
+
+/* 00 WIU 소개 */
+.nameBlock { margin-top: 96px; display: grid; gap: 4px; }
+.nameRow { display: flex; align-items: baseline; gap: 0; font-size: clamp(48px, 9vw, 128px); font-weight: 700; letter-spacing: -0.05em; line-height: 1.02; }
+.nameRow b { color: var(--brand); font-weight: 700; }
+.nameRow span { color: var(--ink); }
+.nameRow em { font-style: normal; margin-left: .4em; font-size: .28em; letter-spacing: -0.01em; color: var(--ink-low); align-self: center; }
+.nameNote { margin-top: 28px; max-width: 640px; font-size: clamp(17px, 1.5vw, 20px); color: var(--ink-2); }
+.values { margin-top: 96px; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--g-gutter); border-top: 1px solid var(--divider); }
+@media (max-width: 767px) { .values { grid-template-columns: 1fr; } }
+.value { padding-top: 28px; }
+.valueNo { font-size: 13px; font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; }
+.value h3 { margin-top: 10px; font-size: clamp(26px, 2.6vw, 34px); letter-spacing: -0.03em; }
+.value p { margin-top: 12px; color: var(--ink-2); font-size: 16px; line-height: 1.7; }
+
+/* 01 모임 */
+.gather { margin-top: 96px; display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--g-gutter); align-items: center; padding: clamp(28px, 4vw, 56px); border-radius: var(--radius-lg); background: var(--paper-contents); }
+.gatherArt { grid-column: span 4; display: grid; place-items: center; }
+.gatherText { grid-column: span 8; display: grid; gap: 16px; }
+.gatherText h3 { font-size: clamp(26px, 2.8vw, 36px); letter-spacing: -0.03em; line-height: 1.2; }
+.gatherText p { color: var(--ink-2); font-size: 17px; line-height: 1.75; }
+@media (max-width: 1279px) { .gatherArt, .gatherText { grid-column: span 12; } .gatherArt { justify-items: start; } }
