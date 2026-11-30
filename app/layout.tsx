@@ -5,11 +5,10 @@ import './globals.css';
 import { MotionRoot } from '@/components/motion';
 import { Header, Footer } from '@/components/Chrome';
 import SmoothScroll from '@/components/SmoothScroll';
-import { I18nProvider } from '@/lib/i18n';
 
 export const metadata: Metadata = {
-  title: { default: 'WIU MAGAZINE — 숫자로 읽는 입시 이야기', template: '%s · WIU MAGAZINE' },
-  description: '대학·학과 경쟁률을 1차 출처로 모아, 이야기로 풀어 쓰는 입시 매거진.'
+  title: { default: 'WIU — Brand Identity', template: '%s · WIU' },
+  description: 'WIU(Way In University) 브랜드 아이덴티티 — 로고, 그리드, 컬러, 타이포그래피, 모션.'
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ffffff' }, { media: '(prefers-color-scheme: dark)', color: '#17171a' }] };
 
@@ -23,14 +22,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="ko" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: THEME_INIT }} /></head>
       <body>
-        <I18nProvider>
           <MotionRoot>
             <SmoothScroll />
             <Header />
             <main>{children}</main>
             <Footer />
           </MotionRoot>
-        </I18nProvider>
       </body>
     </html>
   );

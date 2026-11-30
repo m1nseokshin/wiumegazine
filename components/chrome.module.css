@@ -150,3 +150,6 @@
 
 .footer { margin-top: clamp(64px, 9vw, 110px); padding-top: 36px; padding-bottom: 56px; border-top: 1px solid var(--divider); color: var(--ink-2); font-size: 14px; display: grid; gap: 8px; }
 .footer b { color: var(--ink); font-size: 16px; }
+
+/* 링크로 쓰는 알약 버튼(인스타그램) */
+a.lang { display: inline-flex; align-items: center; }
