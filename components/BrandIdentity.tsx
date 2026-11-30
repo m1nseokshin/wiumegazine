@@ -171,6 +171,57 @@ function About() {
   );
 }
 
+/* ── 사람: 이 길 위의 사람들 (사진: Dreamina Seedream 5.5로 생성) ─────────── */
+function WideShot() {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start start'] });
+  // 둥근 카드로 들어와서 화면 가득 펼쳐진다
+  const scale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1.18, 1]);
+  const clipPath = useTransform(scrollYProgress, (v: number) => (reduce ? 'none' : `inset(0 ${(10 * (1 - v)).toFixed(2)}% round ${Math.round(32 * (1 - v))}px)`));
+  return (
+    <div ref={ref} className={s.wide}>
+      <motion.div className={s.wideFrame} style={{ clipPath }}>
+        <motion.img src="/media/people/gate.jpg" alt="캠퍼스 정문을 함께 걸어 들어가며 웃는 대학생 세 명" style={{ scale }} />
+        <div className={s.wideCap}>
+          <SplitLines as="h2" className={s.wideTitle} text={'같은 문 앞에 선\n사람들'} />
+          <Reveal delay={0.1}><p>WIU의 독자는 숫자가 아니라 사람이에요. 오늘도 대학의 문 앞에서 웃고, 고민하고, 다시 한 걸음을 내딛는 사람들이요.</p></Reveal>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+function Shot({ src, alt, title, text, shift }: { src: string; alt: string; title: string; text: string; shift: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [shift, -shift]);
+  const imgY = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['-6%', '6%']);
+  return (
+    <motion.figure ref={ref} className={s.shot} style={{ y }}>
+      <div className={s.shotImg}><motion.img src={src} alt={alt} style={{ y: imgY, scale: 1.14 }} /></div>
+      <figcaption><h3>{title}</h3><p>{text}</p></figcaption>
+    </motion.figure>
+  );
+}
+
+function People() {
+  return (
+    <section id="people" className={s.people} aria-label="이 길 위의 사람들">
+      <WideShot />
+      <div className={s.wrap}>
+        <div className={s.shots}>
+          <Shot src="/media/people/study.jpg" alt="스터디카페에서 함께 공부하다 웃음이 터진 수험생 두 명" title="고민이 길어질수록, 곁에 있는 이야기"
+            text="정답을 대신 정해 주지는 않아요. 대신 비교할 수 있는 숫자와 먼저 지나간 사람들의 이야기를 곁에 둬요. 혼자 고민하지 않아도 되게요." shift={40} />
+          <Shot src="/media/people/phone.jpg" alt="휴대폰 화면을 함께 보며 두 팔을 들고 기뻐하는 학생 두 명" title="그리고 마침내, 문이 열리는 순간"
+            text="긴 길 끝에서 문이 열리는 날을 상상하며 만들어요. 그날 웃는 얼굴이 우리가 가장 보고 싶은 장면이에요." shift={-40} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ── 01 왜 이 조형인가: 글자 위에 올리면 조각으로 바뀐다 ──────────── */
 function Origin() {
   const items: { ch: string; kinds: Kind[]; name: string; desc: string }[] = [
@@ -442,7 +493,7 @@ function Outro() {
       <Reveal><Symbol size={120} tone="tile" /></Reveal>
       <SplitLines as="h2" className={s.outroTitle} text={'대학으로 가는 길,\nWIU'} />
       <Reveal delay={0.1}><a href="https://www.instagram.com/wiumagazine/" target="_blank" rel="noreferrer" className={s.cta}>인스타그램에서 보기 ↗</a></Reveal>
-      <p className={s.draft}>리브랜딩 시안 · 로고 조형은 확정 전이에요</p>
+      <p className={s.draft}>리브랜딩 시안 · 로고 조형은 확정 전이에요 · 인물 사진은 AI로 만든 이미지예요</p>
     </section>
   );
 }
@@ -454,6 +505,9 @@ export default function BrandIdentity() {
       <HeaderTrigger />
       <div className={s.wrap}>
         <About />
+      </div>
+      <People />
+      <div className={s.wrap}>
         <Origin />
         <Logo />
         <Grid />

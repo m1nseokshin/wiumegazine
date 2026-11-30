@@ -9,6 +9,7 @@ const IG = 'https://www.instagram.com/wiumagazine/';
 // 페이지 섹션(components/BrandIdentity.tsx의 id)
 const MENU = [
   { href: '#about', label: 'WIU' },
+  { href: '#people', label: '사람' },
   { href: '#origin', label: '조형' },
   { href: '#logo', label: '로고' },
   { href: '#grid', label: '그리드' },
