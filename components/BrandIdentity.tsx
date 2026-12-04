@@ -9,7 +9,7 @@ import { EASE, Reveal, SplitLines } from './motion';
 import HeaderTrigger from './HeaderTrigger';
 import s from './identity.module.css';
 
-import { Piece, Symbol, Wordmark, type Kind } from './brand';
+import { LogoMark, Piece, Symbol, Wordmark, type Kind } from './brand';
 
 /* ── 히어로: 흩어진 조각 → wiu → 심볼 ─────────────────── */
 type Pose = [x: number, y: number, scale: number, rotate: number, opacity: number];
@@ -63,8 +63,8 @@ function Hero() {
     <section ref={ref} className={s.hero} aria-label="WIU 로고 소개">
       <div className={s.heroSticky}>
         <p className={s.eyebrow}>WIU Brand Identity · 2026</p>
-        <h2 className={s.wayin} aria-label="Way In University">
-          {['Way', 'In', 'University'].map(w => (
+        <h2 className={s.wayin} aria-label="Way Into University">
+          {['Way', 'Into', 'University'].map(w => (
             <span key={w} className={s.wayWord}><motion.b style={{ color: useTransform(word, [0, 1], ['var(--ink)', 'var(--brand)']) }}>{w[0]}</motion.b>
               <motion.i style={{ opacity: useTransform(word, [0, 1], [1, 0.22]) }}>{w.slice(1)}</motion.i></span>
           ))}
@@ -113,9 +113,9 @@ function About() {
       <FillText text="입시 정보는 넘치는데 정작 필요한 기준을 찾기는 어려워요. 경쟁률과 입결은 여기저기 흩어져 있고, 어떤 말을 믿어야 할지 헷갈려요. WIU는 1차 출처의 데이터를 모아 하나의 흐름으로 정리해요. 수험생이 스스로 진로를 선택할 수 있도록 돕기 위해서예요." />
       <div className={s.nameBlock}>
         <Reveal className={s.nameRow}><b>W</b><span>ay</span><em>길</em></Reveal>
-        <Reveal className={s.nameRow} delay={0.06}><b>I</b><span>n</span><em>들어섬</em></Reveal>
+        <Reveal className={s.nameRow} delay={0.06}><b>I</b><span>nto</span><em>으로</em></Reveal>
         <Reveal className={s.nameRow} delay={0.12}><b>U</b><span>niversity</span><em>대학</em></Reveal>
-        <Reveal delay={0.18}><p className={s.nameNote}>WIU는 Way In University, 대학으로 들어가는 길이라는 뜻이에요. 길을 찾고, 들어서고, 마침내 대학에 닿는 세 과정을 이름에 담았어요.</p></Reveal>
+        <Reveal delay={0.18}><p className={s.nameNote}>WIU는 Way Into University, 대학으로 가는 길이라는 뜻이에요. 길 위에서 출발해 대학에 닿을 때까지, 그 과정 전체를 함께 걷겠다는 마음을 이름에 담았어요.</p></Reveal>
       </div>
       <div className={s.values}>
         {values.map((v, i) => (
@@ -225,8 +225,12 @@ function Logo() {
   const [guide, setGuide] = useState(false);
   return (
     <section id="logo" className={s.section}>
-      <Head no="02" kicker="로고" title={'하나의 문,\n두 가지 형태'} lead="모인 조각은 두 가지 형태로 쓰여요. 세 조각이 문처럼 쌓인 정사각형 심볼은 우리를 직관적으로 보여주는 얼굴이고, 조각이 한 줄로 늘어선 워드마크 wiu는 이름을 명확하게 읽는 방식이에요. 어느 쪽이든 같은 조각으로만 구성해요." />
+      <Head no="02" kicker="로고" title={'같은 조각,\n세 가지 형태'} lead="대표 로고는 길 ▼, 사람 ●, 대학 ◡ 을 한 줄로 놓은 모양이에요. 왼쪽에서 오른쪽으로 읽으면 길을 따라 사람이 대학에 닿는 순서가 돼요. 정사각형 자리에는 세 조각을 문처럼 쌓은 심볼을, 이름을 또렷하게 보여야 할 때는 워드마크 wiu를 써요. 어느 쪽이든 같은 조각으로만 만들어요." />
       <div className={s.logoGrid}>
+        <Reveal className={`${s.logoCell} ${s.span12} ${s.cellMain}`}>
+          <div className={s.logoStage}><LogoMark height={120} /></div>
+          <div className={s.cellFoot}><b>기업 로고</b><span>▼ 길 · ● 사람 · ◡ 대학 · 웹·헤더·문서</span></div>
+        </Reveal>
         <Reveal className={`${s.logoCell} ${s.span7}`}>
           <div className={s.logoStage}>
             <div className={s.guideWrap}>
@@ -238,7 +242,7 @@ function Logo() {
               </svg>}
             </div>
           </div>
-          <div className={s.cellFoot}><b>심볼</b><button className={s.chip} aria-pressed={guide} onClick={() => setGuide(v => !v)}>{guide ? '그리드 끄기' : '구성 그리드 보기'}</button></div>
+          <div className={s.cellFoot}><b>심볼</b><button className={`lg ${s.chip}`} aria-pressed={guide} onClick={() => setGuide(v => !v)}>{guide ? '그리드 끄기' : '구성 그리드 보기'}</button></div>
         </Reveal>
         <Reveal className={`${s.logoCell} ${s.span5} ${s.cellBlue}`} delay={0.06}>
           <div className={s.logoStage}><Symbol size={150} tone="tile" /></div>
@@ -313,7 +317,7 @@ function Grid() {
       <Head no="03" kicker="그리드" title={'정해진 칸은\n기준이에요'} lead="그리드는 제약이 아니라 독자와의 약속이에요. 어떤 화면에서든 비슷한 위치에서 원하는 정보를 찾을 수 있도록 같은 칸 위에 모든 요소를 배치해요. 조각도 칸 하나에 하나씩 정확히 맞물려요. 아래 판 위로 마우스를 움직이면 조각이 반응해요." />
       <Reveal><FieldGrid /></Reveal>
       <div className={s.gridDemo}>
-        <div className={s.seg} role="tablist" aria-label="컬럼 수">
+        <div className={`lg ${s.seg}`} role="tablist" aria-label="컬럼 수">
           {([12, 8, 4] as const).map(n => (
             <button key={n} role="tab" aria-selected={cols === n} onClick={() => setCols(n)}>{GRID_SPEC[n].label} · {n}</button>
           ))}
@@ -439,7 +443,7 @@ function Motion() {
             <span className={s.easeNote}>{r.note}</span>
           </div>
         ))}
-        <button className={s.chip} onClick={() => setRun(v => v + 1)}>다시 재생</button>
+        <button className={`lg ${s.chip}`} onClick={() => setRun(v => v + 1)}>다시 재생</button>
       </div>
     </section>
   );
@@ -451,7 +455,7 @@ function Outro() {
     <section className={s.outro}>
       <Reveal><Symbol size={120} tone="tile" /></Reveal>
       <SplitLines as="h2" className={s.outroTitle} text={'대학으로 가는 길,\nWIU'} />
-      <Reveal delay={0.1}><a href="https://www.instagram.com/wiumagazine/" target="_blank" rel="noreferrer" className={s.cta}>인스타그램에서 보기 ↗</a></Reveal>
+      <Reveal delay={0.1}><a href="https://www.instagram.com/wiumagazine/" target="_blank" rel="noreferrer" className={`lg lg-tint ${s.cta}`}>인스타그램에서 보기 ↗</a></Reveal>
       <p className={s.draft}>리브랜딩 시안 · 로고 조형은 확정 전이에요 · 인물 사진은 AI로 생성한 이미지예요</p>
     </section>
   );

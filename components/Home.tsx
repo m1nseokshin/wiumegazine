@@ -34,10 +34,10 @@ function Intro() {
       <p className={h.kicker}>WIU Magazine</p>
       <SplitLines as="h1" className={h.title} text={'대학으로 가는 길을\n함께 정리해요'} />
       <Reveal delay={0.15}>
-        <p className={h.lead}>WIU(Way In University)는 입시를 준비하는 사람들을 위한 매거진이에요. 흩어진 경쟁률과 입결을 모아, 비교할 수 있는 기준으로 정리해요.</p>
+        <p className={h.lead}>WIU(Way Into University)는 입시를 준비하는 사람들을 위한 매거진이에요. 흩어진 경쟁률과 입결을 모아, 비교할 수 있는 기준으로 정리해요.</p>
       </Reveal>
       <Reveal delay={0.25}>
-        <Link href="/about" className={h.more}>브랜드 이야기 보기 <span aria-hidden>→</span></Link>
+        <Link href="/about" className={`lg lg-tint ${h.more}`}>브랜드 이야기 보기 <span aria-hidden>→</span></Link>
       </Reveal>
     </section>
   );
@@ -79,7 +79,7 @@ function Contact() {
       <SplitLines as="h2" className={h.h2} text={'제안과 제보는\n메일로 보내 주세요'} />
       <Reveal delay={0.1}><p className={h.contactNote}>광고·제휴 제안, 다뤄 줬으면 하는 주제, 잘못된 정보 정정 요청 모두 받아요.</p></Reveal>
       <Reveal delay={0.15}>
-        <button className={h.email} onClick={copy} aria-label={`${CONTACT_EMAIL} 주소 복사`}>
+        <button className={`lg ${h.email}`} onClick={copy} aria-label={`${CONTACT_EMAIL} 주소 복사`}>
           <span className="num">{CONTACT_EMAIL}</span>
           <AnimatePresence mode="wait" initial={false}>
             <motion.em key={copied ? 'ok' : 'idle'} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>
@@ -88,7 +88,7 @@ function Contact() {
           </AnimatePresence>
         </button>
       </Reveal>
-      <Reveal delay={0.2}><a className={h.mail} href={`mailto:${CONTACT_EMAIL}`}>메일 쓰기</a></Reveal>
+      <Reveal delay={0.2}><a className={`lg lg-tint ${h.mail}`} href={`mailto:${CONTACT_EMAIL}`}>메일 쓰기</a></Reveal>
     </section>
   );
 }

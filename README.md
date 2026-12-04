@@ -1,6 +1,6 @@
 # WIU — 브랜드 아이덴티티 사이트
 
-WIU(Way In University)의 브랜드 소개 페이지. Next.js 16 (App Router) + TypeScript + motion + Lenis, 정적 내보내기.
+WIU(Way Into University, 대학으로 가는 길)의 브랜드 소개 페이지. Next.js 16 (App Router) + TypeScript + motion + Lenis, 정적 내보내기.
 기사·게시물은 웹에 올리지 않는다(인스타그램 @wiumagazine 에서만 발행). 2026-11-30에 매거진 기능을 걷어내고 브랜드 소개만 남겼다.
 
 ## 실행

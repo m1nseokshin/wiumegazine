@@ -41,3 +41,16 @@ export function Wordmark({ height = 56, color = 'var(--ink)' }: { height?: numbe
     </svg>
   );
 }
+
+// 기업 로고(웹): 길 ▼ · 사람 ● · 대학 ◡ 을 한 줄로. 2026-12-04 사용자 확정, 헤더·파비콘에 쓴다.
+export function LogoMark({ height = 24, color = 'var(--brand, #0066ff)', title = 'WIU' }: { height?: number; color?: string; title?: string }) {
+  return (
+    <svg viewBox="0 -34 232 68" height={height} role="img" aria-label={title} style={{ display: 'block', flex: 'none' }}>
+      <g fill={color}>
+        <g transform="translate(36 0)"><Piece kind="tri" /></g>
+        <g transform="translate(116 0)"><Piece kind="dot" /></g>
+        <g transform="translate(196 0)"><Piece kind="cup" /></g>
+      </g>
+    </svg>
+  );
+}

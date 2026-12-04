@@ -5,10 +5,11 @@ import './globals.css';
 import { MotionRoot } from '@/components/motion';
 import { Header, Footer } from '@/components/Chrome';
 import SmoothScroll from '@/components/SmoothScroll';
+import GlassFX from '@/components/GlassFX';
 
 export const metadata: Metadata = {
   title: { default: 'WIU Magazine', template: '%s · WIU Magazine' },
-  description: 'WIU(Way In University) — 대학으로 가는 길을 함께 정리하는 입시 매거진.'
+  description: 'WIU(Way Into University) — 대학으로 가는 길. 입시를 함께 정리하는 매거진.'
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ffffff' }, { media: '(prefers-color-scheme: dark)', color: '#17171a' }] };
 
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
           <MotionRoot>
             <SmoothScroll />
+            <GlassFX />
             <Header />
             <main>{children}</main>
             <Footer />

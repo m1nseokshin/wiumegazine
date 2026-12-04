@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/
 import { useEffect, useRef, useState } from 'react';
 import c from './chrome.module.css';
 import ChannelIcon from './ChannelIcon';
+import { LogoMark } from './brand';
 import { CHANNELS, CONTACT_EMAIL } from './site';
 
 const MENU = [
@@ -41,24 +42,21 @@ export function Header() {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   // 페이지가 #hdr-trigger를 두면 그 표시가 헤더를 지나갈 때 바 형태로 바뀐다. 없으면 조금만 내려도 바뀐다.
-  const hasTrigger = useRef(false);
+  // 스크롤마다 위치를 직접 잰다(IntersectionObserver는 앵커 이동처럼 한 번에 멀리 뛰면 지나간 걸 놓친다).
+  const trigger = useRef<HTMLElement | null>(null);
+  const check = () => setScrolled(trigger.current ? trigger.current.getBoundingClientRect().top <= HEADER_H : window.scrollY > 8);
   useEffect(() => {
-    const el = document.getElementById('hdr-trigger');
-    hasTrigger.current = !!el;
-    if (!el) { setScrolled(window.scrollY > 8); return; }
-    setScrolled(el.getBoundingClientRect().top <= HEADER_H);
-    const io = new IntersectionObserver(([e]) => setScrolled(e.boundingClientRect.top <= HEADER_H),
-      { rootMargin: `-${HEADER_H}px 0px 0px 0px`, threshold: [0, 1] });
-    io.observe(el);
-    return () => io.disconnect();
+    trigger.current = document.getElementById('hdr-trigger');
+    check();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);   // 페이지를 옮기면 전환 표시를 다시 찾는다
-  useMotionValueEvent(scrollY, 'change', v => { if (!hasTrigger.current) setScrolled(v > 8); });
+  useMotionValueEvent(scrollY, 'change', check);
 
   return (
     <header className={`${c.header} ${scrolled ? c.scrolled : ''}`}>
-      <div className={c.bar}>
+      <div className={`lg ${c.bar}`}>
         <div className={c.in}>
-          <Link href="/" className={c.logo} aria-label="WIU Magazine 홈"><i />WIU<span className={c.logoTxt}>Magazine</span></Link>
+          <Link href="/" className={c.logo} aria-label="WIU Magazine 홈"><LogoMark height={20} color="var(--accent)" title="WIU" /><span className={c.logoTxt}>WIU Magazine</span></Link>
           <nav className={c.nav} aria-label="페이지">
             {MENU.map(x => <Link key={x.href} href={x.href} aria-current={(pathname.replace(/\/$/, '') || '/') === x.href ? 'page' : undefined}>{x.label}</Link>)}
           </nav>
@@ -76,14 +74,14 @@ export function Footer() {
   return (
     <footer className={`wrap ${c.footer}`}>
       <div className={c.footTop}>
-        <b>WIU Magazine</b>
+        <span className={c.footLogo}><LogoMark height={18} color="var(--accent)" /><b>WIU Magazine</b></span>
         <div className={c.footCh}>
           {CHANNELS.map(ch => (
             <a key={ch.id} href={ch.href} target="_blank" rel="noreferrer" aria-label={ch.name} title={ch.name}><ChannelIcon id={ch.id} size={20} /></a>
           ))}
         </div>
       </div>
-      <span>Way In University · 대학으로 가는 길을 함께 정리하는 입시 매거진</span>
+      <span>Way Into University · 대학으로 가는 길</span>
       <a className={c.footMail} href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
     </footer>
   );
