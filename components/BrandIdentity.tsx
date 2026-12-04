@@ -9,48 +9,7 @@ import { EASE, Reveal, SplitLines } from './motion';
 import HeaderTrigger from './HeaderTrigger';
 import s from './identity.module.css';
 
-/* ── 조각 ───────────────────────────────────────── 모든 조각은 원점 중심, 한 변 약 72 */
-const SHAPE = {
-  tri: 'M-36 -30H36L0 30Z',
-  dot: 'M0 -30A30 30 0 1 1 0 30A30 30 0 1 1 0 -30Z',
-  cup: 'M-36 -32H36V-4A36 36 0 0 1 -36 -4Z',
-  stem: 'M-12 -30H12A6 6 0 0 1 18 -24V24A6 6 0 0 1 12 30H-12A6 6 0 0 1 -18 24V-24A6 6 0 0 1 -12 -30Z'
-} as const;
-type Kind = keyof typeof SHAPE;
-
-export function Piece({ kind, fill = 'currentColor' }: { kind: Kind; fill?: string }) {
-  return <path d={SHAPE[kind]} fill={fill} />;
-}
-
-// 정적 로고(심볼·워드마크). size는 px, tone은 바탕
-export function Symbol({ size = 120, tone = 'blue' }: { size?: number; tone?: 'blue' | 'ink' | 'white' | 'tile' | 'dark' }) {
-  const bg = tone === 'tile' ? 'var(--brand)' : tone === 'dark' ? '#17171a' : 'none';
-  const fg = tone === 'blue' ? 'var(--brand)' : tone === 'ink' ? 'var(--ink)' : tone === 'dark' ? '#4d94ff' : '#fff';
-  return (
-    <svg viewBox="0 0 256 256" width={size} height={size} role="img" aria-label="WIU 심볼">
-      {bg !== 'none' && <rect width="256" height="256" rx="60" fill={bg} />}
-      <g fill={fg}>
-        <g transform="translate(128 78) scale(1.15)"><Piece kind="dot" /></g>
-        <g transform="translate(78 170) scale(1.15)"><Piece kind="tri" /></g>
-        <g transform="translate(178 170) scale(1.15)"><Piece kind="cup" /></g>
-      </g>
-    </svg>
-  );
-}
-
-export function Wordmark({ height = 56, color = 'var(--ink)' }: { height?: number; color?: string }) {
-  return (
-    <svg viewBox="0 0 330 120" height={height} role="img" aria-label="wiu" style={{ display: 'block' }}>
-      <g fill={color}>
-        <g transform="translate(40 72)"><Piece kind="tri" /></g>
-        <g transform="translate(108 72)"><Piece kind="tri" /></g>
-        <g transform="translate(178 30) scale(.6)"><Piece kind="dot" /></g>
-        <g transform="translate(178 74)"><Piece kind="stem" /></g>
-        <g transform="translate(260 72)"><Piece kind="cup" /></g>
-      </g>
-    </svg>
-  );
-}
+import { Piece, Symbol, Wordmark, type Kind } from './brand';
 
 /* ── 히어로: 흩어진 조각 → wiu → 심볼 ─────────────────── */
 type Pose = [x: number, y: number, scale: number, rotate: number, opacity: number];
@@ -104,12 +63,12 @@ function Hero() {
     <section ref={ref} className={s.hero} aria-label="WIU 로고 소개">
       <div className={s.heroSticky}>
         <p className={s.eyebrow}>WIU Brand Identity · 2026</p>
-        <h1 className={s.wayin} aria-label="Way In University">
+        <h2 className={s.wayin} aria-label="Way In University">
           {['Way', 'In', 'University'].map(w => (
             <span key={w} className={s.wayWord}><motion.b style={{ color: useTransform(word, [0, 1], ['var(--ink)', 'var(--brand)']) }}>{w[0]}</motion.b>
               <motion.i style={{ opacity: useTransform(word, [0, 1], [1, 0.22]) }}>{w.slice(1)}</motion.i></span>
           ))}
-        </h1>
+        </h2>
         <div className={s.stage}>
           <svg viewBox="150 70 340 230" className={s.stageSvg} preserveAspectRatio="xMidYMid meet" aria-hidden>
             <motion.rect x="212" y="64" width="216" height="216" rx="52" fill="var(--brand)" style={{ opacity: tile, scale: tileScale, transformOrigin: '320px 172px' }} />
@@ -119,7 +78,7 @@ function Hero() {
           </svg>
         </div>
         <div className={s.caps}>
-          <motion.p style={{ opacity: cap[0] }}>w · i · u 를 쪼갰습니다</motion.p>
+          <motion.p style={{ opacity: cap[0] }}>w · i · u 를 나눴어요</motion.p>
           <motion.p style={{ opacity: cap[1] }}>조각이 모이면, <b>wiu</b></motion.p>
           <motion.p style={{ opacity: cap[2] }}>한 번 더 모이면, 대학으로 들어가는 <b>하나의 문</b></motion.p>
         </div>
@@ -144,19 +103,19 @@ function Head({ no, kicker, title, lead }: { no: string; kicker: string; title: 
 /* ── 00 WIU: 매거진 소개 ──────────────────────────── */
 function About() {
   const values = [
-    { k: '정확하게', p: '숫자는 출처와 함께 적어요. 확인하지 못한 이야기는 쓰지 않아요. 불안한 시기일수록 믿을 수 있는 한 줄이 필요하니까요.' },
-    { k: '다정하게', p: '겁주지 않아요. 같은 길을 먼저 걸어 본 선배가 옆자리에서 말해 주듯, 쉬운 말로 천천히 풀어요.' },
-    { k: '대담하게', p: '모두가 궁금해하지만 누구도 정리하지 않은 것을 먼저 꺼내요. 티어, 라이벌, 순위처럼 말하기 조심스러운 주제도 피하지 않아요.' }
+    { k: '정확하게', p: '확인한 것만 써요. 경쟁률과 입결은 대학이 공개한 자료에서 가져오고, 확실하지 않은 이야기는 싣지 않아요.' },
+    { k: '다정하게', p: '불안을 부추기지 않아요. 먼저 입시를 겪어 본 선배처럼 쉬운 말로 차분하게 설명해요.' },
+    { k: '대담하게', p: '모두가 궁금해하지만 아무도 정리하지 않은 주제를 다뤄요. 티어, 라이벌, 순위처럼 민감한 이야기도 피하지 않아요.' }
   ];
   return (
     <section id="about" className={s.section}>
-      <Head no="00" kicker="WIU 매거진" title={'대학으로 가는 길을\n함께 걷는 매거진'} />
-      <FillText text="입시 정보는 넘치는데, 정작 길은 잘 보이지 않아요. 경쟁률과 입결은 여기저기 흩어져 있고, 누구 말을 믿어야 할지 모르겠어요. WIU는 그 숫자들을 1차 출처에서 모아 한 장의 이야기로 엮어요. 대학 앞에서 망설이는 사람이 자기 길을 스스로 고를 수 있도록요." />
+      <Head no="00" kicker="WIU 매거진" title={'대학으로 가는 길을\n함께 정리하는 매거진'} />
+      <FillText text="입시 정보는 넘치는데 정작 필요한 기준을 찾기는 어려워요. 경쟁률과 입결은 여기저기 흩어져 있고, 어떤 말을 믿어야 할지 헷갈려요. WIU는 1차 출처의 데이터를 모아 하나의 흐름으로 정리해요. 수험생이 스스로 진로를 선택할 수 있도록 돕기 위해서예요." />
       <div className={s.nameBlock}>
         <Reveal className={s.nameRow}><b>W</b><span>ay</span><em>길</em></Reveal>
         <Reveal className={s.nameRow} delay={0.06}><b>I</b><span>n</span><em>들어섬</em></Reveal>
         <Reveal className={s.nameRow} delay={0.12}><b>U</b><span>niversity</span><em>대학</em></Reveal>
-        <Reveal delay={0.18}><p className={s.nameNote}>WIU는 Way In University, 대학으로 들어가는 길이라는 뜻이에요. 길을 찾고, 그 길에 들어서고, 마침내 대학에 닿는 세 장면을 이름에 담았어요.</p></Reveal>
+        <Reveal delay={0.18}><p className={s.nameNote}>WIU는 Way In University, 대학으로 들어가는 길이라는 뜻이에요. 길을 찾고, 들어서고, 마침내 대학에 닿는 세 과정을 이름에 담았어요.</p></Reveal>
       </div>
       <div className={s.values}>
         {values.map((v, i) => (
@@ -171,7 +130,7 @@ function About() {
   );
 }
 
-/* ── 사람: 이 길 위의 사람들 (사진: Dreamina Seedream 5.5로 생성) ─────────── */
+/* ── 사람: 이 과정 속의 사람들 (사진: Dreamina Seedream 5.5로 생성) ─────────── */
 function WideShot() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -184,8 +143,8 @@ function WideShot() {
       <motion.div className={s.wideFrame} style={{ clipPath }}>
         <motion.img src="/media/people/gate.jpg" alt="캠퍼스 정문을 함께 걸어 들어가며 웃는 대학생 세 명" style={{ scale }} />
         <div className={s.wideCap}>
-          <SplitLines as="h2" className={s.wideTitle} text={'같은 문 앞에 선\n사람들'} />
-          <Reveal delay={0.1}><p>WIU의 독자는 숫자가 아니라 사람이에요. 오늘도 대학의 문 앞에서 웃고, 고민하고, 다시 한 걸음을 내딛는 사람들이요.</p></Reveal>
+          <SplitLines as="h2" className={s.wideTitle} text={'같은 목표를 향해\n준비하는 사람들'} />
+          <Reveal delay={0.1}><p>WIU의 독자는 단순한 점수가 아니라 각자의 고민을 안고 입시를 준비하는 사람들이에요. 오늘도 대학 진학을 앞두고 고민하며 한 걸음씩 나아가는 수험생들이요.</p></Reveal>
         </div>
       </motion.div>
     </div>
@@ -208,14 +167,14 @@ function Shot({ src, alt, title, text, shift }: { src: string; alt: string; titl
 
 function People() {
   return (
-    <section id="people" className={s.people} aria-label="이 길 위의 사람들">
+    <section id="people" className={s.people} aria-label="이 과정 속의 사람들">
       <WideShot />
       <div className={s.wrap}>
         <div className={s.shots}>
-          <Shot src="/media/people/study.jpg" alt="스터디카페에서 함께 공부하다 웃음이 터진 수험생 두 명" title="고민이 길어질수록, 곁에 있는 이야기"
-            text="정답을 대신 정해 주지는 않아요. 대신 비교할 수 있는 숫자와 먼저 지나간 사람들의 이야기를 곁에 둬요. 혼자 고민하지 않아도 되게요." shift={40} />
-          <Shot src="/media/people/phone.jpg" alt="휴대폰 화면을 함께 보며 두 팔을 들고 기뻐하는 학생 두 명" title="그리고 마침내, 문이 열리는 순간"
-            text="긴 길 끝에서 문이 열리는 날을 상상하며 만들어요. 그날 웃는 얼굴이 우리가 가장 보고 싶은 장면이에요." shift={-40} />
+          <Shot src="/media/people/study.jpg" alt="스터디카페에서 함께 공부하다 웃음이 터진 수험생 두 명" title="고민이 깊어질수록, 참고할 수 있는 기준"
+            text="정답을 대신 정해주지는 않아요. 대신 비교 가능한 데이터와 먼저 경험한 사람들의 이야기를 함께 제공해요. 혼자 막막하게 고민하지 않도록요." shift={40} />
+          <Shot src="/media/people/phone.jpg" alt="휴대폰 화면을 함께 보며 두 팔을 들고 기뻐하는 학생 두 명" title="그리고 마침내, 합격하는 순간"
+            text="긴 준비 끝에 원하는 대학에 닿는 날을 생각하며 만들어요. 그날의 후련한 표정이 우리가 가장 바라는 결과예요." shift={-40} />
         </div>
       </div>
     </section>
@@ -225,13 +184,13 @@ function People() {
 /* ── 01 왜 이 조형인가: 글자 위에 올리면 조각으로 바뀐다 ──────────── */
 function Origin() {
   const items: { ch: string; kinds: Kind[]; name: string; desc: string }[] = [
-    { ch: 'w', kinds: ['tri', 'tri'], name: '▼ 길', desc: 'w에는 골짜기가 둘 있어요. 여러 갈래의 고민이 아래로 모여 결국 한 방향을 고르는 순간과 닮았어요. 꼭짓점이 아래를 향하는 건, 길은 결국 발로 딛고 걷는 것이라서예요.' },
-    { ch: 'i', kinds: ['dot', 'stem'], name: '● 사람', desc: 'i의 점은 사람의 머리, 기둥은 그 사람이 서 있는 자리예요. 우리 이야기의 주인공은 점수나 등급이 아니라 한 사람이에요. 그래서 모서리 없이 가장 온전한 도형인 원을 골랐어요.' },
-    { ch: 'u', kinds: ['cup'], name: '◡ 대학', desc: 'u는 위가 열린 그릇이에요. 대학은 사람을 걸러 내는 곳이기 전에 받아 주는 곳이어야 한다고 믿어요. 그래서 뚜껑도 문턱도 없이 열린 모양 그대로 두었어요.' }
+    { ch: 'w', kinds: ['tri', 'tri'], name: '▼ 길', desc: 'w에는 골짜기가 둘 있어요. 여러 갈래의 고민이 하나로 모여 결국 한 방향을 선택하는 과정과 닮았어요. 꼭짓점이 아래를 향하는 건, 길은 결국 직접 딛고 나아가야 하는 것이라서예요.' },
+    { ch: 'i', kinds: ['dot', 'stem'], name: '● 사람', desc: 'i의 점은 사람, 기둥은 그 사람이 서 있는 자리예요. 우리 이야기의 중심은 점수나 등급이 아니라 사람 자체예요. 그래서 모서리 없이 가장 기본이 되는 도형인 원을 골랐어요.' },
+    { ch: 'u', kinds: ['cup'], name: '◡ 대학', desc: 'u는 위가 열린 그릇이에요. 대학은 사람을 걸러내는 곳이기 전에 받아들이는 공간이어야 한다고 생각해요. 그래서 뚜껑이나 문턱 없이 열린 형태 그대로 두었어요.' }
   ];
   return (
     <section id="origin" className={s.section}>
-      <Head no="01" kicker="왜 이 조형인가" title={'글자를 쪼개 보니\n길이 보였어요'} lead="로고를 만들며 처음 한 일은 이름을 쪼개는 거였어요. w, i, u를 하나씩 뜯어보니 저마다 하나의 장면이 남았어요. 아래로 모이는 길, 그 길 위에 선 사람, 그리고 사람을 받아 주는 그릇. 입시라는 여정이 세 글자 안에 이미 들어 있었어요. 카드에 손을 올려 보세요." />
+      <Head no="01" kicker="왜 이 조형인가" title={'글자를 나누어 보니\n방향이 보였어요'} lead="로고를 만들며 처음 한 일은 이름을 나누는 거였어요. w, i, u를 하나씩 떼어보니 각자 하나의 의미를 담고 있었어요. 아래로 모이는 길, 그 위에 선 사람, 그리고 사람을 받아주는 그릇. 입시의 과정이 세 글자 안에 이미 들어 있었어요. 카드에 마우스를 올려 보세요." />
       <div className={s.origin}>
         {items.map((it, i) => (
           <Reveal key={it.ch} delay={i * 0.08} className={s.originCard}>
@@ -252,9 +211,9 @@ function Origin() {
         <Reveal className={s.gatherArt}><Symbol size={200} tone="tile" /></Reveal>
         <div className={s.gatherText}>
           <Reveal><h3>흩어진 조각이 모이면, 문이 돼요</h3></Reveal>
-          <Reveal delay={0.06}><p>세 조각은 따로 있을 때 그저 도형이에요. 그런데 사람(●)을 위에, 길(▼)과 대학(◡)을 그 아래에 모으면 하나의 문이 생겨요. 들어갈 수 있는 입구, 길의 끝에서 만나는 문이에요.</p></Reveal>
-          <Reveal delay={0.12}><p>WIU가 하는 일도 같아요. 여기저기 흩어진 숫자와 소문을 모아 들어갈 수 있는 문으로 보여 주는 것. 그래서 이 조각들은 언제나 모이는 쪽으로만 움직여요.</p></Reveal>
-          <Reveal delay={0.18}><p>도형을 일부러 단순하게 남긴 데에도 뜻이 있어요. 공책 귀퉁이에 낙서처럼 따라 그려도 WIU로 읽히는 로고. 누구나 그릴 수 있어야 누구에게나 열린 길이 되니까요.</p></Reveal>
+          <Reveal delay={0.06}><p>세 조각은 따로 있을 때 그저 도형이에요. 하지만 사람 ● 을 위에, 길 ▼ 과 대학 ◡ 을 그 아래에 배치하면 하나의 문이 만들어져요. 들어갈 수 있는 입구, 준비 끝에 마주하는 문이에요.</p></Reveal>
+          <Reveal delay={0.12}><p>WIU가 하는 일도 같아요. 여기저기 흩어진 데이터와 소문을 모아 들어갈 수 있는 문으로 정리해 보여주는 것. 그래서 이 조각들은 언제나 모이는 방향으로만 움직여요.</p></Reveal>
+          <Reveal delay={0.18}><p>도형을 단순하게 남긴 이유도 분명해요. 공책 귀퉁이에 가볍게 따라 그려도 WIU로 읽히는 로고. 누구나 쉽게 그릴 수 있어야 누구에게나 열린 기준이 되니까요.</p></Reveal>
         </div>
       </div>
     </section>
@@ -266,7 +225,7 @@ function Logo() {
   const [guide, setGuide] = useState(false);
   return (
     <section id="logo" className={s.section}>
-      <Head no="02" kicker="로고" title={'하나의 문,\n두 가지 모습'} lead="모인 조각은 두 가지 모습이 돼요. 세 조각이 문처럼 쌓인 정사각형 심볼은 우리를 알아보는 얼굴이고, 조각이 한 줄로 늘어선 워드마크 wiu는 우리 이름을 소리 내어 읽는 방식이에요. 어느 쪽이든 같은 조각으로만 만들어요." />
+      <Head no="02" kicker="로고" title={'하나의 문,\n두 가지 형태'} lead="모인 조각은 두 가지 형태로 쓰여요. 세 조각이 문처럼 쌓인 정사각형 심볼은 우리를 직관적으로 보여주는 얼굴이고, 조각이 한 줄로 늘어선 워드마크 wiu는 이름을 명확하게 읽는 방식이에요. 어느 쪽이든 같은 조각으로만 구성해요." />
       <div className={s.logoGrid}>
         <Reveal className={`${s.logoCell} ${s.span7}`}>
           <div className={s.logoStage}>
@@ -297,7 +256,7 @@ function Logo() {
           {[96, 64, 48, 32, 24, 16].map(n => (
             <div key={n} className={s.sizeItem}><Symbol size={n} tone="tile" /><span>{n}px</span></div>
           ))}
-          <p className={s.sizeNote}>16px에서는 조각 사이 간격이 1px 아래로 줄어들어요. 그 크기에선 획을 두껍게 한 파비콘 전용 그림을 따로 써요.</p>
+          <p className={s.sizeNote}>16px에서는 조각 사이 간격이 1px 아래로 줄어들어요. 이 크기에서는 획을 두껍게 다듬은 파비콘 전용 그래픽을 따로 써요.</p>
         </Reveal>
       </div>
     </section>
@@ -351,7 +310,7 @@ function Grid() {
   const spec = GRID_SPEC[cols];
   return (
     <section id="grid" className={s.section}>
-      <Head no="03" kicker="그리드" title={'정해진 칸은\n약속이에요'} lead="그리드는 제약이 아니라 독자와의 약속이에요. 어떤 화면에서든 비슷한 자리에서 비슷한 정보를 찾을 수 있게 같은 칸 위에 모든 것을 놓아요. 조각도 칸 하나에 하나씩 맞물려요. 아래 판 위로 마우스를 움직이면 조각이 고개를 들어요." />
+      <Head no="03" kicker="그리드" title={'정해진 칸은\n기준이에요'} lead="그리드는 제약이 아니라 독자와의 약속이에요. 어떤 화면에서든 비슷한 위치에서 원하는 정보를 찾을 수 있도록 같은 칸 위에 모든 요소를 배치해요. 조각도 칸 하나에 하나씩 정확히 맞물려요. 아래 판 위로 마우스를 움직이면 조각이 반응해요." />
       <Reveal><FieldGrid /></Reveal>
       <div className={s.gridDemo}>
         <div className={s.seg} role="tablist" aria-label="컬럼 수">
@@ -393,7 +352,7 @@ function Color() {
   };
   return (
     <section id="color" className={s.section}>
-      <Head no="04" kicker="컬러" title={'불안한 시기에는\n차분한 파랑'} lead="입시는 마음이 흔들리는 시기예요. 그래서 들뜨거나 경고하는 색 대신 맑고 차분한 파랑을 골랐어요. 하늘처럼 늘 그 자리에 있고, 믿고 기대도 되는 색이에요. 색은 하나만 분명하게 쓰고 나머지는 회색으로 받쳐요. 칩을 누르면 색 코드가 복사돼요." />
+      <Head no="04" kicker="컬러" title={'복잡한 시기에는\n차분한 파랑'} lead="입시는 여러 정보 속에서 마음이 흔들리기 쉬운 시기예요. 그래서 자극적이거나 경고하는 색 대신 맑고 차분한 파랑을 골랐어요. 늘 한결같고 신뢰감을 주는 색이에요. 포인트 컬러는 하나만 분명하게 쓰고 나머지는 회색으로 받쳐요. 칩을 누르면 색상 코드가 복사돼요." />
       <Reveal className={s.hueHero}>
         <div className={s.hueBig}><span className={s.hueName}>WIU Blue</span><span className="num">#0066FF</span><span className={s.hueSub}>RGB 0 102 255</span></div>
       </Reveal>
@@ -437,8 +396,8 @@ function Type() {
   const scale = [['Display', 72, 700], ['Title 1', 48, 700], ['Title 2', 32, 700], ['Body', 18, 400], ['Caption', 13, 400]] as const;
   return (
     <section id="type" className={s.section}>
-      <Head no="05" kicker="타이포그래피" title={'꾸미는 글씨보다\n빨리 읽히는 글씨'} lead="시간이 가장 귀한 사람들에게 말을 걸어요. 그래서 화려한 글씨 대신 한눈에 읽히는 글씨를 골랐어요. 서체는 하나만 쓰고, 중요한 것은 크기로 말해요." />
-      <FillText text="숫자는 크게 쓰고 문장은 짧게 끊어요. 숫자는 표처럼 줄을 맞춰 비교하기 쉽게 두고, 한 문장에는 하나의 생각만 담아요. 서체는 Pretendard 하나예요." />
+      <Head no="05" kicker="타이포그래피" title={'꾸미는 글씨보다\n잘 읽히는 글씨'} lead="시간이 가장 부족한 수험생들에게 말을 걸어요. 그래서 화려한 서체 대신 한눈에 들어오는 서체를 골랐어요. 글꼴은 하나만 쓰고, 위계는 크기로 구분해요." />
+      <FillText text="숫자는 크게 쓰고 문장은 짧게 끊어요. 숫자는 표처럼 줄을 맞춰 비교하기 쉽게 두고, 한 문장에는 하나의 정보만 담아요. 서체는 Pretendard 하나예요." />
       <div className={s.marquee} aria-hidden>
         <div className={s.track}>
           {Array.from({ length: 2 }, (_, k) => (
@@ -461,14 +420,14 @@ function Type() {
 /* ── 06 모션 ─────────────────────────────────────── */
 function Motion() {
   const rows: { name: string; ease: number[] | 'linear'; note: string }[] = [
-    { name: '들어오기', ease: [0.22, 1, 0.36, 1], note: '빠르게 출발해 부드럽게 멈춰요. 등장·카드·조각 이동의 기본값' },
-    { name: '강조하기', ease: [0.34, 1.56, 0.64, 1], note: '살짝 넘쳤다 돌아와요. 좋아요·복사 같은 작은 반응에만' },
+    { name: '들어오기', ease: [0.22, 1, 0.36, 1], note: '빠르게 출발해 부드럽게 멈춰요. 등장·카드·조각 이동의 기본값이에요.' },
+    { name: '강조하기', ease: [0.34, 1.56, 0.64, 1], note: '살짝 넘쳤다 돌아와요. 좋아요·복사 같은 가벼운 반응에만 써요.' },
     { name: '기계적', ease: 'linear', note: '쓰지 않아요. 비교용' }
   ];
   const [run, setRun] = useState(0);
   return (
     <section id="motion" className={s.section}>
-      <Head no="06" kicker="모션" title={'조각은 모이고,\n흩어지지 않아요'} lead="모든 움직임은 '모인다'는 방향을 가져요. 화면에 들어올 때 조각이 제자리로 모이고, 나갈 때는 조용히 사라져요." />
+      <Head no="06" kicker="모션" title={'조각은 모이고,\n흩어지지 않아요'} lead="모든 움직임은 '모인다'는 방향성을 가져요. 화면에 들어올 때 조각이 제자리로 모이고, 나갈 때는 조용히 사라져요." />
       <div className={s.easeBox}>
         {rows.map(r => (
           <div key={r.name} className={s.easeRow}>
@@ -493,7 +452,7 @@ function Outro() {
       <Reveal><Symbol size={120} tone="tile" /></Reveal>
       <SplitLines as="h2" className={s.outroTitle} text={'대학으로 가는 길,\nWIU'} />
       <Reveal delay={0.1}><a href="https://www.instagram.com/wiumagazine/" target="_blank" rel="noreferrer" className={s.cta}>인스타그램에서 보기 ↗</a></Reveal>
-      <p className={s.draft}>리브랜딩 시안 · 로고 조형은 확정 전이에요 · 인물 사진은 AI로 만든 이미지예요</p>
+      <p className={s.draft}>리브랜딩 시안 · 로고 조형은 확정 전이에요 · 인물 사진은 AI로 생성한 이미지예요</p>
     </section>
   );
 }

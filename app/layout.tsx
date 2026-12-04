@@ -7,8 +7,8 @@ import { Header, Footer } from '@/components/Chrome';
 import SmoothScroll from '@/components/SmoothScroll';
 
 export const metadata: Metadata = {
-  title: { default: 'WIU — Brand Identity', template: '%s · WIU' },
-  description: 'WIU(Way In University) 브랜드 아이덴티티 — 로고, 그리드, 컬러, 타이포그래피, 모션.'
+  title: { default: 'WIU Magazine', template: '%s · WIU Magazine' },
+  description: 'WIU(Way In University) — 대학으로 가는 길을 함께 정리하는 입시 매거진.'
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ffffff' }, { media: '(prefers-color-scheme: dark)', color: '#17171a' }] };
 

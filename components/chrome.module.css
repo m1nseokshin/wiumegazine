@@ -145,7 +145,7 @@
 .empty { padding: 14px 12px; font-size: 14px; color: var(--ink-2); }
 
 @media (max-width: 1080px) { .nav { gap: 14px; } }
-@media (max-width: 900px) { .nav { display: none; } .in { grid-template-columns: auto 1fr; } .tools { grid-column: 2; } }
+@media (max-width: 560px) { .nav { gap: 12px; } .nav a { font-size: 14px; } }
 @media (max-width: 560px) { .in { gap: 10px; } .tools { gap: 2px; } .logoTxt { display: none; } .logo { font-size: 16px; } .icon { width: 34px; height: 34px; } .field { height: 46px; } .res { gap: 10px; } .resD { display: none; } }
 
 .footer { margin-top: clamp(64px, 9vw, 110px); padding-top: 36px; padding-bottom: 56px; border-top: 1px solid var(--divider); color: var(--ink-2); font-size: 14px; display: grid; gap: 8px; }
@@ -153,3 +153,10 @@
 
 /* 링크로 쓰는 알약 버튼(인스타그램) */
 a.lang { display: inline-flex; align-items: center; }
+
+/* 꼬리: 이름·채널 아이콘 한 줄, 아래에 한 줄 소개와 메일 */
+.footTop { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.footCh { display: flex; gap: 6px; }
+.footCh a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); background: var(--paper-contents); transition: background .2s, color .2s; }
+.footCh a:hover { background: var(--accent); color: #fff; }
+.footMail { font-weight: 700; color: var(--accent); justify-self: start; }

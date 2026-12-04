@@ -1,0 +1,98 @@
+/* 홈. 그리드는 브랜드 페이지와 같다: 12컬럼(거터 24·여백 64·최대 1280) / 8(20·40) / 4(16·20) */
+.page {
+  --brand: #0066ff;
+  --g-gutter: 24px; --g-margin: 64px; --g-max: 1280px;
+  --sec: 160px;
+}
+:root[data-theme="dark"] .page { --brand: #4d94ff; }
+@media (max-width: 1279px) { .page { --g-gutter: 20px; --g-margin: 40px; --sec: 128px; } }
+@media (max-width: 767px) { .page { --g-gutter: 16px; --g-margin: 20px; --sec: 96px; } }
+
+.wrap { max-width: calc(var(--g-max) + var(--g-margin) * 2); margin: 0 auto; padding: 0 var(--g-margin); }
+.kicker { font-size: 15px; font-weight: 700; color: var(--brand); }
+
+/* ── 인트로 영상 칸 ── 영상은 흰 화면으로 시작·끝나서 칸 바탕도 흰색이다 */
+.hero { height: 150vh; position: relative; }
+.stage {
+  position: sticky; top: 76px; margin: 8px var(--g-margin) 0;
+  height: calc(100vh - 100px); overflow: hidden;
+  background: #fff; transform-origin: 50% 0;
+}
+.video { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
+.slot {
+  width: 100%; height: 100%; display: grid; place-items: center;
+  background: var(--paper-contents); border: 2px dashed var(--divider-strong); border-radius: inherit;
+}
+/* 모바일: 세로로 긴 빈 칸 대신 정사각형 칸 하나 */
+@media (max-width: 767px) {
+  .hero { height: auto; }
+  .stage { position: relative; top: 0; height: auto; aspect-ratio: 1; }
+}
+.slot span { font-size: 15px; font-weight: 700; color: var(--ink-low); }
+
+/* ── 한 줄 소개 ── */
+.intro { padding-top: 64px; max-width: 880px; }
+.title { margin-top: 14px; font-size: clamp(44px, 7vw, 96px); line-height: 1.06; letter-spacing: -0.05em; font-weight: 700; }
+.lead { margin-top: 24px; max-width: 600px; font-size: clamp(17px, 1.6vw, 21px); color: var(--ink-2); line-height: 1.65; }
+.more {
+  margin-top: 32px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 15px 24px; border-radius: 999px; background: var(--ink); color: var(--paper);
+  font-weight: 700; transition: transform .25s var(--ease-out), background .25s;
+}
+.more span { transition: transform .25s var(--ease-out); }
+.more:hover { background: var(--brand); color: #fff; }
+.more:hover span { transform: translateX(4px); }
+
+/* ── 채널 ── */
+.section { padding-top: var(--sec); }
+.head { margin-bottom: 48px; }
+.h2 { margin-top: 14px; font-size: clamp(36px, 5.4vw, 72px); line-height: 1.08; letter-spacing: -0.04em; font-weight: 700; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--g-gutter); }
+@media (max-width: 1023px) { .cards { grid-template-columns: 1fr; } }
+.card {
+  position: relative; display: flex; flex-direction: column; min-height: 300px;
+  padding: 32px; border-radius: var(--radius-lg); background: var(--paper-contents); overflow: hidden;
+  transition: background .35s var(--ease-out), color .35s var(--ease-out);
+}
+@media (max-width: 1023px) { .card { min-height: 0; } }
+.cardIcon {
+  width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center;
+  background: var(--paper); color: var(--ink);
+  transition: transform .45s var(--ease-out), background .35s, color .35s;
+}
+.cardName { margin-top: auto; padding-top: 48px; font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.03em; }
+.cardHandle { margin-top: 2px; font-size: 15px; font-weight: 700; color: var(--ink-low); transition: color .35s; }
+.cardDesc { margin-top: 14px; font-size: 16px; line-height: 1.6; color: var(--ink-2); transition: color .35s; }
+.cardArrow {
+  position: absolute; top: 28px; right: 30px; font-size: 26px; font-weight: 700; color: var(--ink-low);
+  transition: transform .35s var(--ease-out), color .35s;
+}
+.card:hover, .card:focus-visible { background: var(--brand); color: #fff; }
+.card:hover .cardIcon, .card:focus-visible .cardIcon { transform: rotate(-8deg) scale(1.08); background: #fff; color: var(--brand); }
+.card:hover .cardHandle, .card:hover .cardDesc, .card:focus-visible .cardHandle, .card:focus-visible .cardDesc { color: rgba(255, 255, 255, .86); }
+.card:hover .cardArrow, .card:focus-visible .cardArrow { transform: translate(4px, -4px); color: #fff; }
+
+/* ── 문의 ── */
+.contact {
+  margin-top: var(--sec); padding: var(--sec) var(--g-margin);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: var(--paper-contents);
+}
+.contact .kicker { margin-top: 28px; }
+.contactNote { margin-top: 20px; max-width: 520px; font-size: clamp(16px, 1.5vw, 19px); color: var(--ink-2); }
+.email {
+  margin-top: 40px; display: inline-flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 20px 28px; border-radius: 24px; transition: background .25s;
+}
+.email:hover { background: var(--paper); }
+.email > span { font-size: clamp(24px, 4.4vw, 56px); font-weight: 700; letter-spacing: -0.035em; color: var(--brand); word-break: break-all; }
+.email em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--ink-low); }
+.mail {
+  margin-top: 16px; display: inline-block; padding: 15px 26px; border-radius: 999px;
+  background: var(--brand); color: #fff; font-weight: 700; transition: transform .25s var(--ease-out);
+}
+.mail:hover { transform: translateY(-3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .cardIcon, .cardArrow, .more, .more span, .mail { transition: none; }
+}

@@ -1,21 +1,16 @@
 'use client';
-// 사이트 머리(로고·섹션 바로가기·테마)와 꼬리. 2026-11-30: 기사는 웹에 올리지 않고 브랜드 소개만 둔다.
+// 사이트 머리(로고·페이지 메뉴·테마)와 꼬리. 2026-12-04: 홈(소개·채널·문의)과 About(브랜드) 두 페이지.
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import c from './chrome.module.css';
+import ChannelIcon from './ChannelIcon';
+import { CHANNELS, CONTACT_EMAIL } from './site';
 
-const IG = 'https://www.instagram.com/wiumagazine/';
-// 페이지 섹션(components/BrandIdentity.tsx의 id)
 const MENU = [
-  { href: '#about', label: 'WIU' },
-  { href: '#people', label: '사람' },
-  { href: '#origin', label: '조형' },
-  { href: '#logo', label: '로고' },
-  { href: '#grid', label: '그리드' },
-  { href: '#color', label: '컬러' },
-  { href: '#type', label: '타이포' },
-  { href: '#motion', label: '모션' }
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' }
 ] as const;
 
 function ThemeToggle() {
@@ -42,6 +37,7 @@ function ThemeToggle() {
 const HEADER_H = 68;   // 붙어 있을 때 헤더 높이(chrome.module.css의 .in과 같은 값)
 
 export function Header() {
+  const pathname = usePathname();
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   // 페이지가 #hdr-trigger를 두면 그 표시가 헤더를 지나갈 때 바 형태로 바뀐다. 없으면 조금만 내려도 바뀐다.
@@ -55,19 +51,19 @@ export function Header() {
       { rootMargin: `-${HEADER_H}px 0px 0px 0px`, threshold: [0, 1] });
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [pathname]);   // 페이지를 옮기면 전환 표시를 다시 찾는다
   useMotionValueEvent(scrollY, 'change', v => { if (!hasTrigger.current) setScrolled(v > 8); });
 
   return (
     <header className={`${c.header} ${scrolled ? c.scrolled : ''}`}>
       <div className={c.bar}>
         <div className={c.in}>
-          <Link href="/" className={c.logo} aria-label="WIU"><i />WIU<span className={c.logoTxt}>BRAND</span></Link>
-          <nav className={c.nav} aria-label="섹션">
-            {MENU.map(x => <a key={x.href} href={x.href}>{x.label}</a>)}
+          <Link href="/" className={c.logo} aria-label="WIU Magazine 홈"><i />WIU<span className={c.logoTxt}>Magazine</span></Link>
+          <nav className={c.nav} aria-label="페이지">
+            {MENU.map(x => <Link key={x.href} href={x.href} aria-current={(pathname.replace(/\/$/, '') || '/') === x.href ? 'page' : undefined}>{x.label}</Link>)}
           </nav>
           <div className={c.tools}>
-            <a className={c.lang} href={IG} target="_blank" rel="noreferrer">Instagram ↗</a>
+            <a className={c.lang} href="/#contact">문의</a>
             <ThemeToggle />
           </div>
         </div>
@@ -79,9 +75,16 @@ export function Header() {
 export function Footer() {
   return (
     <footer className={`wrap ${c.footer}`}>
-      <b>WIU</b>
-      <span>Way In University · 대학으로 가는 길을 여는 입시 매거진 · <a href={IG} target="_blank" rel="noreferrer" style={{ fontWeight: 700, color: 'var(--accent)' }}>Instagram ↗</a></span>
-      <p>이 사이트는 WIU 브랜드 아이덴티티를 소개해요. 콘텐츠는 인스타그램에서 볼 수 있어요.</p>
+      <div className={c.footTop}>
+        <b>WIU Magazine</b>
+        <div className={c.footCh}>
+          {CHANNELS.map(ch => (
+            <a key={ch.id} href={ch.href} target="_blank" rel="noreferrer" aria-label={ch.name} title={ch.name}><ChannelIcon id={ch.id} size={20} /></a>
+          ))}
+        </div>
+      </div>
+      <span>Way In University · 대학으로 가는 길을 함께 정리하는 입시 매거진</span>
+      <a className={c.footMail} href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
     </footer>
   );
 }
