@@ -12,13 +12,14 @@ import h from './home.module.css';
 
 /* ── 인트로 영상 칸 (seed-design.io 방식) ──
    처음엔 화면 전체를 채우고, 내리면 가운데 16:9 둥근 카드로 줄어든다. 줄어드는 동안 바깥은 옅은 회색으로 바뀌어 카드 경계가 드러난다.
-   영상은 흰 화면으로 시작·끝나서 칸 바탕도 흰색(contain이라 잘리는 곳 없음). */
+   영상은 흰 화면으로 시작·끝나서 칸 바탕도 흰색. 데스크톱은 contain(잘리는 곳 없음), 모바일은 cover(빈 여백만 잘림). */
 function IntroStage() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const [vp, setVp] = useState({ w: 1440, h: 900 });
   useEffect(() => {
-    const read = () => setVp({ w: window.innerWidth, h: window.innerHeight });
+    // 모바일 주소창 때문에 innerHeight가 보이는 높이보다 클 수 있어 visualViewport를 우선한다
+    const read = () => setVp({ w: window.innerWidth, h: Math.round(window.visualViewport?.height ?? window.innerHeight) });
     read();
     window.addEventListener('resize', read);
     return () => window.removeEventListener('resize', read);
@@ -28,16 +29,21 @@ function IntroStage() {
   const still = useMotionValue(1);
   const p = reduce ? still : sp;
 
-  // 다 줄어든 카드: 좌우 여백을 두고 최대 1200px, 위아래도 화면 안에 들어오게
-  const margin = vp.w < 768 ? 20 : vp.w < 1280 ? 40 : 64;
+  // 데스크톱: 화면 가득 → 좌우 여백을 둔 16:9 카드(최대 1200px, 위아래도 화면 안).
+  // 모바일(세로 화면): 16:9를 그대로 넣으면 로고가 손톱만 해져서, 영상을 화면보다 크게 채우고(cover, 잘리는 건 빈 흰 여백뿐)
+  //   시작 칸은 폭 × 1.05배 높이(로고가 화면 폭의 8할쯤), 끝 카드는 정사각형으로 줄인다.
+  const mobile = vp.w < 768;
+  const margin = mobile ? 20 : vp.w < 1280 ? 40 : 64;
   let cw = Math.min(1200, vp.w - margin * 2);
-  let ch = (cw * 9) / 16;
+  let ch = mobile ? cw : (cw * 9) / 16;
   const maxH = vp.h - 176;
-  if (ch > maxH) { ch = maxH; cw = (ch * 16) / 9; }
+  if (!mobile && ch > maxH) { ch = maxH; cw = (ch * 16) / 9; }
+  const sw = vp.w;
+  const sh = mobile ? Math.min(vp.h, vp.w * 1.05) : vp.h;
 
-  const width = useTransform(p, [0, 0.8], [vp.w, cw]);
-  const height = useTransform(p, [0, 0.8], [vp.h, ch]);
-  const radius = useTransform(p, [0, 0.8], [0, vp.w < 768 ? 20 : 32]);
+  const width = useTransform(p, [0, 0.8], [sw, cw]);
+  const height = useTransform(p, [0, 0.8], [sh, ch]);
+  const radius = useTransform(p, [0, 0.8], [0, mobile ? 24 : 32]);
   const shadow = useTransform(p, [0, 0.8], ['0 0px 0px -40px rgba(0,0,0,0)', '0 40px 90px -40px rgba(0,30,90,0.28)']);
   const backdrop = useTransform(p, [0.05, 0.7], [0, 1]);
   const hint = useTransform(p, [0, 0.12], [1, 0]);

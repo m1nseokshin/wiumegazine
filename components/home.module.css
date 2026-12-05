@@ -12,8 +12,8 @@
 .kicker { font-size: 15px; font-weight: 700; color: var(--brand); }
 
 /* ── 인트로 영상 칸 ── 화면 가득 → 내리면 가운데 16:9 카드로 줄어든다(seed-design.io 방식) */
-.hero { height: 210vh; position: relative; }
-.heroSticky { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; display: grid; place-items: center; }
+.hero { height: 210vh; position: relative; margin-top: -68px; /* 헤더(68px, sticky) 밑까지 올려 첫 화면을 꽉 채운다 */ }
+.heroSticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
 .heroBg { position: absolute; inset: 0; background: var(--paper-contents); -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
 .stage { position: relative; overflow: hidden; background: #fff; will-change: width, height; }
 .video { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
@@ -21,10 +21,10 @@
   width: 100%; height: 100%; display: grid; place-items: center;
   background: var(--paper-contents); border: 2px dashed var(--divider-strong); border-radius: inherit;
 }
-.hint { position: absolute; left: 50%; bottom: 22px; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-low); pointer-events: none; }
+.hint { position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-low); pointer-events: none; }
 .hint i { width: 1px; height: 28px; background: currentColor; transform-origin: top; animation: hint 1.6s var(--ease-out) infinite; }
 @keyframes hint { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
-@media (max-width: 767px) { .hero { height: 170vh; } }
+@media (max-width: 767px) { .hero { height: 170vh; } .video { object-fit: cover; } }
 @media (prefers-reduced-motion: reduce) { .hero { height: auto; } .heroSticky { position: relative; height: auto; padding: 96px 0 24px; } }
 .slot span { font-size: 15px; font-weight: 700; color: var(--ink-low); }
 
