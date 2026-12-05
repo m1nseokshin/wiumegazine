@@ -83,6 +83,7 @@ export function Footer() {
       </div>
       <span>Way Into University · 대학으로 가는 길</span>
       <a className={c.footMail} href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      <small className={c.footCopy}>© 2026 WIU Magazine. All rights reserved.</small>
     </footer>
   );
 }
