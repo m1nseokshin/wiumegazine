@@ -4,7 +4,7 @@
 //   흐름: 히어로(조각이 모여 문) → 왜 WIU인가(흩어진 정보가 기준으로 모이는 연출) → 이름 → 미션·비전·목표(겹쳐 쌓이는 카드)
 //        → 지키는 것 → 사람 → 만드는 것(가로로 흐르는 시리즈) → 로고 이야기(짧게) → 마무리
 //   '동작 줄이기'면 스크롤 연출 대신 마지막 상태를 그린다.
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react';
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTime, useTransform, type MotionValue } from 'motion/react';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Reveal, SplitLines } from './motion';
 import HeaderTrigger from './HeaderTrigger';
@@ -27,12 +27,27 @@ const POSES: Record<string, { kind: Kind; at: Pose[] }> = {
 };
 const STOPS = [0, 0.3, 0.48, 0.72, 1];
 
+// 흩어진 첫 화면에서 조각마다 다른 박자로 둥실둥실 떠다닌다. [속도, 위상, 좌우 폭, 위아래 폭, 기울기]
+const DRIFT: Record<string, [number, number, number, number, number]> = {
+  t1: [0.9, 0.0, 7, 11, 6], t2: [0.7, 2.1, 9, 9, 8], dt: [1.1, 4.0, 6, 13, 0], st: [0.8, 1.2, 8, 10, 7], cp: [1.0, 3.3, 7, 12, 5]
+};
+
 function HeroPiece({ id, p }: { id: string; p: MotionValue<number> }) {
   const { kind, at } = POSES[id];
-  const x = useTransform(p, STOPS, at.map(a => a[0]));
-  const y = useTransform(p, STOPS, at.map(a => a[1]));
+  const reduce = useReducedMotion();
+  const time = useTime();
+  // 조각이 모이기 시작하면 흔들림을 줄여서 wiu 글자가 정확히 맞춰지게
+  const amp = useTransform(p, [0, 0.22], reduce ? [0, 0] : [1, 0]);
+  const [sp, ph, ax, ay, ar] = DRIFT[id];
+  const wave = (k: number, off = 0) => useTransform([time, amp] as MotionValue<number>[], ([t, a]: number[]) => Math.sin((t / 1000) * sp * k + ph + off) * a);
+  const dx = wave(0.6, 1.3), dy = wave(1), dr = wave(0.8, 2.2);
+  const bx = useTransform(p, STOPS, at.map(a => a[0]));
+  const by = useTransform(p, STOPS, at.map(a => a[1]));
+  const br = useTransform(p, STOPS, at.map(a => a[3]));
+  const x = useTransform([bx, dx] as MotionValue<number>[], ([b, d]: number[]) => b + d * ax);
+  const y = useTransform([by, dy] as MotionValue<number>[], ([b, d]: number[]) => b + d * ay);
+  const rotate = useTransform([br, dr] as MotionValue<number>[], ([b, d]: number[]) => b + d * ar);
   const scale = useTransform(p, STOPS, at.map(a => a[2]));
-  const rotate = useTransform(p, STOPS, at.map(a => a[3]));
   const opacity = useTransform(p, STOPS, at.map(a => a[4]));
   return (
     <motion.g style={{ x, y, opacity }}>
@@ -274,7 +289,7 @@ function Pillars() {
 function Values() {
   const values: { k: string; kind: Kind; p: string }[] = [
     { k: '정확하게', kind: 'tri', p: '확인한 것만 써요. 숫자는 대학이 공개한 자료에서 가져오고, 확실하지 않은 이야기는 싣지 않아요.' },
-    { k: '다정하게', kind: 'dot', p: '불안을 부추기지 않아요. 먼저 입시를 겪어 본 선배처럼 쉬운 말로 차분하게 설명해요.' },
+    { k: '다정하게', kind: 'dot', p: '‘지금 안 하면 늦는다’ 같은 말로 겁주지 않아요. 낯선 입시 용어는 처음 보는 사람도 알 수 있게 풀어서 써요.' },
     { k: '대담하게', kind: 'cup', p: '모두 궁금해하지만 아무도 정리하지 않던 주제를 다뤄요. 티어, 라이벌처럼 민감한 이야기도 피하지 않아요.' }
   ];
   return (
