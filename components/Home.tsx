@@ -88,7 +88,7 @@ function Channels() {
       <div className={h.cards}>
         {CHANNELS.map((c, i) => (
           <Reveal key={c.id} delay={i * 0.08}>
-            <motion.a href={c.href} target="_blank" rel="noreferrer" className={`lg lg-card ${h.card}`} data-ch={c.id} whileHover={{ y: -8 }} transition={{ type: 'spring', stiffness: 320, damping: 24 }}>
+            <motion.a href={c.href} target="_blank" rel="noreferrer" className={`soft ${h.card}`} data-ch={c.id} whileHover={{ y: -8 }} transition={{ type: 'spring', stiffness: 320, damping: 24 }}>
               <span className={h.cardIcon}><ChannelIcon id={c.id} size={30} /></span>
               <span className={h.cardName}>{c.name}</span>
               <span className={h.cardHandle}>{c.handle}</span>

@@ -48,7 +48,7 @@
 .card {
   position: relative; display: flex; flex-direction: column; min-height: 300px;
   padding: 32px; border-radius: var(--radius-lg); overflow: hidden;
-  transition: --lg-tint .35s var(--ease-out), color .35s var(--ease-out), transform .55s cubic-bezier(.34, 1.56, .64, 1);
+  transition: --soft-base .35s var(--ease-out), --soft-glow .35s var(--ease-out), color .35s var(--ease-out);
 }
 @media (max-width: 1023px) { .card { min-height: 0; } }
 .cardIcon {
@@ -63,7 +63,7 @@
   position: absolute; top: 28px; right: 30px; font-size: 26px; font-weight: 700; color: var(--ink-low);
   transition: transform .35s var(--ease-out), color .35s;
 }
-.card:hover, .card:focus-visible { --lg-tint: color-mix(in srgb, var(--brand) 88%, transparent); color: #fff; }
+.card:hover, .card:focus-visible { --soft-base: var(--brand); --soft-glow: rgba(255, 255, 255, .34); color: #fff; }
 .card:hover .cardIcon, .card:focus-visible .cardIcon { transform: rotate(-8deg) scale(1.08); background: #fff; color: var(--brand); }
 .card:hover .cardHandle, .card:hover .cardDesc, .card:focus-visible .cardHandle, .card:focus-visible .cardDesc { color: rgba(255, 255, 255, .86); }
 .card:hover .cardArrow, .card:focus-visible .cardArrow { transform: translate(4px, -4px); color: #fff; }
