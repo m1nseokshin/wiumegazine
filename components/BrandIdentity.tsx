@@ -173,7 +173,7 @@ function GatherChip({ c, p, w, h, chipW }: { c: (typeof CHIPS)[number]; p: Motio
   const strike = useTransform(p, [0.08, 0.2], ['0%', '100%']);
   const on = useTransform(p, [0.55, 0.66], [0, 1]);
   return (
-    <motion.div className={`${s.gChip} ${c.drop ? s.gDrop : ''}`} style={{ x, y, rotate, opacity, width: c.drop ? 'auto' : chipW }}>
+    <motion.div className={`lg lg-card ${s.gChip} ${c.drop ? s.gDrop : ''}`} style={{ x, y, rotate, opacity, width: c.drop ? 'auto' : chipW }}>
       <motion.span className={s.gTint} style={{ opacity: on }} aria-hidden />
       <span className={s.gText}>{c.t}</span>
       {c.drop && <motion.i className={s.gStrike} style={{ width: strike }} aria-hidden />}
@@ -205,7 +205,7 @@ function Gather() {
           <motion.p style={{ opacity: cap[2] }}>확인한 것만 모아 <b>한 장의 기준</b>으로</motion.p>
         </div>
         <div ref={stageRef} className={s.gStage}>
-          <motion.div className={s.gFrame} style={{ opacity: frame, scale: frameScale, width: chipW * 2 + 12 + 40 }} aria-hidden>
+          <motion.div className={`lg lg-card ${s.gFrame}`} style={{ opacity: frame, scale: frameScale, width: chipW * 2 + 12 + 40 }} aria-hidden>
             <span><i className={s.gDot} />WIU 기준표</span>
           </motion.div>
           {CHIPS.map(c => <GatherChip key={c.t} c={c} p={p} w={box.w} h={box.h} chipW={chipW} />)}
@@ -258,7 +258,7 @@ function PillarCard({ it, i, n, p }: { it: (typeof PILLARS)[number]; i: number; 
   const artRot = useTransform(p, [Math.max(0, start - 1 / n), start + 1 / n], reduce ? [0, 0] : [-30, 12]);
   return (
     <div className={s.pillarSlot} style={{ top: `calc(88px + ${i * 22}px)` }}>
-      <motion.article className={`${s.pillar} ${s['pt_' + it.tone]}`} style={{ scale }}>
+      <motion.article className={`lg lg-card ${s.pillar} ${s['pt_' + it.tone]}`} style={{ scale }}>
         <div className={s.pillarText}>
           <p className={s.pillarEn}><span className="num">0{i + 1}</span> {it.en} · {it.ko}</p>
           <h3>{it.title.split('\n').map((l, k) => <span key={k}>{l}</span>)}</h3>
@@ -298,7 +298,7 @@ function Values() {
       <div className={s.values}>
         {values.map((v, i) => (
           <Reveal key={v.k} delay={i * 0.08} className={s.valueWrap}>
-            <div className={s.value} tabIndex={0}>
+            <div className={`lg lg-card ${s.value}`} tabIndex={0}>
               <svg viewBox="-50 -50 100 100" className={s.valueArt} aria-hidden><Piece kind={v.kind} /></svg>
               <span className={s.valueNo}>0{i + 1}</span>
               <h3>{v.k}</h3>
@@ -400,7 +400,7 @@ function Series() {
         <div className={flat ? undefined : s.seriesSticky}>
           <motion.div ref={trackRef} className={s.track} style={flat ? undefined : { x }}>
             {SERIES.map((c, i) => (
-              <article key={c.name} className={`${s.sCard} ${s['st_' + c.tone]}`}>
+              <article key={c.name} className={`lg lg-card ${s.sCard} ${s['st_' + c.tone]}`}>
                 <div className={s.sTop}><span className={s.sTag}>{c.tag}</span><span className="num">{String(i + 1).padStart(2, '0')}</span></div>
                 <svg viewBox="-60 -60 120 120" className={s.sArt} aria-hidden><Piece kind={c.kind} /></svg>
                 <div className={s.sBody}>
@@ -436,7 +436,7 @@ function Origin() {
       <div className={s.origin}>
         {items.map((it, i) => (
           <Reveal key={it.ch} delay={i * 0.08} className={s.originCard}>
-            <div className={s.originArt} tabIndex={0} aria-label={`${it.ch} → ${it.name}`}>
+            <div className={`lg lg-card ${s.originArt}`} tabIndex={0} aria-label={`${it.ch} → ${it.name}`}>
               <span className={s.glyph}>{it.ch}</span>
               <svg viewBox="-80 -60 160 120" className={s.prims} aria-hidden>
                 {it.kinds.map((k, j) => (

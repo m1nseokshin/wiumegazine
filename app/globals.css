@@ -74,8 +74,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    Apple Liquid Glass 참고: 콘텐츠 위에 뜬 조작 요소(헤더·버튼)에만 쓰고, 유리 위에 유리를 겹치지 않는다.
    층: 옅은 틴트 + 흐림·채도(뒤 내용) → 가장자리 굴절(GlassFX, 크로미움) → 위쪽 반사광·안쪽 빛 번짐 →
    비스듬한 테두리 하이라이트(::before) → 포인터를 따라오는 빛(--mx/--my). 누르면 젤리처럼 살짝 눌린다. */
+@property --lg-tint { syntax: '<color>'; inherits: false; initial-value: transparent; }
 .lg {
-  --lg-tint: color-mix(in srgb, var(--paper) 18%, transparent);
+  --lg-tint: color-mix(in srgb, var(--paper) var(--lg-a, 18%), transparent);
   --lg-blur: 6px;
   --lg-hi: rgba(255, 255, 255, .9);
   --lg-glow: rgba(255, 255, 255, .28);
@@ -87,11 +88,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(200%) brightness(1.06);
   backdrop-filter: blur(var(--lg-blur)) saturate(200%) brightness(1.06);
   box-shadow:
+    var(--lg-drop, 0 0 #0000),
     inset 0 1px 1px var(--lg-hi),
     inset 0 -1px 1px rgba(255, 255, 255, .3),
     inset 0 0 14px var(--lg-glow),
     inset 0 -10px 18px -12px rgba(255, 255, 255, .45);
-  transition: transform .55s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s, background-color .3s;
+  transition: transform .55s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s, background-color .3s, --lg-tint .4s;
 }
 :root[data-lg="refract"] .lg {
   -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(200%) brightness(1.06);
@@ -106,12 +108,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 button.lg:active, a.lg:active { transform: scale(.95); }
 button.lg:hover, a.lg:hover { --lg-glow: rgba(255, 255, 255, .45); }
 
+/* 유리 카드: 버튼과 같은 층을 큰 박스에. 바탕이 단색이라 옅은 회색 틴트 + 바깥 그림자로 떠 보이게 */
+.lg-card { --lg-tint: color-mix(in srgb, var(--paper-contents) 72%, transparent); --lg-blur: 12px; --lg-drop: 0 24px 48px -30px rgba(0, 30, 90, .3); }
+.lg-brand { --lg-tint: color-mix(in srgb, var(--brand) 86%, transparent); --lg-hi: rgba(255, 255, 255, .7); --lg-glow: rgba(255, 255, 255, .22); }
+.lg-ink { --lg-tint: color-mix(in srgb, #17171a 88%, transparent); --lg-hi: rgba(255, 255, 255, .35); --lg-glow: rgba(255, 255, 255, .08); }
+
 /* 강조 버튼: 브랜드 블루로 물든 유리 */
 .lg-tint { --lg-tint: color-mix(in srgb, var(--accent) 82%, transparent); --lg-hi: rgba(255, 255, 255, .7); --lg-glow: rgba(255, 255, 255, .22); color: #fff; }
 button.lg-tint:hover, a.lg-tint:hover { --lg-tint: color-mix(in srgb, var(--accent) 92%, transparent); }
 
+:root[data-theme="dark"] { --lg-a: 30%; }
 :root[data-theme="dark"] .lg {
-  --lg-tint: color-mix(in srgb, var(--paper) 30%, transparent);
   --lg-hi: rgba(255, 255, 255, .32);
   --lg-glow: rgba(255, 255, 255, .08);
   background:

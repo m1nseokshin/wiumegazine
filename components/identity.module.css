@@ -52,22 +52,22 @@
 .gStage { position: relative; overflow: visible; }
 .gFrame {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%; height: 268px; margin-top: 12px;
-  border-radius: var(--radius-lg); background: var(--paper);
-  box-shadow: 0 24px 64px -24px color-mix(in srgb, var(--brand) 45%, transparent), 0 0 0 1px color-mix(in srgb, var(--brand) 18%, transparent);
+  border-radius: var(--radius-lg); --lg-tint: color-mix(in srgb, var(--paper) 55%, transparent);
+  --lg-drop: 0 24px 64px -24px color-mix(in srgb, var(--brand) 45%, transparent), 0 0 0 1px color-mix(in srgb, var(--brand) 18%, transparent);
 }
 .gFrame span { position: absolute; top: 18px; left: 22px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--brand); letter-spacing: .02em; }
 .gDot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
 .gChip {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%; height: 46px; padding: 0 18px;
   display: flex; align-items: center; gap: 10px; border-radius: 14px; white-space: nowrap;
-  background: var(--paper); border: 1px solid var(--divider-strong); font-size: 15px; font-weight: 700; color: var(--ink);
-  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, .25); overflow: hidden;
+  --lg-tint: color-mix(in srgb, var(--paper) 62%, transparent); --lg-drop: 0 8px 24px -14px rgba(0, 0, 0, .25); --lg-blur: 8px;
+  font-size: 15px; font-weight: 700; color: var(--ink); overflow: hidden;
 }
 @media (max-width: 767px) { .gChip { font-size: 13px; padding: 0 12px; height: 42px; } }
 .gText { position: relative; z-index: 1; overflow: hidden; text-overflow: ellipsis; }
 .gTint { position: absolute; inset: 0; background: color-mix(in srgb, var(--brand) 9%, var(--paper)); }
 .gCheck { position: relative; z-index: 1; margin-left: auto; color: var(--brand); font-size: 14px; }
-.gDrop { color: var(--ink-low); border-style: dashed; }
+.gDrop { color: var(--ink-low); border: 1px dashed var(--divider-strong); }
 .gStrike { position: absolute; z-index: 2; left: 14px; top: 50%; height: 2px; max-width: calc(100% - 28px); background: #ff3b6b; }
 
 /* ── 이름 ── */
@@ -86,12 +86,12 @@
 .pillar {
   position: relative; height: 100%; border-radius: clamp(28px, 3vw, 44px); overflow: hidden; transform-origin: 50% 0;
   display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; padding: clamp(28px, 5vw, 72px);
-  box-shadow: 0 -12px 40px -24px rgba(0, 0, 0, .35);
+  --lg-drop: 0 -12px 40px -24px rgba(0, 0, 0, .35); --lg-blur: 18px;
 }
-.pt_blue { background: var(--brand); color: #fff; }
-.pt_ink { background: #17171a; color: #f2f3f5; }
-.pt_soft { background: var(--paper-contents); color: var(--ink); border: 1px solid var(--divider); }
-:root[data-theme="dark"] .pt_ink { background: #0b0b0d; }
+.pt_blue { --lg-tint: color-mix(in srgb, var(--brand) 90%, transparent); --lg-hi: rgba(255, 255, 255, .7); --lg-glow: rgba(255, 255, 255, .22); color: #fff; }
+.pt_ink { --lg-tint: color-mix(in srgb, #17171a 92%, transparent); --lg-hi: rgba(255, 255, 255, .35); --lg-glow: rgba(255, 255, 255, .08); color: #f2f3f5; }
+.pt_soft { --lg-tint: color-mix(in srgb, var(--paper-contents) 88%, transparent); color: var(--ink); }
+:root[data-theme="dark"] .pt_ink { --lg-tint: color-mix(in srgb, #0b0b0d 92%, transparent); }
 .pillarText { grid-column: 1 / span 8; position: relative; z-index: 1; }
 @media (max-width: 1279px) { .pillarText { grid-column: 1 / -1; } }
 .pillarEn { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
@@ -110,16 +110,16 @@
 @media (max-width: 1023px) { .values { grid-template-columns: 1fr; } }
 .valueWrap { display: flex; }
 .value {
-  position: relative; flex: 1; overflow: hidden; border-radius: var(--radius-lg); background: var(--paper-contents);
+  position: relative; flex: 1; overflow: hidden; border-radius: var(--radius-lg);
   padding: 32px 28px 36px; min-height: 340px; display: flex; flex-direction: column; justify-content: flex-end;
-  transition: background .45s var(--ease-out), color .45s var(--ease-out), transform .45s var(--ease-out); outline-offset: 4px;
+  transition: --lg-tint .45s var(--ease-out), color .45s var(--ease-out), transform .45s var(--ease-out); outline-offset: 4px;
 }
 .valueArt { position: absolute; top: 28px; right: 28px; width: 84px; height: 84px; color: var(--brand); transition: transform .7s var(--ease-out), color .45s; }
 .valueNo { font-size: 13px; font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; transition: color .45s; }
 .value h3 { margin-top: 10px; font-size: clamp(30px, 3vw, 40px); letter-spacing: -0.035em; }
 .value p { margin-top: 12px; color: var(--ink-2); font-size: 16px; line-height: 1.7; transition: color .45s; }
 @media (hover: hover) {
-  .value:hover, .value:focus-visible { background: var(--brand); color: #fff; transform: translateY(-6px); }
+  .value:hover, .value:focus-visible { --lg-tint: color-mix(in srgb, var(--brand) 88%, transparent); color: #fff; transform: translateY(-6px); }
   .value:hover p, .value:focus-visible p, .value:hover .valueNo, .value:focus-visible .valueNo { color: rgba(255, 255, 255, .86); }
   .value:hover .valueArt, .value:focus-visible .valueArt { color: #fff; transform: rotate(-18deg) scale(1.5) translate(-6px, 6px); }
 }
@@ -162,10 +162,10 @@
   transition: transform .5s var(--ease-out);
 }
 @media (hover: hover) { .sCard:hover { transform: translateY(-8px); } .sCard:hover .sArt { transform: rotate(24deg) scale(1.1); } }
-.st_blue { background: var(--brand); color: #fff; }
-.st_ink { background: #17171a; color: #f2f3f5; }
-.st_soft { background: var(--paper-contents); color: var(--ink); }
-.st_sky { background: color-mix(in srgb, var(--brand) 14%, var(--paper)); color: var(--ink); }
+.st_blue { --lg-tint: color-mix(in srgb, var(--brand) 86%, transparent); --lg-hi: rgba(255, 255, 255, .7); --lg-glow: rgba(255, 255, 255, .22); color: #fff; }
+.st_ink { --lg-tint: color-mix(in srgb, #17171a 88%, transparent); --lg-hi: rgba(255, 255, 255, .35); --lg-glow: rgba(255, 255, 255, .08); color: #f2f3f5; }
+.st_soft { color: var(--ink); }
+.st_sky { --lg-tint: color-mix(in srgb, var(--brand) 16%, transparent); color: var(--ink); }
 .sTop { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; position: relative; z-index: 1; }
 .sTag { padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, currentColor 14%, transparent); }
 .sArt { position: absolute; right: -36px; top: 22%; width: 62%; color: currentColor; opacity: .16; transition: transform .7s var(--ease-out); }
@@ -188,7 +188,7 @@
 .originCard h3 { margin-top: 20px; font-size: 22px; letter-spacing: -0.02em; }
 .originCard p { margin-top: 8px; color: var(--ink-2); font-size: 16px; line-height: 1.7; }
 .originArt {
-  position: relative; aspect-ratio: 1; border-radius: var(--radius-lg); background: var(--paper-contents);
+  position: relative; aspect-ratio: 1; border-radius: var(--radius-lg);
   display: grid; place-items: center; overflow: hidden; outline-offset: 4px; cursor: default;
 }
 .glyph, .prims { grid-area: 1 / 1; transition: transform .6s var(--ease-out), opacity .45s var(--ease-out); }
