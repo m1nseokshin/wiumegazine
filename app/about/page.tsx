@@ -3,7 +3,7 @@ import BrandIdentity from '@/components/BrandIdentity';
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'WIU의 아이덴티티. w·i·u에서 떼어낸 세 조각으로 만든 로고, 그리드, 컬러, 타이포그래피, 모션 원칙.'
+  description: 'WIU(Way Into University, 대학으로 가는 길)가 하려는 일. 흩어진 입시 정보를 누구나 비교할 수 있는 기준으로 정리하는 매거진의 미션·비전·목표.'
 };
 
 export default function About() {
