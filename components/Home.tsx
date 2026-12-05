@@ -1,29 +1,58 @@
 'use client';
-// 홈: 브랜드 인트로 영상(자리만) → 한 줄 소개 → 채널 바로가기(인스타·틱톡·유튜브) → 문의 메일.
+// 홈: 브랜드 인트로 영상(화면 가득 → 스크롤하면 카드로, 반복 재생) → 한 줄 소개 → 채널 바로가기(인스타·틱톡·유튜브) → 문의 메일.
 // 브랜드 설명은 /about(BrandIdentity)에 둔다. 2026-12-04 사이트를 두 페이지로 나눔.
 import Link from 'next/link';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { useRef, useState } from 'react';
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
 import { Reveal, SplitLines } from './motion';
 import { Symbol } from './brand';
 import ChannelIcon from './ChannelIcon';
 import { CHANNELS, CONTACT_EMAIL, INTRO_VIDEO } from './site';
 import h from './home.module.css';
 
-/* ── 인트로 영상 칸: 내리면 화면 가득한 칸이 둥근 카드로 물러난다 ── */
+/* ── 인트로 영상 칸 (seed-design.io 방식) ──
+   처음엔 화면 전체를 채우고, 내리면 가운데 16:9 둥근 카드로 줄어든다. 줄어드는 동안 바깥은 옅은 회색으로 바뀌어 카드 경계가 드러난다.
+   영상은 흰 화면으로 시작·끝나서 칸 바탕도 흰색(contain이라 잘리는 곳 없음). */
 function IntroStage() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const scale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1, 0.9]);
-  const radius = useTransform(scrollYProgress, [0, 1], reduce ? [28, 28] : [12, 40]);
+  const [vp, setVp] = useState({ w: 1440, h: 900 });
+  useEffect(() => {
+    const read = () => setVp({ w: window.innerWidth, h: window.innerHeight });
+    read();
+    window.addEventListener('resize', read);
+    return () => window.removeEventListener('resize', read);
+  }, []);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const sp = useSpring(scrollYProgress, { stiffness: 220, damping: 34, mass: 0.3 });
+  const still = useMotionValue(1);
+  const p = reduce ? still : sp;
+
+  // 다 줄어든 카드: 좌우 여백을 두고 최대 1200px, 위아래도 화면 안에 들어오게
+  const margin = vp.w < 768 ? 20 : vp.w < 1280 ? 40 : 64;
+  let cw = Math.min(1200, vp.w - margin * 2);
+  let ch = (cw * 9) / 16;
+  const maxH = vp.h - 176;
+  if (ch > maxH) { ch = maxH; cw = (ch * 16) / 9; }
+
+  const width = useTransform(p, [0, 0.8], [vp.w, cw]);
+  const height = useTransform(p, [0, 0.8], [vp.h, ch]);
+  const radius = useTransform(p, [0, 0.8], [0, vp.w < 768 ? 20 : 32]);
+  const shadow = useTransform(p, [0, 0.8], ['0 0px 0px -40px rgba(0,0,0,0)', '0 40px 90px -40px rgba(0,30,90,0.28)']);
+  const backdrop = useTransform(p, [0.05, 0.7], [0, 1]);
+  const hint = useTransform(p, [0, 0.12], [1, 0]);
+
   return (
     <section ref={ref} className={h.hero} aria-label="WIU 인트로">
-      <motion.div className={h.stage} style={{ scale, borderRadius: radius }}>
-        {INTRO_VIDEO
-          ? <video className={h.video} src={INTRO_VIDEO} autoPlay={!reduce} muted playsInline preload="auto" aria-label="WIU 브랜드 인트로 영상" />
-          : <div className={h.slot}><span>브랜드 인트로 영상이 들어갈 자리</span></div>}
-      </motion.div>
+      <div className={h.heroSticky}>
+        <motion.div className={h.heroBg} style={{ opacity: backdrop }} aria-hidden />
+        <motion.div className={h.stage} style={{ width, height, borderRadius: radius, boxShadow: shadow }}>
+          {INTRO_VIDEO
+            ? <video className={h.video} src={INTRO_VIDEO} autoPlay={!reduce} loop={!reduce} muted playsInline preload="auto" aria-label="WIU 브랜드 인트로 영상" />
+            : <div className={h.slot}><span>브랜드 인트로 영상이 들어갈 자리</span></div>}
+        </motion.div>
+        <motion.div className={h.hint} style={{ opacity: hint }} aria-hidden><span>Scroll</span><i /></motion.div>
+      </div>
     </section>
   );
 }

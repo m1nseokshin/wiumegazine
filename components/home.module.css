@@ -11,23 +11,21 @@
 .wrap { max-width: calc(var(--g-max) + var(--g-margin) * 2); margin: 0 auto; padding: 0 var(--g-margin); }
 .kicker { font-size: 15px; font-weight: 700; color: var(--brand); }
 
-/* ── 인트로 영상 칸 ── 영상은 흰 화면으로 시작·끝나서 칸 바탕도 흰색이다 */
-.hero { height: 150vh; position: relative; }
-.stage {
-  position: sticky; top: 76px; margin: 8px var(--g-margin) 0;
-  height: calc(100vh - 100px); overflow: hidden;
-  background: #fff; transform-origin: 50% 0;
-}
+/* ── 인트로 영상 칸 ── 화면 가득 → 내리면 가운데 16:9 카드로 줄어든다(seed-design.io 방식) */
+.hero { height: 210vh; position: relative; }
+.heroSticky { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; display: grid; place-items: center; }
+.heroBg { position: absolute; inset: 0; background: var(--paper-contents); -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.stage { position: relative; overflow: hidden; background: #fff; will-change: width, height; }
 .video { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
 .slot {
   width: 100%; height: 100%; display: grid; place-items: center;
   background: var(--paper-contents); border: 2px dashed var(--divider-strong); border-radius: inherit;
 }
-/* 모바일: 세로로 긴 빈 칸 대신 정사각형 칸 하나 */
-@media (max-width: 767px) {
-  .hero { height: auto; }
-  .stage { position: relative; top: 0; height: auto; aspect-ratio: 1; }
-}
+.hint { position: absolute; left: 50%; bottom: 22px; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-low); pointer-events: none; }
+.hint i { width: 1px; height: 28px; background: currentColor; transform-origin: top; animation: hint 1.6s var(--ease-out) infinite; }
+@keyframes hint { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+@media (max-width: 767px) { .hero { height: 170vh; } }
+@media (prefers-reduced-motion: reduce) { .hero { height: auto; } .heroSticky { position: relative; height: auto; padding: 96px 0 24px; } }
 .slot span { font-size: 15px; font-weight: 700; color: var(--ink-low); }
 
 /* ── 한 줄 소개 ── */
