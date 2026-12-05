@@ -9,4 +9,4 @@ export const CHANNELS = [
 export type ChannelId = (typeof CHANNELS)[number]['id'];
 
 // 홈 첫 화면의 브랜드 인트로 영상. 파일을 public/media에 넣고 경로를 적으면 빈 칸 대신 영상이 나온다.
-export const INTRO_VIDEO = '';
+export const INTRO_VIDEO = '/media/brand/intro.mp4';
