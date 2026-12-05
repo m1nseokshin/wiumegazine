@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { EASE, Reveal, SplitLines } from './motion';
 import HeaderTrigger from './HeaderTrigger';
 import s from './identity.module.css';
+import { asset } from './site';
 
 import { LogoMark, Piece, Symbol, Wordmark, type Kind } from './brand';
 
@@ -141,7 +142,7 @@ function WideShot() {
   return (
     <div ref={ref} className={s.wide}>
       <motion.div className={s.wideFrame} style={{ clipPath }}>
-        <motion.img src="/media/people/gate.jpg" alt="캠퍼스 정문을 함께 걸어 들어가며 웃는 대학생 세 명" style={{ scale }} />
+        <motion.img src={asset("/media/people/gate.jpg")} alt="캠퍼스 정문을 함께 걸어 들어가며 웃는 대학생 세 명" style={{ scale }} />
         <div className={s.wideCap}>
           <SplitLines as="h2" className={s.wideTitle} text={'같은 목표를 향해\n준비하는 사람들'} />
           <Reveal delay={0.1}><p>WIU의 독자는 단순한 점수가 아니라 각자의 고민을 안고 입시를 준비하는 사람들이에요. 오늘도 대학 진학을 앞두고 고민하며 한 걸음씩 나아가는 수험생들이요.</p></Reveal>
@@ -171,9 +172,9 @@ function People() {
       <WideShot />
       <div className={s.wrap}>
         <div className={s.shots}>
-          <Shot src="/media/people/study.jpg" alt="스터디카페에서 함께 공부하다 웃음이 터진 수험생 두 명" title="고민이 깊어질수록, 참고할 수 있는 기준"
+          <Shot src={asset("/media/people/study.jpg")} alt="스터디카페에서 함께 공부하다 웃음이 터진 수험생 두 명" title="고민이 깊어질수록, 참고할 수 있는 기준"
             text="정답을 대신 정해주지는 않아요. 대신 비교 가능한 데이터와 먼저 경험한 사람들의 이야기를 함께 제공해요. 혼자 막막하게 고민하지 않도록요." shift={40} />
-          <Shot src="/media/people/phone.jpg" alt="휴대폰 화면을 함께 보며 두 팔을 들고 기뻐하는 학생 두 명" title="그리고 마침내, 합격하는 순간"
+          <Shot src={asset("/media/people/phone.jpg")} alt="휴대폰 화면을 함께 보며 두 팔을 들고 기뻐하는 학생 두 명" title="그리고 마침내, 합격하는 순간"
             text="긴 준비 끝에 원하는 대학에 닿는 날을 생각하며 만들어요. 그날의 후련한 표정이 우리가 가장 바라는 결과예요." shift={-40} />
         </div>
       </div>

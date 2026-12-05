@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import c from './chrome.module.css';
 import ChannelIcon from './ChannelIcon';
 import { LogoMark } from './brand';
-import { CHANNELS, CONTACT_EMAIL } from './site';
+import { CHANNELS, CONTACT_EMAIL, asset } from './site';
 
 const MENU = [
   { href: '/', label: 'Home' },
@@ -61,7 +61,7 @@ export function Header() {
             {MENU.map(x => <Link key={x.href} href={x.href} aria-current={(pathname.replace(/\/$/, '') || '/') === x.href ? 'page' : undefined}>{x.label}</Link>)}
           </nav>
           <div className={c.tools}>
-            <a className={c.lang} href="/#contact">문의</a>
+            <a className={c.lang} href={asset('/#contact')}>문의</a>
             <ThemeToggle />
           </div>
         </div>

@@ -1,6 +1,6 @@
 /* 디자인 토큰: 인스타 카드와 같은 seed-design light 값(brand/tokens.json). 배경 화이트 고정, primary #0066FF. */
-@font-face { font-family: Pretendard; font-weight: 400; font-display: swap; src: url('/fonts/Pretendard-Regular.woff2') format('woff2'); }
-@font-face { font-family: Pretendard; font-weight: 700; font-display: swap; src: url('/fonts/Pretendard-Bold.woff2') format('woff2'); }
+@font-face { font-family: Pretendard; font-weight: 400; font-display: swap; src: url('../public/fonts/Pretendard-Regular.woff2') format('woff2'); }
+@font-face { font-family: Pretendard; font-weight: 700; font-display: swap; src: url('../public/fonts/Pretendard-Bold.woff2') format('woff2'); }
 
 :root {
   --paper: #ffffff;

@@ -8,5 +8,9 @@ export const CHANNELS = [
 ] as const;
 export type ChannelId = (typeof CHANNELS)[number]['id'];
 
+// GitHub Pages처럼 하위 경로(/wiumegazine)에 올릴 때 public 파일 주소 앞에 붙는 경로. 로컬에서는 빈 값.
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+export const asset = (path: string) => `${BASE_PATH}${path}`;
+
 // 홈 첫 화면의 브랜드 인트로 영상. 파일을 public/media에 넣고 경로를 적으면 빈 칸 대신 영상이 나온다.
-export const INTRO_VIDEO = '/media/brand/intro.mp4';
+export const INTRO_VIDEO = asset('/media/brand/intro.mp4');
