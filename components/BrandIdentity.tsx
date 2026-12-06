@@ -12,6 +12,7 @@ import ChannelIcon from './ChannelIcon';
 import s from './identity.module.css';
 import { CHANNELS, asset } from './site';
 import { Piece, Symbol, type Kind } from './brand';
+import { useMediaReady } from './skeleton';
 
 const useIsoLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
@@ -318,10 +319,11 @@ function WideShot() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start start'] });
   const scale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1.18, 1]);
   const clipPath = useTransform(scrollYProgress, (v: number) => (reduce ? 'none' : `inset(0 ${(10 * (1 - v)).toFixed(2)}% round ${Math.round(32 * (1 - v))}px)`));
+  const img = useMediaReady<HTMLImageElement>();
   return (
     <div ref={ref} className={s.wide}>
-      <motion.div className={s.wideFrame} style={{ clipPath }}>
-        <motion.img src={asset('/media/people/gate.jpg')} alt="캠퍼스 정문을 함께 걸어 들어가며 웃는 대학생 세 명" style={{ scale }} />
+      <motion.div className={`${s.wideFrame} ${img.ready ? '' : 'skel'}`} style={{ clipPath }}>
+        <motion.img ref={img.ref} onLoad={img.done} className="media-fade" data-ready={img.ready} src={asset('/media/people/gate.jpg')} alt="캠퍼스 정문을 함께 걸어 들어가며 웃는 대학생 세 명" style={{ scale }} />
         <div className={s.wideCap}>
           <SplitLines as="h2" className={s.wideTitle} text={'점수가 아니라\n사람을 봐요'} />
           <Reveal delay={0.1}><p>WIU의 독자는 등급 한 줄이 아니라 각자의 고민을 안고 입시를 준비하는 사람들이에요. 오늘도 한 걸음씩 대학 문에 다가가는 수험생과 그 곁의 가족이요.</p></Reveal>
@@ -337,9 +339,10 @@ function Shot({ src, alt, title, text, shift }: { src: string; alt: string; titl
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [shift, -shift]);
   const imgY = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['-6%', '6%']);
+  const img = useMediaReady<HTMLImageElement>();
   return (
     <motion.figure ref={ref} className={s.shot} style={{ y }}>
-      <div className={s.shotImg}><motion.img src={src} alt={alt} style={{ y: imgY, scale: 1.14 }} /></div>
+      <div className={`${s.shotImg} ${img.ready ? '' : 'skel'}`}><motion.img ref={img.ref} onLoad={img.done} className="media-fade" data-ready={img.ready} src={src} alt={alt} style={{ y: imgY, scale: 1.14 }} /></div>
       <figcaption><h3>{title}</h3><p>{text}</p></figcaption>
     </motion.figure>
   );

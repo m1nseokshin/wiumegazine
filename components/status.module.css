@@ -1,0 +1,15 @@
+/* 404 */
+.wrap { position: relative; min-height: calc(100vh - 68px); min-height: calc(100svh - 68px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 48px var(--g-margin, 20px) 64px; overflow: hidden; }
+.big { display: flex; align-items: flex-end; gap: .04em; font-size: clamp(120px, 24vw, 300px); font-weight: 700; line-height: .82; letter-spacing: -0.06em; color: var(--ink); user-select: none; }
+.dotBtn { all: unset; cursor: pointer; display: block; width: .72em; height: .72em; margin: 0 .02em .02em; }
+.dot { width: 100%; height: 100%; display: block; color: var(--accent); overflow: visible; }
+.lost { position: absolute; inset: 0; pointer-events: none; }
+.tri { position: absolute; width: clamp(56px, 7vw, 92px); left: 12%; top: 20%; color: var(--accent); }
+.cup { position: absolute; width: clamp(56px, 7vw, 92px); right: 12%; top: 28%; color: var(--ink); opacity: .9; }
+@media (max-width: 767px) { .tri { left: 6%; top: 12%; } .cup { right: 6%; top: 16%; } }
+.copy { margin-top: clamp(36px, 5vw, 56px); display: flex; flex-direction: column; align-items: center; }
+.kicker { font-size: 14px; font-weight: 700; color: var(--accent); }
+.title { margin-top: 12px; font-size: clamp(30px, 4.4vw, 52px); letter-spacing: -0.04em; line-height: 1.15; font-weight: 700; }
+.lead { margin-top: 14px; max-width: 460px; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.7; color: var(--ink-2); }
+.actions { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.actions a { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 700; font-size: 15px; }

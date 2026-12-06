@@ -80,6 +80,26 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     var(--soft-base);
 }
 
+/* ── 로딩 스켈레톤 (.skel) ─────────────────────────────────────────
+   회색 박스 위로 옅은 빛이 왼쪽에서 오른쪽으로 지나간다. ::after는 칸마다 다른 용도로 쓰는 곳이 있어 ::before를 쓴다. */
+.skel { position: relative; overflow: hidden; background-color: var(--paper-contents); }
+.skel::before {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--paper) 75%, transparent) 50%, transparent);
+  animation: skel-sweep 1.5s ease-in-out infinite; animation-delay: inherit;
+}
+@keyframes skel-sweep { to { transform: translateX(100%); } }
+.media-fade { opacity: 0; transition: opacity .7s var(--ease-out); }
+.media-fade[data-ready="true"] { opacity: 1; }
+.skel-page { min-height: 100vh; }
+.skel-hero { height: min(70vh, 640px); margin: 0 auto; max-width: calc(var(--g-max, 1200px) + var(--g-margin, 40px) * 2); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.skel-body { max-width: calc(var(--g-max, 1200px) + var(--g-margin, 40px) * 2); margin: 0 auto; padding: 64px var(--g-margin, 20px) 0; }
+.skel-line { border-radius: 10px; }
+.skel-cards { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--g-gutter, 20px); }
+.skel-card { height: 280px; border-radius: var(--radius-lg); }
+@media (max-width: 1023px) { .skel-cards { grid-template-columns: 1fr; } .skel-card { height: 160px; } }
+@media (prefers-reduced-motion: reduce) { .skel::before { animation: none; } .media-fade { transition: none; } }
+
 /* ── 리퀴드 글래스 (.lg) ───────────────────────────────────────────
    Apple Liquid Glass 참고: 콘텐츠 위에 뜬 조작 요소(헤더·버튼)에만 쓰고, 유리 위에 유리를 겹치지 않는다.
    층: 옅은 틴트 + 흐림·채도(뒤 내용) → 가장자리 굴절(GlassFX, 크로미움) → 위쪽 반사광·안쪽 빛 번짐 →

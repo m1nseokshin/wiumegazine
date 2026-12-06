@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Reveal, SplitLines } from './motion';
 import { Symbol } from './brand';
 import ChannelIcon from './ChannelIcon';
+import { useMediaReady } from './skeleton';
 import { CHANNELS, CONTACT_EMAIL, INTRO_VIDEO } from './site';
 import h from './home.module.css';
 
@@ -47,14 +48,15 @@ function IntroStage() {
   const shadow = useTransform(p, [0, 0.8], ['0 0px 0px -40px rgba(0,0,0,0)', '0 40px 90px -40px rgba(0,30,90,0.28)']);
   const backdrop = useTransform(p, [0.05, 0.7], [0, 1]);
   const hint = useTransform(p, [0, 0.12], [1, 0]);
+  const vid = useMediaReady<HTMLVideoElement>();
 
   return (
     <section ref={ref} className={h.hero} aria-label="WIU 인트로">
       <div className={h.heroSticky}>
         <motion.div className={h.heroBg} style={{ opacity: backdrop }} aria-hidden />
-        <motion.div className={h.stage} style={{ width, height, borderRadius: radius, boxShadow: shadow }}>
+        <motion.div className={`${h.stage} ${vid.ready ? '' : `skel ${h.stageLoading}`}`} style={{ width, height, borderRadius: radius, boxShadow: shadow }}>
           {INTRO_VIDEO
-            ? <video className={h.video} src={INTRO_VIDEO} autoPlay={!reduce} loop={!reduce} muted playsInline preload="auto" aria-label="WIU 브랜드 인트로 영상" />
+            ? <video ref={vid.ref} onLoadedData={vid.done} data-ready={vid.ready} className={`media-fade ${h.video}`} src={INTRO_VIDEO} autoPlay={!reduce} loop={!reduce} muted playsInline preload="auto" aria-label="WIU 브랜드 인트로 영상" />
             : <div className={h.slot}><span>브랜드 인트로 영상이 들어갈 자리</span></div>}
         </motion.div>
         <motion.div className={h.hint} style={{ opacity: hint }} aria-hidden><span>Scroll</span><i /></motion.div>
