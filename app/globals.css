@@ -70,22 +70,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 :root[data-theme="dark"] .emblem-circle { background: #fff; border-radius: 50%; box-shadow: 0 0 0 3px #fff; }
 :root[data-theme="dark"] .emblem:not(.emblem-circle) { background: #fff; border-radius: 8px; box-shadow: 0 0 0 4px #fff; }
 
-/* ── 소프트 박스 (.soft) ───────────────────────────────────────────
-   단색 박스 위쪽 모서리에 원형으로 번지는 옅은 빛. 색은 변수로 바꾸고, @property로 등록해 호버 때 부드럽게 넘어간다. */
-@property --soft-base { syntax: '<color>'; inherits: false; initial-value: transparent; }
-@property --soft-glow { syntax: '<color>'; inherits: false; initial-value: transparent; }
-.soft {
-  --soft-base: var(--paper-contents);
-  --soft-glow: color-mix(in srgb, var(--brand) 18%, transparent);
-  background:
-    radial-gradient(120% 85% at var(--soft-x, 92%) var(--soft-y, -8%), var(--soft-glow), transparent 68%),
-    var(--soft-base);
-}
-.soft-blue { --soft-base: var(--brand); --soft-glow: rgba(255, 255, 255, .34); }
-.soft-ink { --soft-base: #17171a; --soft-glow: color-mix(in srgb, var(--brand) 55%, transparent); }
-.soft-sky { --soft-base: color-mix(in srgb, var(--brand) 9%, var(--paper)); --soft-glow: color-mix(in srgb, var(--brand) 30%, transparent); }
-:root[data-theme="dark"] .soft-ink { --soft-base: #0b0b0d; }
-
 /* ── 리퀴드 글래스 (.lg) ───────────────────────────────────────────
    Apple Liquid Glass 참고: 콘텐츠 위에 뜬 조작 요소(헤더·버튼)에만 쓰고, 유리 위에 유리를 겹치지 않는다.
    층: 옅은 틴트 + 흐림·채도(뒤 내용) → 가장자리 굴절(GlassFX, 크로미움) → 위쪽 반사광·안쪽 빛 번짐 →
