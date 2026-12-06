@@ -162,10 +162,10 @@
   transition: transform .5s var(--ease-out);
 }
 @media (hover: hover) { .sCard:hover { transform: translateY(-8px); } .sCard:hover .sArt { transform: rotate(24deg) scale(1.1); } }
-.st_blue { background: var(--brand); color: #fff; }
-.st_ink { background: #17171a; color: #f2f3f5; }
-.st_soft { background: var(--paper-contents); color: var(--ink); }
-.st_sky { background: color-mix(in srgb, var(--brand) 14%, var(--paper)); color: var(--ink); }
+.st_blue { --soft-base: var(--brand); --soft-glow: rgba(255, 255, 255, .34); color: #fff; }
+.st_ink { --soft-base: #17171a; --soft-glow: color-mix(in srgb, var(--brand) 55%, transparent); color: #f2f3f5; }
+.st_soft { color: var(--ink); }
+.st_sky { --soft-base: color-mix(in srgb, var(--brand) 12%, var(--paper)); --soft-glow: color-mix(in srgb, var(--brand) 30%, transparent); color: var(--ink); }
 .sTop { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; position: relative; z-index: 1; }
 .sTag { padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, currentColor 14%, transparent); }
 .sArt { position: absolute; right: -36px; top: 22%; width: 62%; color: currentColor; opacity: .16; transition: transform .7s var(--ease-out); }

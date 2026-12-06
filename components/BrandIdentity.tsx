@@ -400,7 +400,7 @@ function Series() {
         <div className={flat ? undefined : s.seriesSticky}>
           <motion.div ref={trackRef} className={s.track} style={flat ? undefined : { x }}>
             {SERIES.map((c, i) => (
-              <article key={c.name} className={`${s.sCard} ${s['st_' + c.tone]}`}>
+              <article key={c.name} className={`soft ${s.sCard} ${s['st_' + c.tone]}`}>
                 <div className={s.sTop}><span className={s.sTag}>{c.tag}</span><span className="num">{String(i + 1).padStart(2, '0')}</span></div>
                 <svg viewBox="-60 -60 120 120" className={s.sArt} aria-hidden><Piece kind={c.kind} /></svg>
                 <div className={s.sBody}>
