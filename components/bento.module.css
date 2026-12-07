@@ -17,15 +17,15 @@
     grid-template-areas: "tier tier" "logo count" "region region" "card dday" "phrase phrase";
   }
 }
-/* 모바일: 7칸을 한 줄로 쌓지 않고 seed-design처럼 일부만 골라 짠다 — 티어(가로 전체) 아래에 카드뉴스(세로로 길게) + 로고·D-day(오른쪽 위아래).
-   정시 비중·지역 길·문구 칸은 모바일에서 뺀다. */
+/* 모바일: 7칸을 한 줄로 쌓지 않고 seed-design처럼 일부만 골라 짠다 — 카드뉴스(왼쪽 세로로 길게) + 로고·D-day(오른쪽 위아래).
+   호텔경영 티어·정시 비중·지역 길·문구 칸은 모바일에서 뺀다(2026-12-07 사용자). */
 @media (max-width: 639px) {
   .bento {
     grid-template-columns: 1.12fr 1fr;
-    grid-template-rows: 460px 178px 222px;
-    grid-template-areas: "tier tier" "card logo" "card dday";
+    grid-template-rows: 178px 222px;
+    grid-template-areas: "card logo" "card dday";
   }
-  .tile[data-area="count"], .tile[data-area="region"], .tile[data-area="phrase"] { display: none; }
+  .tile[data-area="tier"], .tile[data-area="count"], .tile[data-area="region"], .tile[data-area="phrase"] { display: none; }
 }
 
 .tile { position: relative; overflow: hidden; border-radius: var(--radius-lg, 28px); }
