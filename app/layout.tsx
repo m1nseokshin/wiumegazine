@@ -6,10 +6,20 @@ import { MotionRoot } from '@/components/motion';
 import { Header, Footer } from '@/components/Chrome';
 import SmoothScroll from '@/components/SmoothScroll';
 import GlassFX from '@/components/GlassFX';
+import { SITE_DESC, SITE_NAME, SITE_URL, share } from '@/components/site';
 
 export const metadata: Metadata = {
-  title: { default: 'WIU Magazine', template: '%s · WIU Magazine' },
-  description: 'WIU(Way Into University) — 대학으로 가는 길. 입시를 함께 정리하는 매거진.'
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
+  description: SITE_DESC,
+  applicationName: SITE_NAME,
+  keywords: ['WIU', 'WIU Magazine', '위우', '대학으로 가는 길', 'Way Into University', '입시', '학과 티어', '대학 티어', '입결', '경쟁률', '정시', '수시', '편입'],
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  ...share('/', SITE_NAME, SITE_DESC),
+  robots: { index: true, follow: true },
+  // 구글 서치 콘솔·네이버 서치어드바이저에 사이트를 등록하면 받는 확인 코드를 여기에 넣는다.
+  // verification: { google: '...', other: { 'naver-site-verification': '...' } },
+  formatDetection: { telephone: false, email: false, address: false }
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ffffff' }, { media: '(prefers-color-scheme: dark)', color: '#17171a' }] };
 

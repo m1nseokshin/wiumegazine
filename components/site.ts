@@ -1,4 +1,14 @@
-// 사이트 공통 정보: 채널 주소와 문의 메일. 바꿀 일이 있으면 여기만 고친다.
+// 사이트 공통 정보: 주소·이름·채널·문의 메일. 바꿀 일이 있으면 여기만 고친다.
+export const SITE_URL = 'https://wiumag.me';
+export const SITE_NAME = 'WIU Magazine';
+export const SITE_DESC = '대학으로 가는 길(Way Into University). 흩어진 입시 정보를 학과 티어·입결·경쟁률처럼 비교할 수 있는 기준으로 정리하는 입시 매거진이에요.';
+// 공유 미리보기(OG·트위터) 공통값. 페이지에서 openGraph·twitter를 쓰면 위 단계 값을 통째로 덮어쓰므로 항상 이걸 펼쳐 넣는다.
+const OG_IMAGE = { url: '/opengraph-image.png', width: 1200, height: 630, alt: 'WIU Magazine — 대학으로 가는 길, Way Into University 입시 매거진 (wiumag.me)' };
+export const share = (path: string, title: string, description: string) => ({
+  alternates: { canonical: path },
+  openGraph: { type: 'website' as const, locale: 'ko_KR', siteName: SITE_NAME, url: path, title, description, images: [OG_IMAGE] },
+  twitter: { card: 'summary_large_image' as const, title, description, images: [OG_IMAGE.url] }
+});
 export const CONTACT_EMAIL = 'wiumagazine@gmail.com';
 
 export const CHANNELS = [
