@@ -1,4 +1,4 @@
-# main에 푸시하면 정적 사이트(out/)를 빌드해 GitHub Pages(https://m1nseokshin.github.io/wiumegazine/)에 올린다.
+# main에 푸시하면 정적 사이트(out/)를 빌드해 GitHub Pages에 올린다. 주소는 https://wiumag.me (저장소 Pages 설정의 사용자 도메인).
 name: Deploy to GitHub Pages
 on:
   push:
@@ -22,8 +22,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-        env:
-          NEXT_PUBLIC_BASE_PATH: /wiumegazine
       - run: touch out/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
