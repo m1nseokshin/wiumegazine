@@ -51,6 +51,20 @@ export function Header() {
     check();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);   // 페이지를 옮기면 전환 표시를 다시 찾는다
+  // 모바일: 내릴 때 숨고 올릴 때 다시 나타난다(바가 투명해서 내용과 겹치지 않게). 맨 위 80px 안에서는 늘 보인다.
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY, d = y - lastY.current;
+      if (y < 80) setHidden(false);
+      else if (d > 6) setHidden(true);
+      else if (d < -6) setHidden(false);
+      if (Math.abs(d) > 6 || y < 80) lastY.current = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   useMotionValueEvent(scrollY, 'change', check);
 
   // 모바일 메뉴: Esc·링크·페이지 이동으로 닫고, 열린 동안 뒤 화면 스크롤을 막고, 닫히면 메뉴 버튼으로 초점을 돌린다
@@ -70,7 +84,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className={`${c.header} ${scrolled ? c.scrolled : ''} ${open ? c.menuOpen : ''}`}>
+    <header className={`${c.header} ${scrolled ? c.scrolled : ''} ${open ? c.menuOpen : ''} ${hidden && !open ? c.mHidden : ''}`}>
       <div className={`lg ${c.bar}`}>
         <div className={c.in}>
           <Link href="/" className={c.logo} aria-label="WIU Magazine 홈"><LogoMark height={20} color="var(--accent)" title="WIU" /><span className={c.logoTxt}>WIU Magazine</span></Link>

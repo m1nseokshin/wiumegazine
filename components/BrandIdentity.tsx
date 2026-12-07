@@ -471,7 +471,6 @@ function Outro() {
           ))}
         </div>
       </Reveal>
-      <p className={s.draft}>인물 사진은 AI로 생성한 이미지예요</p>
     </section>
   );
 }
