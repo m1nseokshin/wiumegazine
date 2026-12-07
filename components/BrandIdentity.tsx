@@ -220,7 +220,7 @@ function Why() {
   return (
     <section id="why" className={s.section}>
       <Head no="Why" kicker="왜 WIU인가" title={'정보는 넘치는데\n기준은 없었어요'} />
-      <FillText text="경쟁률과 입결은 여기저기 흩어져 있고, 어떤 말을 믿어야 할지 헷갈려요. 물어볼 선배가 있는 친구와 없는 친구의 출발선도 달라요. WIU는 대학이 직접 공개한 자료를 모아 같은 잣대로 다시 정리해요. 누구나 스스로 고를 수 있도록요." />
+      <FillText text="경쟁률과 입결은 여기저기 흩어져 있고, 어떤 말을 믿어야 할지 헷갈려요. 주변에 물어볼 사람이 있느냐 없느냐에 따라 출발선도 달라져요. WIU는 대학이 직접 공개한 자료를 모아 같은 잣대로 다시 정리해요. 그 기준을 보고 고르는 건 각자의 몫이에요." />
       <Gather />
     </section>
   );
@@ -234,7 +234,7 @@ function Name() {
         <Reveal className={s.nameRow}><b>W</b><span>ay</span><em>길</em></Reveal>
         <Reveal className={s.nameRow} delay={0.06}><b>I</b><span>nto</span><em>으로</em></Reveal>
         <Reveal className={s.nameRow} delay={0.12}><b>U</b><span>niversity</span><em>대학</em></Reveal>
-        <Reveal delay={0.18}><p className={s.nameNote}>WIU는 Way Into University, <b>대학으로 가는 길</b>이라는 뜻이에요. 출발선에서 대학 문 앞까지, 그 길 전체를 같이 걷겠다는 마음을 이름에 담았어요.</p></Reveal>
+        <Reveal delay={0.18}><p className={s.nameNote}>WIU는 Way Into University, <b>대학으로 가는 길</b>의 줄임말이에요. 출발선에서 대학 문 앞까지, 그 길을 처음부터 끝까지 같이 가려고 지은 이름이에요.</p></Reveal>
       </div>
     </section>
   );
@@ -243,11 +243,11 @@ function Name() {
 /* ── 미션·비전·목표: 스크롤하면 카드가 겹쳐 쌓인다 ─────────── */
 const PILLARS: { en: string; ko: string; kind: Kind; title: string; text: string; list?: string[]; tone: 'blue' | 'ink' | 'soft' }[] = [
   { en: 'Mission', ko: '미션', kind: 'tri', tone: 'blue', title: '흩어진 입시 정보를\n누구나 비교할 수 있는 기준으로',
-    text: '대학이 공개한 모집요강, 경쟁률, 입결을 직접 모아요. 같은 잣대로 다시 정리해서 한눈에 비교할 수 있게 만들어요. 검색창을 열 번 열지 않아도 되도록요.' },
+    text: '대학이 공개한 모집요강, 경쟁률, 입결을 직접 모아 한 표에 나란히 놓아요. 검색창을 몇 번씩 열지 않아도 한눈에 비교할 수 있어요.' },
   { en: 'Vision', ko: '비전', kind: 'dot', tone: 'ink', title: '어디에 살든\n같은 정보로 시작하는 입시',
     text: '학원가 옆에 살지 않아도, 물어볼 선배가 없어도 괜찮아요. 휴대폰 하나로 누구나 같은 출발선에 서는 입시를 만들고 싶어요.' },
   { en: 'Goal', ko: '목표', kind: 'cup', tone: 'soft', title: '모든 대학과 학과를\n한 장의 지도 위에',
-    text: '숫자 몇 개가 아니라 대학을 고르는 데 필요한 전부를 한곳에 모으는 것이 목표예요.',
+    text: '대학을 고를 때 알고 싶은 것들을 한곳에 모으는 게 목표예요.',
     list: ['전국 4년제 대학의 학과를 같은 기준으로 비교해요', '매일 아침 한 편씩, 꾸준히 쌓아요', '입결 너머 대학의 역사와 이야기까지 담아요'] }
 ];
 
@@ -291,7 +291,7 @@ function Values() {
   const values: { k: string; kind: Kind; p: string }[] = [
     { k: '정확하게', kind: 'tri', p: '확인한 것만 써요. 숫자는 대학이 공개한 자료에서 가져오고, 확실하지 않은 이야기는 싣지 않아요.' },
     { k: '다정하게', kind: 'dot', p: '‘지금 안 하면 늦는다’ 같은 말로 겁주지 않아요. 낯선 입시 용어는 처음 보는 사람도 알 수 있게 풀어서 써요.' },
-    { k: '대담하게', kind: 'cup', p: '모두 궁금해하지만 아무도 정리하지 않던 주제를 다뤄요. 티어, 라이벌처럼 민감한 이야기도 피하지 않아요.' }
+    { k: '대담하게', kind: 'cup', p: '다들 궁금해하면서도 대놓고 말하지 않던 주제를 다뤄요. 티어, 라이벌처럼 민감한 이야기도 피하지 않아요.' }
   ];
   return (
     <section id="values" className={s.section}>
@@ -326,7 +326,7 @@ function WideShot() {
         <motion.img ref={img.ref} onLoad={img.done} className="media-fade" data-ready={img.ready} src={asset('/media/people/gate.jpg')} alt="캠퍼스 정문을 함께 걸어 들어가며 웃는 대학생 세 명" style={{ scale }} />
         <div className={s.wideCap}>
           <SplitLines as="h2" className={s.wideTitle} text={'점수가 아니라\n사람을 봐요'} />
-          <Reveal delay={0.1}><p>WIU의 독자는 등급 한 줄이 아니라 각자의 고민을 안고 입시를 준비하는 사람들이에요. 오늘도 한 걸음씩 대학 문에 다가가는 수험생과 그 곁의 가족이요.</p></Reveal>
+          <Reveal delay={0.1}><p>WIU를 읽는 사람들은 저마다 다른 고민을 안고 입시를 준비해요. 오늘도 한 걸음씩 대학 문에 다가가는 수험생, 그리고 그 곁의 가족이요.</p></Reveal>
         </div>
       </motion.div>
     </div>
@@ -355,9 +355,9 @@ function People() {
       <div className={s.wrap}>
         <div className={s.shots}>
           <Shot src={asset('/media/people/study.jpg')} alt="스터디카페에서 함께 공부하다 웃음이 터진 수험생 두 명" title="막막할 때 꺼내 보는 기준"
-            text="정답을 대신 정해 주지는 않아요. 대신 비교할 수 있는 숫자와 먼저 겪은 사람들의 이야기를 함께 놓아 둬요. 혼자 막막하지 않도록요." shift={40} />
+            text="정답을 정해 주지는 않아요. 비교할 수 있는 숫자와 먼저 겪은 사람들의 이야기를 나란히 놓아 둘 뿐이에요. 막막할 때 언제든 펼쳐 볼 수 있게요." shift={40} />
           <Shot src={asset('/media/people/phone.jpg')} alt="휴대폰 화면을 함께 보며 두 팔을 들고 기뻐하는 학생 두 명" title="그리고 마침내, 합격하는 날"
-            text="긴 준비 끝에 원하는 대학에 닿는 날을 생각하며 만들어요. 그날의 후련한 표정이 우리가 가장 바라는 결과예요." shift={-40} />
+            text="긴 준비 끝에 원하는 대학에 닿는 날. 그날 짓게 될 후련한 표정을 떠올리며 하나씩 만들어요." shift={-40} />
         </div>
       </div>
     </section>
@@ -366,7 +366,7 @@ function People() {
 
 /* ── 만드는 것: 세로 스크롤을 가로로 흐르게 ─────────── */
 const SERIES: { tag: string; name: string; q: string; text: string; kind: Kind; tone: 'blue' | 'ink' | 'soft' | 'sky' }[] = [
-  { tag: '카드뉴스', name: '학과 티어', q: '같은 학과,\n우리 학교는 어디쯤일까', text: '입결과 인지도를 함께 놓고 학과별로 줄을 세워요. 댓글로 받은 의견도 반영해요.', kind: 'tri', tone: 'blue' },
+  { tag: '카드뉴스', name: '학과 티어', q: '같은 학과,\n우리 학교는 어디쯤일까', text: '입결과 인지도를 함께 놓고 학과마다 높은 순으로 나눠 봐요. 댓글로 받은 의견도 반영해요.', kind: 'tri', tone: 'blue' },
   { tag: '카드뉴스', name: '지역 티어', q: '서울만\n대학이 아니니까', text: '권역마다 대학 지도를 따로 그려요. 거점국립대부터 지역 강소대까지요.', kind: 'cup', tone: 'soft' },
   { tag: '카드뉴스', name: '라이벌', q: '맞수끼리 붙여 보면\n보이는 것', text: '비슷한 듯 다른 두 학교를 입결, 캠퍼스, 분위기로 나란히 비교해요.', kind: 'dot', tone: 'ink' },
   { tag: '카드뉴스', name: '입시 달력', q: '놓치면 끝나는\n날짜들', text: '원서, 서류, 시험 당일까지 지금 챙겨야 할 것만 골라 알려 드려요.', kind: 'stem', tone: 'sky' },
@@ -430,12 +430,12 @@ function Series() {
 function Origin() {
   const items: { ch: string; kinds: Kind[]; name: string; desc: string }[] = [
     { ch: 'w', kinds: ['tri', 'tri'], name: '▼ 길', desc: '여러 갈래의 고민이 한 방향으로 모이는 모양이에요. 길은 결국 직접 딛고 가는 것이라 꼭짓점이 아래를 향해요.' },
-    { ch: 'i', kinds: ['dot', 'stem'], name: '● 사람', desc: '이야기의 중심은 점수가 아니라 사람이에요. 그래서 모서리 없는 원으로 그렸어요.' },
-    { ch: 'u', kinds: ['cup'], name: '◡ 대학', desc: '대학은 걸러내기 전에 받아들이는 곳이어야 해요. 그래서 위가 열린 그릇 모양 그대로 두었어요.' }
+    { ch: 'i', kinds: ['dot', 'stem'], name: '● 사람', desc: '모든 이야기는 결국 사람에게서 시작해요. 그래서 모서리 없는 둥근 원으로 그렸어요.' },
+    { ch: 'u', kinds: ['cup'], name: '◡ 대학', desc: '대학은 걸러내기 전에 먼저 받아들이는 곳이어야 해요. 위가 열린 그릇 모양을 그대로 둔 이유예요.' }
   ];
   return (
     <section id="logo" className={s.section}>
-      <Head no="Logo" kicker="로고에 담은 이야기" title={'이름 안에\n이미 길이 있었어요'} lead="w, i, u를 하나씩 떼어 보니 길 ▼, 사람 ●, 대학 ◡ 이 나왔어요. 길을 따라 사람이 대학에 닿는 순서, WIU가 하는 일 그대로예요." />
+      <Head no="Logo" kicker="로고에 담은 이야기" title={'이름 안에\n이미 길이 있었어요'} lead="w, i, u를 하나씩 떼어 보니 길 ▼, 사람 ●, 대학 ◡이 나왔어요. 길을 따라 사람이 대학에 닿는 순서, WIU가 하는 일 그대로예요." />
       <div className={s.origin}>
         {items.map((it, i) => (
           <Reveal key={it.ch} delay={i * 0.08} className={s.originCard}>
