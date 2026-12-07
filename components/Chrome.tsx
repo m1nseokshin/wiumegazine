@@ -141,14 +141,13 @@ export function Footer() {
   return (
     <footer className={`wrap ${c.footer}`}>
       <div className={c.footTop}>
-        <span className={c.footLogo}><LogoMark height={18} color="var(--accent)" /><b>WIU Magazine</b></span>
+        <span className={c.footLogo}><LogoMark height={18} color="var(--accent)" title="WIU Magazine" /></span>
         <div className={c.footCh}>
           {CHANNELS.map(ch => (
             <a key={ch.id} href={ch.href} target="_blank" rel="noreferrer" aria-label={ch.name} title={ch.name}><ChannelIcon id={ch.id} size={20} /></a>
           ))}
         </div>
       </div>
-      <span>Way Into University · 대학으로 가는 길</span>
       <a className={c.footMail} href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       <small className={c.footCopy}>© 2026 WIU Magazine. All rights reserved.</small>
     </footer>
