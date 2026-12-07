@@ -1,5 +1,5 @@
 'use client';
-// 홈: 브랜드 인트로 영상(화면 가득 → 스크롤하면 카드로, 반복 재생) → 한 줄 소개 → 채널 바로가기(인스타·틱톡·유튜브) → 문의 메일.
+// 홈: 브랜드 인트로 영상(화면 가득 → 스크롤하면 카드로, 반복 재생) → 벤토(우리 콘텐츠 장면이 타일마다 반복) → 한 줄 소개 → 채널 바로가기(인스타·틱톡·유튜브) → 문의 메일.
 // 브랜드 설명은 /about(BrandIdentity)에 둔다. 2026-12-04 사이트를 두 페이지로 나눔.
 import Link from 'next/link';
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
@@ -8,6 +8,7 @@ import { Reveal, SplitLines } from './motion';
 import { Symbol } from './brand';
 import ChannelIcon from './ChannelIcon';
 import { useMediaReady } from './skeleton';
+import Bento from './Bento';
 import { CHANNELS, CONTACT_EMAIL, INTRO_VIDEO } from './site';
 import h from './home.module.css';
 
@@ -135,6 +136,7 @@ export default function Home() {
     <div className={h.page}>
       <IntroStage />
       <div className={h.wrap}>
+        <Bento />
         <Intro />
         <Channels />
       </div>
