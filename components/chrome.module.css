@@ -124,7 +124,11 @@ a.lang { display: inline-flex; align-items: center; }
   .in, .scrolled .in { display: flex; justify-content: space-between; height: 68px; padding: 0 12px 0 20px; max-width: 100%; }
   .nav, .tools { display: none; }
   .logoTxt { display: none; }
-  .mTools { display: flex; align-items: center; gap: 2px; }
+  /* 로고는 가운데에 조금 크게, 문의·메뉴 아이콘은 오른쪽 */
+  .in, .scrolled .in { position: relative; }
+  .logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .logo svg { height: 27px; width: auto; }
+  .mTools { display: flex; align-items: center; gap: 2px; margin-left: auto; }
   .mIcon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); }
   .mIcon:active { background: var(--paper-contents); }
   .header { transition: padding .34s var(--ease-out), transform .32s var(--ease-out); }

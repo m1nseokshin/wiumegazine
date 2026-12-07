@@ -17,12 +17,15 @@
     grid-template-areas: "tier tier" "logo count" "region region" "card dday" "phrase phrase";
   }
 }
+/* 모바일: 7칸을 한 줄로 쌓지 않고 seed-design처럼 일부만 골라 짠다 — 티어(가로 전체) 아래에 카드뉴스(세로로 길게) + 로고·D-day(오른쪽 위아래).
+   정시 비중·지역 길·문구 칸은 모바일에서 뺀다. */
 @media (max-width: 639px) {
   .bento {
-    grid-template-columns: 1fr;
-    grid-template-rows: 460px 230px 250px 150px 250px 200px 160px;
-    grid-template-areas: "tier" "logo" "count" "region" "card" "dday" "phrase";
+    grid-template-columns: 1.12fr 1fr;
+    grid-template-rows: 460px 178px 222px;
+    grid-template-areas: "tier tier" "card logo" "card dday";
   }
+  .tile[data-area="count"], .tile[data-area="region"], .tile[data-area="phrase"] { display: none; }
 }
 
 .tile { position: relative; overflow: hidden; border-radius: var(--radius-lg, 28px); }
@@ -149,5 +152,12 @@
   .share, .cards, .dday, .phrase { padding: 20px; }
   .stickers { right: 16px; top: 16px; }
   .sticker { font-size: 13px; padding: 7px 12px; }
-  .deck { width: min(52%, 170px); }
+  .deck { width: 78%; top: 50%; translate: -50% -46%; }
+  .cardH { font-size: 15px; }
+  .cards .dots { left: 50%; translate: -50% 0; bottom: 18px; }
+  .logoCap { left: 16px; bottom: 14px; font-size: 13px; }
+  .dday { padding: 16px; }
+  .ddayNum { left: 16px; right: 16px; top: 46%; font-size: 48px; }
+  .stamp { right: 12px; bottom: 40px; padding: 6px 9px; font-size: 14px; border-width: 2.5px; }
+  .ddayNote { left: 16px; bottom: 16px; font-size: 12px; }
 }

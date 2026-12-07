@@ -135,11 +135,14 @@ function Contact() {
 export default function Home() {
   return (
     <div className={h.page}>
-      <IntroStage />
-      <div className={h.wrap}>
-        <Bento />
-        <Intro />
-        <Channels />
+      {/* 배경색이 바뀌는 곳은 위 구역의 아래 모서리만 둥글게 깎아 다음 색 위에 얹는다(seed-design 방식) */}
+      <div className={h.upper}>
+        <IntroStage />
+        <div className={h.wrap}>
+          <Bento />
+          <Intro />
+          <Channels />
+        </div>
       </div>
       <Contact />
     </div>

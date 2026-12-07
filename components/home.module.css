@@ -3,6 +3,7 @@
   --brand: #0066ff;
   --g-gutter: 24px; --g-margin: 64px; --g-max: 1280px;
   --sec: 160px;
+  --sec-r: clamp(28px, 4vw, 56px); /* 구역 아래 모서리 둥글기 */
 }
 :root[data-theme="dark"] .page { --brand: #4d94ff; }
 @media (max-width: 1279px) { .page { --g-gutter: 20px; --g-margin: 40px; --sec: 128px; } }
@@ -69,8 +70,10 @@
 .card:hover .cardArrow, .card:focus-visible .cardArrow { transform: translate(4px, -4px); color: #fff; }
 
 /* ── 문의 ── */
+.upper { position: relative; z-index: 1; padding-bottom: var(--sec); background: var(--paper); border-radius: 0 0 var(--sec-r) var(--sec-r); }
 .contact {
-  margin-top: var(--sec); padding: var(--sec) var(--g-margin);
+  margin-top: calc(var(--sec-r) * -1); padding: calc(var(--sec) + var(--sec-r)) var(--g-margin) var(--sec);
+  border-radius: 0 0 var(--sec-r) var(--sec-r);
   display: flex; flex-direction: column; align-items: center; text-align: center;
   background: var(--paper-contents);
 }

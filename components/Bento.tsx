@@ -23,7 +23,7 @@ function useStepLoop(durations: number[], active: boolean, rest: number) {
 function Tile({ area, tone, i, label, children }: { area: string; tone: string; i: number; label: string; children: ReactNode }) {
   return (
     <motion.div
-      className={`${b.tile} ${b[tone]}`} style={{ gridArea: area }} aria-label={label} role="img"
+      className={`${b.tile} ${b[tone]}`} style={{ gridArea: area }} data-area={area} aria-label={label} role="img"
       initial={{ opacity: 0, y: 40, scale: 0.96 }} whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.7, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
     >{children}</motion.div>
