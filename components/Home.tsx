@@ -7,7 +7,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Reveal, SplitLines } from './motion';
 import { Symbol } from './brand';
 import ChannelIcon from './ChannelIcon';
-import { useMediaReady } from './skeleton';
 import Bento from './Bento';
 import { CHANNELS, CONTACT_EMAIL, INTRO_VIDEO } from './site';
 import h from './home.module.css';
@@ -49,19 +48,9 @@ function IntroStage() {
   const shadow = useTransform(p, [0, 0.8], ['0 0px 0px -40px rgba(0,0,0,0)', '0 40px 90px -40px rgba(0,30,90,0.28)']);
   const backdrop = useTransform(p, [0.05, 0.7], [0, 1]);
   const hint = useTransform(p, [0, 0.12], [1, 0]);
-  const vid = useMediaReady<HTMLVideoElement>();
-  // 영상 첫 장면은 가운데 멈춘 파란 원(1920×1080 기준 중심 960·540, 반지름 126, #3488E9).
-  // 같은 원을 SVG로 먼저 '뿅' 하고 띄우고, 뿅이 끝나고 영상도 준비되면 영상 첫 프레임으로 그대로 바꿔 재생한다(이음매 없음).
-  const [popped, setPopped] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  useEffect(() => { if (reduce) setPopped(true); }, [reduce]);
-  useEffect(() => {
-    if (!popped || !vid.ready || playing || !vid.ref.current) return;
-    const v = vid.ref.current;
-    v.currentTime = 0;
-    if (reduce) { setPlaying(true); return; }
-    v.play().then(() => setPlaying(true)).catch(() => setPlaying(true));
-  }, [popped, vid.ready, playing, reduce, vid.ref]);
+  // 영상 한 편에 '흰 화면 → 파란 원이 위에서 커지며 뿅 → 원본 인트로 → 흰 화면'이 다 들어 있어 그대로 반복 재생하면 매번 뿅부터 나온다.
+  // 동작 줄이기 설정이면 재생하지 않고 원이 자리 잡은 장면(1초)에 멈춰 둔다.
+  const still1s = (e: React.SyntheticEvent<HTMLVideoElement>) => { if (reduce) e.currentTarget.currentTime = 1; };
 
   return (
     <section ref={ref} className={h.hero} aria-label="WIU 인트로">
@@ -69,16 +58,8 @@ function IntroStage() {
         <motion.div className={h.heroBg} style={{ opacity: backdrop }} aria-hidden />
         <motion.div className={h.stage} style={{ width, height, borderRadius: radius, boxShadow: shadow }}>
           {INTRO_VIDEO
-            ? <video ref={vid.ref} onLoadedData={vid.done} className={h.video} style={{ opacity: playing ? 1 : 0 }} src={INTRO_VIDEO} loop={!reduce} muted playsInline preload="auto" aria-label="WIU 브랜드 인트로 영상" />
+            ? <video onLoadedData={still1s} className={h.video} src={INTRO_VIDEO} autoPlay={!reduce} loop={!reduce} muted playsInline preload="auto" aria-label="WIU 브랜드 인트로 영상" />
             : <div className={h.slot}><span>브랜드 인트로 영상이 들어갈 자리</span></div>}
-          <svg className={h.popSvg} viewBox="0 0 1920 1080" preserveAspectRatio={mobile ? 'xMidYMid slice' : 'xMidYMid meet'} style={{ opacity: playing ? 0 : 1 }} aria-hidden>
-            <motion.circle cx="960" cy="540" r="126" fill="#3488E9"
-              initial={reduce ? false : { scale: 0.15, y: -70, opacity: 0 }}
-              animate={{ scale: 1, y: 0, opacity: 1 }}
-              transition={{ y: { type: 'spring', stiffness: 260, damping: 16 }, scale: { type: 'spring', stiffness: 420, damping: 13 }, opacity: { duration: 0.12 }, delay: 0.25 }}
-              onAnimationComplete={() => setPopped(true)}
-              style={{ transformBox: 'fill-box', transformOrigin: '50% 50%' }} />
-          </svg>
         </motion.div>
         <motion.div className={h.hint} style={{ opacity: hint }} aria-hidden><span>Scroll</span><i /></motion.div>
       </div>
