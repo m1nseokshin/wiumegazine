@@ -1,5 +1,6 @@
 'use client';
 // 사이트 머리(로고·페이지 메뉴·테마)와 꼬리. 2026-12-04: 홈(소개·채널·문의)과 About(브랜드) 두 페이지.
+// 2026-12-07 모바일(767px 이하): 바 없이 투명, 왼쪽 로고 + 오른쪽 문의·햄버거 아이콘. 메뉴는 화면 전체로 펼친다.
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
@@ -52,8 +53,24 @@ export function Header() {
   }, [pathname]);   // 페이지를 옮기면 전환 표시를 다시 찾는다
   useMotionValueEvent(scrollY, 'change', check);
 
+  // 모바일 메뉴: Esc·링크·페이지 이동으로 닫고, 열린 동안 뒤 화면 스크롤을 막고, 닫히면 메뉴 버튼으로 초점을 돌린다
+  const [open, setOpen] = useState(false);
+  const menuBtn = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    if (!open) { if (wasOpen.current) menuBtn.current?.focus(); wasOpen.current = false; return; }
+    wasOpen.current = true;
+    const prev = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onMq = () => { if (mq.matches) setOpen(false); };
+    window.addEventListener('keydown', onKey); mq.addEventListener('change', onMq);
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); mq.removeEventListener('change', onMq); };
+  }, [open]);
+
   return (
-    <header className={`${c.header} ${scrolled ? c.scrolled : ''}`}>
+    <header className={`${c.header} ${scrolled ? c.scrolled : ''} ${open ? c.menuOpen : ''}`}>
       <div className={`lg ${c.bar}`}>
         <div className={c.in}>
           <Link href="/" className={c.logo} aria-label="WIU Magazine 홈"><LogoMark height={20} color="var(--accent)" title="WIU" /><span className={c.logoTxt}>WIU Magazine</span></Link>
@@ -64,8 +81,44 @@ export function Header() {
             <a className={c.lang} href={asset('/#contact')}>문의</a>
             <ThemeToggle />
           </div>
+          {/* 모바일(767px 이하): 바 없이 투명, 오른쪽에 문의·메뉴 아이콘만 */}
+          <div className={c.mTools}>
+            <a className={c.mIcon} href={asset('/#contact')} aria-label="문의" title="문의">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></svg>
+            </a>
+            <button ref={menuBtn} className={c.mIcon} onClick={() => setOpen(o => !o)} aria-label={open ? '메뉴 닫기' : '메뉴 열기'} aria-expanded={open} aria-controls="m-menu">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+                <motion.path initial={false} animate={open ? { d: 'M6 6 18 18' } : { d: 'M4 7h16' }} transition={{ duration: 0.25 }} />
+                <motion.path initial={false} animate={open ? { opacity: 0 } : { opacity: 1 }} d="M4 12h16" transition={{ duration: 0.15 }} />
+                <motion.path initial={false} animate={open ? { d: 'M6 18 18 6' } : { d: 'M4 17h16' }} transition={{ duration: 0.25 }} />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
+      <AnimatePresence>
+        {open && (
+          <motion.div id="m-menu" className={c.mMenu} role="dialog" aria-modal="true" aria-label="메뉴"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+            <nav className={c.mNav} aria-label="페이지">
+              {MENU.map((x, i) => (
+                <motion.div key={x.href} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 + i * 0.06, type: 'spring', stiffness: 380, damping: 30 }}>
+                  <Link href={x.href} onClick={() => setOpen(false)} aria-current={(pathname.replace(/\/$/, '') || '/') === x.href ? 'page' : undefined}>{x.label}</Link>
+                </motion.div>
+              ))}
+              <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.17, type: 'spring', stiffness: 380, damping: 30 }}>
+                <a href={asset('/#contact')} onClick={() => setOpen(false)}>Contact</a>
+              </motion.div>
+            </nav>
+            <motion.div className={c.mFoot} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }}>
+              <div className={c.mCh}>
+                {CHANNELS.map(ch => <a key={ch.id} href={ch.href} target="_blank" rel="noreferrer" aria-label={ch.name}><ChannelIcon id={ch.id} size={20} /></a>)}
+              </div>
+              <ThemeToggle />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

@@ -111,3 +111,32 @@ a.lang { display: inline-flex; align-items: center; }
 .footMail { font-weight: 700; color: var(--accent); justify-self: start; }
 .footCopy { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--divider); font-size: 12px; color: var(--ink-2); opacity: .75; }
 .footLogo { display: inline-flex; align-items: center; gap: 10px; }
+
+/* ── 모바일 헤더(767px 이하): 바를 없애고 투명하게. 왼쪽 로고, 오른쪽 문의·메뉴 아이콘 ── */
+.mTools { display: none; }
+@media (max-width: 767px) {
+  .header, .scrolled { padding: 0; }
+  .bar, .scrolled .bar {
+    max-width: 100%; border-radius: 0; background: transparent; box-shadow: none;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important; /* 굴절(:root[data-lg] .lg)이 더 구체적이라 강제로 끈다 */
+  }
+  .bar::before, .scrolled .bar::before { display: none; }
+  .in, .scrolled .in { display: flex; justify-content: space-between; height: 68px; padding: 0 12px 0 20px; max-width: 100%; }
+  .nav, .tools { display: none; }
+  .logoTxt { display: none; }
+  .mTools { display: flex; align-items: center; gap: 2px; }
+  .mIcon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); }
+  .mIcon:active { background: var(--paper-contents); }
+}
+.mMenu {
+  position: fixed; inset: 0; z-index: -1; padding: 96px 28px calc(32px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; background: var(--paper);
+}
+.menuOpen { z-index: 60; }
+.mNav { display: flex; flex-direction: column; gap: 6px; }
+.mNav a { display: block; padding: 6px 0; font-size: 44px; font-weight: 800; letter-spacing: -0.04em; color: var(--ink); }
+.mNav a[aria-current='page'] { color: var(--accent); }
+.mFoot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 20px; border-top: 1px solid var(--divider); }
+.mCh { display: flex; gap: 8px; }
+.mCh a { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); background: var(--paper-contents); }
+@media (min-width: 768px) { .mMenu { display: none; } }

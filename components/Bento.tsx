@@ -1,8 +1,8 @@
 'use client';
 // 홈 벤토(2026-12-07 시안): 인트로 영상 아래, 우리 콘텐츠에서 나온 장면들이 타일마다 짧게 반복된다.
-//   시안 1차: ① 티어 ⑥ 로고 ③ 지역 길 세 칸만 움직이고, 나머지(② 경쟁률 ④ D-day ⑤ 카드뉴스 ⑦ 문구)는 자리만 잡아 둔다.
+//   ① 티어 ⑥ 로고 ② 정시 비중 ③ 지역 길 ⑤ 카드뉴스 ④ 입시 달력 ⑦ 문구. 숫자·표지는 실제 게시한 것만 쓴다.
 //   화면에 보일 때만 반복하고, '동작 줄이기'면 각 타일의 마지막 장면을 멈춘 채 보여 준다.
-import { AnimatePresence, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react';
+import { AnimatePresence, animate, motion, useAnimationFrame, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type MotionValue } from 'motion/react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Piece, type Kind } from './brand';
 import b from './bento.module.css';
@@ -177,9 +177,125 @@ function RegionTile() {
   );
 }
 
-/* ── 아직 안 만든 칸 ── */
-function Slot({ no, name }: { no: string; name: string }) {
-  return <div className={b.slot}><b>{no}</b><span>{name}</span><em>다음 시안</em></div>;
+/* ── ② 정시 비중: 막대가 49.7%까지 차오르고, 수시·정시 인원 스티커가 붙는다 (10월 27일 게시) ── */
+const SHARE_STEPS = [500, 2200, 2600, 500];
+
+function ShareTile() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.3 });
+  const step = useStepLoop(SHARE_STEPS, inView, 2);
+  const val = useMotionValue(0);
+  const [txt, setTxt] = useState('49.7');
+  useEffect(() => {
+    const to = step === 1 || step === 2 ? 49.7 : 0;
+    const c = animate(val, to, { duration: step === 1 ? 1.4 : 0.4, ease: [0.22, 1, 0.36, 1] });
+    return () => c.stop();
+  }, [step, val]);
+  useMotionValueEvent(val, 'change', v => setTxt(v.toFixed(1)));
+  const fill = useTransform(val, v => `${v}%`);
+  return (
+    <div ref={ref} className={b.share}>
+      <span className={`${b.tag} ${b.tagBrand}`}>정시 비중</span>
+      <div className={b.shareMain}>
+        <p className={b.shareNum}><b className="num">{txt}</b><span>%</span></p>
+        <p className={b.shareWho}>숙명여대 · 정시 비중 1위</p>
+        <div className={b.gauge} aria-hidden><motion.i style={{ width: fill }} /><em style={{ left: '50%' }} /></div>
+      </div>
+      <div className={b.stickers} aria-hidden>
+        {['수시 1,093명', '정시 1,078명'].map((t, k) => (
+          <motion.span key={t} className={`${b.sticker} ${k ? b.stickerB : ''}`} initial={false}
+            animate={step === 2 ? { opacity: 1, scale: 1, rotate: k ? 7 : -6 } : { opacity: 0, scale: 0.6, rotate: 0 }}
+            transition={step === 2 ? { type: 'spring', stiffness: 460, damping: 18, delay: k * 0.18 } : { duration: 0.2 }}>{t}</motion.span>
+        ))}
+      </div>
+      <p className={b.footInk}>인스타그램 10월 27일 게시 · 대학알리미 2026학년도</p>
+    </div>
+  );
+}
+
+/* ── ⑤ 카드뉴스: 실제 게시한 표지가 한 장씩 옆으로 넘어간다 ── */
+const CARDS = [
+  { k: '2027 편입학 · 12월 일정', h: '12월 편입 일정,\n달력 한 장에 담았어요', d: '12.07' },
+  { k: '학과 티어 · 호텔경영', h: '호텔경영\n학과 티어 정리', d: '12.06' },
+  { k: '학과 티어 · 컴퓨터공학', h: '컴퓨터공학\n학과 티어 정리', d: '12.04' },
+  { k: '2026 정시 비중 TOP 10', h: '정시로 절반 뽑는\n대학이 있어요', d: '10.27' }
+];
+
+function CardsTile() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.3 });
+  const step = useStepLoop([2300, 2300, 2300, 2300], inView, 0);
+  return (
+    <div ref={ref} className={b.cards}>
+      <span className={b.tag}>카드뉴스</span>
+      <div className={b.deck}>
+        {CARDS.map((c, k) => {
+          const pos = (k - step + CARDS.length) % CARDS.length; // 0이 맨 앞
+          const gone = pos === CARDS.length - 1;
+          return (
+            <motion.article key={c.d} className={b.card} initial={false}
+              animate={gone ? { x: [0, -260, 0], rotate: [0, -12, 0], scale: [1, 0.96, 0.84], opacity: [1, 0, 0], zIndex: 0 }
+                : { x: pos * 16, y: pos * -6, rotate: pos * 3, scale: 1 - pos * 0.06, opacity: 1 - pos * 0.18, zIndex: CARDS.length - pos }}
+              transition={gone ? { duration: 0.75, times: [0, 0.55, 1], ease: 'easeInOut' } : { type: 'spring', stiffness: 260, damping: 26 }}>
+              <p className={b.cardK}>{c.k}</p>
+              <h4 className={b.cardH}>{c.h}</h4>
+              <footer className={b.cardF}><i aria-hidden /><span>{c.d} 게시</span></footer>
+            </motion.article>
+          );
+        })}
+      </div>
+      <div className={b.dots} aria-hidden>{CARDS.map((_, k) => <i key={k} className={k === step ? b.dotOn : ''} />)}</div>
+    </div>
+  );
+}
+
+/* ── ④ 입시 달력: D-30 → D-day 숫자가 넘어가고, 마지막에 '원서 마감' 도장 ── */
+const DDAYS = ['D-30', 'D-14', 'D-7', 'D-1', 'D-day'];
+
+function DdayTile() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.3 });
+  const step = useStepLoop([900, 800, 800, 900, 2600], inView, 4);
+  return (
+    <div ref={ref} className={b.dday}>
+      <span className={b.tag}>입시 달력</span>
+      <div className={b.ddayNum}>
+        <AnimatePresence initial={false}>
+          <motion.b key={step} className="num" initial={{ y: '105%' }} animate={{ y: 0 }} exit={{ y: '-105%' }} transition={{ duration: 0.38, ease: [0.65, 0, 0.35, 1] }}>{DDAYS[step]}</motion.b>
+        </AnimatePresence>
+      </div>
+      <motion.span className={b.stamp} initial={false} animate={step === 4 ? { opacity: 1, scale: 1, rotate: -12 } : { opacity: 0, scale: 1.8, rotate: -4 }}
+        transition={step === 4 ? { type: 'spring', stiffness: 520, damping: 16, delay: 0.25 } : { duration: 0.2 }} aria-hidden>원서 마감</motion.span>
+      <p className={b.ddayNote}>놓치면 끝나는 날짜들</p>
+    </div>
+  );
+}
+
+/* ── ⑦ 문구: Way Into University를 치고, 지우고, 대학으로 가는 길 ── */
+const PHRASES = ['Way Into University', '대학으로 가는 길'];
+
+function PhraseTile() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.4 });
+  const reduce = useReducedMotion();
+  const [state, setState] = useState({ i: 0, n: PHRASES[0].length, del: false });
+  useEffect(() => {
+    if (reduce || !inView) return;
+    const word = [...PHRASES[state.i]];
+    let t: ReturnType<typeof setTimeout>;
+    if (!state.del && state.n < word.length) t = setTimeout(() => setState(s => ({ ...s, n: s.n + 1 })), state.i ? 150 : 75);
+    else if (!state.del) t = setTimeout(() => setState(s => ({ ...s, del: true })), 1800);
+    else if (state.n > 0) t = setTimeout(() => setState(s => ({ ...s, n: s.n - 1 })), 38);
+    else t = setTimeout(() => setState(s => ({ i: (s.i + 1) % PHRASES.length, n: 0, del: false })), 320);
+    return () => clearTimeout(t);
+  }, [state, inView, reduce]);
+  const text = [...PHRASES[state.i]].slice(0, state.n).join('');
+  return (
+    <div ref={ref} className={b.phrase}>
+      <span className={`${b.tag} ${b.tagBrand}`}>WIU</span>
+      <p className={`${b.phraseTxt} ${state.i ? b.phraseKo : ''}`} aria-hidden><span>{text}</span><i className={b.caret} /></p>
+    </div>
+  );
 }
 
 export default function Bento() {
@@ -187,11 +303,11 @@ export default function Bento() {
     <section className={b.bento} aria-label="WIU가 만드는 것들">
       <Tile area="tier" tone="tBlue" i={0} label="호텔경영 학과 티어: 학교가 칸마다 내려앉는 장면"><TierTile /></Tile>
       <Tile area="logo" tone="tInk" i={1} label="WIU 로고: 조각이 모여 로고가 되는 장면"><LogoTile /></Tile>
-      <Tile area="count" tone="tSlot" i={2} label="경쟁률 타일 자리"><Slot no="②" name="경쟁률 온도계" /></Tile>
+      <Tile area="count" tone="tSoft" i={2} label="정시 비중: 숙명여대 49.7%, 수시 1,093명·정시 1,078명"><ShareTile /></Tile>
       <Tile area="region" tone="tSky" i={3} label="지역 티어: 권역을 따라 걷는 장면"><RegionTile /></Tile>
-      <Tile area="card" tone="tSlot" i={4} label="카드뉴스 타일 자리"><Slot no="⑤" name="카드뉴스 넘김" /></Tile>
-      <Tile area="dday" tone="tSlot" i={5} label="D-day 타일 자리"><Slot no="④" name="입시 D-day" /></Tile>
-      <Tile area="phrase" tone="tSlot" i={6} label="문구 타일 자리"><Slot no="⑦" name="Way Into University 타이핑" /></Tile>
+      <Tile area="card" tone="tInk" i={4} label="카드뉴스: 최근 게시한 표지가 한 장씩 넘어가는 장면"><CardsTile /></Tile>
+      <Tile area="dday" tone="tBlue" i={5} label="입시 달력: D-30부터 D-day까지 넘어가고 원서 마감 도장"><DdayTile /></Tile>
+      <Tile area="phrase" tone="tSoft" i={6} label="Way Into University, 대학으로 가는 길"><PhraseTile /></Tile>
     </section>
   );
 }
