@@ -3,6 +3,7 @@
   --brand: #0066ff;
   --g-cols: 12; --g-gutter: 24px; --g-margin: 64px; --g-max: 1280px;
   --sec: 168px;
+  overflow-x: clip; /* 흩어지는 조각·칩이 화면 밖으로 나가도 가로 스크롤이 생기지 않게(clip은 sticky를 깨지 않는다) */
 }
 :root[data-theme="dark"] .page { --brand: #4d94ff; }
 @media (max-width: 1279px) { .page { --g-cols: 8; --g-gutter: 20px; --g-margin: 40px; --sec: 136px; } }
@@ -13,7 +14,7 @@
 /* ── 히어로 ── */
 .hero { height: 300vh; position: relative; }
 .heroSticky {
-  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
   display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; justify-items: center;
   padding: clamp(84px, 11vh, 120px) var(--g-margin) 64px;
 }
@@ -45,7 +46,7 @@
 
 /* ── 왜 WIU인가: 흩어진 정보가 기준표로 모인다 ── */
 .gather { height: 260vh; position: relative; margin-top: 48px; }
-.gatherSticky { position: sticky; top: 0; height: 100vh; display: grid; grid-template-rows: auto 1fr; padding: clamp(88px, 12vh, 120px) 0 48px; }
+.gatherSticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-rows: auto 1fr; padding: clamp(88px, 12vh, 120px) 0 48px; }
 .gCaps { position: relative; height: 34px; text-align: center; }
 .gCaps p { position: absolute; inset: 0; font-size: clamp(18px, 1.9vw, 24px); font-weight: 700; letter-spacing: -0.02em; color: var(--ink-2); }
 .gCaps b { color: var(--brand); }
@@ -81,7 +82,7 @@
 
 /* ── 미션·비전·목표: 겹쳐 쌓이는 카드 ── */
 .pillars { position: relative; padding-bottom: 8vh; }
-.pillarSlot { position: sticky; height: 78vh; min-height: 520px; margin-bottom: 14vh; }
+.pillarSlot { position: sticky; height: 78vh; height: 78svh; min-height: 520px; margin-bottom: 14vh; }
 .pillarSlot:last-child { margin-bottom: 0; }
 .pillar {
   position: relative; height: 100%; border-radius: clamp(28px, 3vw, 44px); overflow: hidden; transform-origin: 50% 0;
@@ -127,7 +128,7 @@
 /* ── 사람 ── */
 .people { padding-top: var(--sec); }
 .wide { height: 190vh; position: relative; }
-.wideFrame { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.wideFrame { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .wideFrame img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 40%; }
 .wideFrame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%); pointer-events: none; }
 .wideCap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 0 var(--g-margin) clamp(40px, 8vh, 88px); color: #fff; max-width: calc(var(--g-max) + var(--g-margin) * 2); margin: 0 auto; }
@@ -148,7 +149,7 @@
 .seriesSec { padding-top: var(--sec); }
 .seriesSec .head { margin-bottom: 40px; }
 .seriesPin { position: relative; }
-.seriesSticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+.seriesSticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
 .seriesFlat { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 8px; }
 .seriesFlat::-webkit-scrollbar { display: none; }
 .track {
@@ -204,3 +205,14 @@
 .outroCh { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .cta { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 700; }
 .draft { font-size: 13px; color: var(--ink-low); }
+
+/* ── 낮은 화면(가로로 든 휴대폰 등, 높이 560px 이하) ───────────────────
+   고정(sticky) 장면이 화면보다 커서 글이 잘리므로, 카드는 고정하지 않고 흐르게 두고 높이 고정값을 줄인다. 2026-12-21 */
+@media (max-height: 560px) {
+  .heroSticky { padding-top: 76px; padding-bottom: 28px; }
+  .pillarSlot { position: relative; top: auto !important; height: auto; min-height: 0; margin-bottom: 16px; }
+  .pillar { height: auto; padding: 28px; transform: none !important; }
+  .pillarDim { display: none; }
+  .seriesSticky { padding-top: 64px; gap: 16px; }
+  .sCard { height: min(72svh, 300px); min-height: 0; padding: 20px; }
+}

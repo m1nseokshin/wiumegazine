@@ -100,13 +100,21 @@
 .footer { margin-top: clamp(64px, 9vw, 110px); padding-top: 36px; padding-bottom: 56px; border-top: 1px solid var(--divider); color: var(--ink-2); font-size: 14px; display: grid; gap: 8px; }
 .footer b { color: var(--ink); font-size: 16px; }
 
+/* 터치 영역: 보이는 크기는 그대로 두고 눌리는 범위만 44px 이상으로 넓힌다(투명 판). 2026-12-21 */
+.logo, .nav a, .lang, .icon, .footMail { position: relative; }
+.logo::after { content: ''; position: absolute; inset: -12px -8px; }
+.nav a::before { content: ''; position: absolute; inset: -12px -6px; }
+.lang::after { content: ''; position: absolute; inset: -6px -4px; }
+.icon::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; }
+.footMail::after { content: ''; position: absolute; inset: -12px -8px; }
+
 /* 링크로 쓰는 알약 버튼(인스타그램) */
 a.lang { display: inline-flex; align-items: center; }
 
 /* 꼬리: 이름·채널 아이콘 한 줄, 아래에 한 줄 소개와 메일 */
 .footTop { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .footCh { display: flex; gap: 6px; }
-.footCh a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); background: var(--paper-contents); transition: background .2s, color .2s; }
+.footCh a { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); background: var(--paper-contents); transition: background .2s, color .2s; }
 .footCh a:hover { background: var(--accent); color: #fff; }
 .footMail { font-weight: 700; color: var(--accent); justify-self: start; }
 .footCopy { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--divider); font-size: 12px; color: var(--ink-2); opacity: .75; }

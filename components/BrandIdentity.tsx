@@ -356,7 +356,7 @@ function People() {
         <div className={s.shots}>
           <Shot src={asset('/media/people/study.jpg')} alt="스터디카페에서 함께 공부하다 웃음이 터진 수험생 두 명" title="막막할 때 꺼내 보는 기준"
             text="정답을 정해 주지는 않아요. 비교할 수 있는 숫자와 먼저 겪은 사람들의 이야기를 나란히 놓아 둘 뿐이에요. 막막할 때 언제든 펼쳐 볼 수 있게요." shift={40} />
-          <Shot src={asset('/media/people/phone.jpg')} alt="휴대폰 화면을 함께 보며 두 팔을 들고 기뻐하는 학생 두 명" title="그리고 마침내, 합격하는 날"
+          <Shot src={asset('/media/people/phone.jpg')} alt="휴대폰 화면을 함께 보며 주먹을 쥐고 환하게 웃는 학생 두 명" title="그리고 마침내, 합격하는 날"
             text="긴 준비 끝에 원하는 대학에 닿는 날. 그날 짓게 될 후련한 표정을 떠올리며 하나씩 만들어요." shift={-40} />
         </div>
       </div>
