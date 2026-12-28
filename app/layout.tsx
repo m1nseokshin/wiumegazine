@@ -5,7 +5,6 @@ import './globals.css';
 import { MotionRoot } from '@/components/motion';
 import { Header, Footer } from '@/components/Chrome';
 import SmoothScroll from '@/components/SmoothScroll';
-import GlassFX from '@/components/GlassFX';
 import { SITE_DESC, SITE_NAME, SITE_URL, share } from '@/components/site';
 
 export const metadata: Metadata = {
@@ -41,7 +40,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
           <MotionRoot>
             <SmoothScroll />
-            <GlassFX />
             <Header />
             <main>{children}</main>
             <Footer />

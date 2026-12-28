@@ -1,0 +1,27 @@
+/* 버튼: 단색 알약 하나로 통일한다(2026-12-29, 지식망 samsung.md 3-4·3-5 기준). 광택·유리 테두리·굴절은 쓰지 않는다.
+   강조는 두 단계: fill(파랑, 한 화면에 하나) · soft(옅은 회색 면). 나란히 두는 건 두 개까지. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 13px 24px; border-radius: 999px;
+  font-size: 16px; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; text-align: center;
+  background: var(--b-bg); color: var(--b-fg); user-select: none; -webkit-user-select: none;
+  transition: background-color .2s var(--ease-ui), transform .24s var(--ease-ui);
+}
+/* 흰 글자 대비: 기본 4.83, 올렸을 때 6.1, 눌렀을 때 7.3. 다크에서도 같은 파랑을 쓴다(밝힌 파랑은 흰 글자와 3.0이라 못 쓴다) */
+.fill { --b-bg: var(--brand-fill); --b-fg: #fff; --b-hover: #0058db; --b-press: #004dc2; }
+.soft { --b-bg: var(--fill-1); --b-fg: var(--ink); --b-hover: var(--fill-2); --b-press: var(--fill-3); }
+@media (hover: hover) {
+  .btn:hover { background: var(--b-hover); }
+  .btn:hover .go { transform: translateX(3px); }
+}
+.btn:active { opacity: 1; background: var(--b-press); transform: scale(.97); transition-duration: .1s; }
+.ico { flex: none; display: block; }
+.go { flex: none; display: block; margin-right: -4px; transition: transform .24s var(--ease-ui); }
+
+/* 글자가 바뀌어도 버튼 폭이 흔들리지 않게 두 문구를 같은 칸에 겹쳐 둔다 */
+.swap { display: grid; justify-items: start; }
+.swap > * { grid-area: 1 / 1; }
+.hold { visibility: hidden; }
+
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+@media (prefers-reduced-motion: reduce) { .btn, .go { transition: none; } .btn:active { transform: none; } }

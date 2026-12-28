@@ -85,7 +85,7 @@ export function Header() {
 
   return (
     <header className={`${c.header} ${scrolled ? c.scrolled : ''} ${open ? c.menuOpen : ''} ${hidden && !open ? c.mHidden : ''}`}>
-      <div className={`lg ${c.bar}`}>
+      <div className={c.bar}>
         <div className={c.in}>
           <Link href="/" className={c.logo} aria-label="WIU Magazine 홈"><LogoMark height={20} color="var(--accent)" title="WIU" /><span className={c.logoTxt}>WIU Magazine</span></Link>
           <nav className={c.nav} aria-label="페이지">

@@ -2,21 +2,24 @@
 // 홈 벤토(2026-12-07 시안): 인트로 영상 아래, 우리 콘텐츠에서 나온 장면들이 타일마다 짧게 반복된다.
 //   ① 티어 ⑥ 로고 ② 정시 비중 ③ 지역 길 ⑤ 카드뉴스 ④ 입시 달력 ⑦ 문구. 숫자·표지는 실제 게시한 것만 쓴다.
 //   화면에 보일 때만 반복하고, '동작 줄이기'면 각 타일의 마지막 장면을 멈춘 채 보여 준다.
-import { AnimatePresence, animate, motion, useAnimationFrame, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type MotionValue } from 'motion/react';
+import { AnimatePresence, animate, motion, useAnimationFrame, useInView, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from 'motion/react';
+import { useReducedMotion } from './reducedMotion';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Piece, type Kind } from './brand';
+import MotionToggle, { usePaused } from './MotionToggle';
 import b from './bento.module.css';
 
 /* 단계별 머무는 시간(ms)대로 0,1,2…를 돌린다. 안 보이면 멈추고, 동작 줄이기면 rest 단계에 고정. */
 function useStepLoop(durations: number[], active: boolean, rest: number) {
   const reduce = useReducedMotion();
+  const paused = usePaused();
   const [step, setStep] = useState(0);
   useEffect(() => {
-    if (reduce || !active) return;
+    if (reduce || !active || paused) return;
     const t = setTimeout(() => setStep(s => (s + 1) % durations.length), durations[step]);
     return () => clearTimeout(t);
-  }, [step, active, reduce, durations]);
-  useEffect(() => { if (!active && !reduce) setStep(0); }, [active, reduce]);
+  }, [step, active, reduce, paused, durations]);
+  useEffect(() => { if (!active && !reduce && !paused) setStep(0); }, [active, reduce, paused]);
   return reduce ? rest : step;
 }
 
@@ -97,7 +100,8 @@ function LogoTile() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.3 });
   const step = useStepLoop(LOGO_STEPS, inView, 2);
-  const reduce = useReducedMotion();
+  const still = useReducedMotion();
+  const reduce = usePaused() || still;
   return (
     <div ref={ref} className={b.logo}>
       <svg viewBox="0 0 400 260" className={b.logoSvg} aria-hidden>
@@ -136,7 +140,7 @@ const GAP = 210;
 function Stop({ name, base, x, center, span }: { name: string; base: number; x: MotionValue<number>; center: number; span: number }) {
   const pos = useTransform(x, v => ((((base + v) % span) + span) % span) - GAP);
   const near = useTransform(pos, v => Math.max(0, 1 - Math.abs(v - center) / 110));
-  const bg = useTransform(near, n => `color-mix(in srgb, var(--brand) ${Math.round(n * 100)}%, var(--paper))`);
+  const bg = useTransform(near, n => `color-mix(in srgb, var(--brand-fill) ${Math.round(n * 100)}%, var(--paper))`);
   const fg = useTransform(near, n => (n > 0.5 ? '#ffffff' : 'var(--ink)'));
   const scale = useTransform(near, n => 1 + n * 0.12);
   return (
@@ -150,7 +154,8 @@ function Stop({ name, base, x, center, span }: { name: string; base: number; x: 
 function RegionTile() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.3 });
-  const reduce = useReducedMotion();
+  const still = useReducedMotion();
+  const reduce = usePaused() || still;
   const [w, setW] = useState(1200);
   useEffect(() => {
     const el = ref.current; if (!el) return;
@@ -170,7 +175,7 @@ function RegionTile() {
         {Array.from({ length: copies }).flatMap((_, c) => REGIONS.map((r, k) => (
           <Stop key={`${c}-${r}`} name={r} base={(c * REGIONS.length + k) * GAP} x={x} center={center} span={span} />
         )))}
-        <motion.i className={b.walker} style={{ left: center }} animate={reduce ? undefined : { y: [0, -5, 0] }} transition={{ duration: 0.6, repeat: Infinity, ease: 'easeInOut' }} />
+        <motion.i className={b.walker} style={{ left: center }} animate={reduce ? { y: 0 } : { y: [0, -5, 0] }} transition={reduce ? { duration: 0.2 } : { duration: 0.6, repeat: Infinity, ease: 'easeInOut' }} />
       </div>
       <p className={b.regionNote}>서울만 대학이 아니니까, 권역마다 따로 나눠 봐요</p>
     </div>
@@ -277,7 +282,8 @@ const PHRASES = ['Way Into University', '대학으로 가는 길'];
 function PhraseTile() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.4 });
-  const reduce = useReducedMotion();
+  const still = useReducedMotion();
+  const reduce = usePaused() || still;
   const [state, setState] = useState({ i: 0, n: PHRASES[0].length, del: false });
   useEffect(() => {
     if (reduce || !inView) return;
@@ -293,14 +299,15 @@ function PhraseTile() {
   return (
     <div ref={ref} className={b.phrase}>
       <span className={`${b.tag} ${b.tagBrand}`}>WIU</span>
-      <p className={`${b.phraseTxt} ${state.i ? b.phraseKo : ''}`} aria-hidden><span>{text}</span><i className={b.caret} /></p>
+      <p className={`${b.phraseTxt} ${state.i ? b.phraseKo : ''}`} aria-hidden><span>{text}</span><i className={`${b.caret} ${reduce ? b.caretOff : ''}`} /></p>
     </div>
   );
 }
 
 export default function Bento() {
   return (
-    <section className={b.bento} aria-label="WIU가 만드는 것들">
+    <section aria-label="WIU가 만드는 것들">
+    <div className={b.bento}>
       <Tile area="tier" tone="tBlue" i={0} label="호텔경영 학과 티어: 학교가 칸마다 내려앉는 장면"><TierTile /></Tile>
       <Tile area="logo" tone="tInk" i={1} label="WIU 로고: 조각이 모여 로고가 되는 장면"><LogoTile /></Tile>
       <Tile area="count" tone="tSoft" i={2} label="정시 비중: 숙명여대 49.7%, 수시 1,093명·정시 1,078명"><ShareTile /></Tile>
@@ -308,6 +315,8 @@ export default function Bento() {
       <Tile area="card" tone="tInk" i={4} label="카드뉴스: 최근 게시한 표지가 한 장씩 넘어가는 장면"><CardsTile /></Tile>
       <Tile area="dday" tone="tBlue" i={5} label="입시 달력: D-30부터 D-day까지 넘어가고 원서 마감 도장"><DdayTile /></Tile>
       <Tile area="phrase" tone="tSoft" i={6} label="Way Into University, 대학으로 가는 길"><PhraseTile /></Tile>
+    </div>
+    <div className={b.pauseRow}><MotionToggle /></div>
     </section>
   );
 }

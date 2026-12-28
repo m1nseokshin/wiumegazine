@@ -4,11 +4,14 @@
 //   흐름: 히어로(조각이 모여 문) → 왜 WIU인가(흩어진 정보가 기준으로 모이는 연출) → 이름 → 미션·비전·목표(겹쳐 쌓이는 카드)
 //        → 지키는 것 → 사람 → 만드는 것(가로로 흐르는 시리즈) → 로고 이야기(짧게) → 마무리
 //   '동작 줄이기'면 스크롤 연출 대신 마지막 상태를 그린다.
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTime, useTransform, type MotionValue } from 'motion/react';
+import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTime, useTransform, type MotionValue } from 'motion/react';
+import { useReducedMotion } from './reducedMotion';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Reveal, SplitLines } from './motion';
 import HeaderTrigger from './HeaderTrigger';
 import ChannelIcon from './ChannelIcon';
+import { Arrow } from './Button';
+import MotionToggle, { usePaused } from './MotionToggle';
 import s from './identity.module.css';
 import { CHANNELS, asset } from './site';
 import { Piece, Symbol, type Kind } from './brand';
@@ -36,7 +39,11 @@ const DRIFT: Record<string, [number, number, number, number, number]> = {
 function HeroPiece({ id, p }: { id: string; p: MotionValue<number> }) {
   const { kind, at } = POSES[id];
   const reduce = useReducedMotion();
-  const time = useTime();
+  const paused = usePaused();
+  const clock = useTime();
+  // 멈춤 버튼을 누르면 그 자리에 서고, 다시 누르면 이어서 움직인다
+  const time = useMotionValue(0), last = useRef(0);
+  useMotionValueEvent(clock, 'change', t => { if (!paused) time.set(time.get() + Math.min(64, t - last.current)); last.current = t; });
   // 조각이 모이기 시작하면 흔들림을 줄여서 wiu 글자가 정확히 맞춰지게
   const amp = useTransform(p, [0, 0.22], reduce ? [0, 0] : [1, 0]);
   const [sp, ph, ax, ay, ar] = DRIFT[id];
@@ -101,7 +108,7 @@ function Hero() {
         </h1>
         <div className={s.stage}>
           <svg viewBox="150 70 340 230" className={s.stageSvg} preserveAspectRatio="xMidYMid meet" aria-hidden>
-            <motion.rect x="212" y="64" width="216" height="216" rx="52" fill="var(--brand)" style={{ opacity: tile, scale: tileScale, transformOrigin: '320px 172px' }} />
+            <motion.rect x="212" y="64" width="216" height="216" rx="52" fill="var(--brand-fill)" style={{ opacity: tile, scale: tileScale, transformOrigin: '320px 172px' }} />
             <motion.g style={{ color: ink }}>
               {Object.keys(POSES).map(id => <HeroPiece key={id} id={id} p={p} />)}
             </motion.g>
@@ -112,7 +119,7 @@ function Hero() {
           <motion.p style={{ opacity: cap[1] }}>모아서 정리하면, 비교할 수 있는 <b>기준</b>이 되고</motion.p>
           <motion.p style={{ opacity: cap[2] }}>기준이 쌓이면, 대학으로 들어가는 <b>하나의 문</b>이 돼요</motion.p>
         </div>
-        <div className={s.scrollHint} aria-hidden />
+        <MotionToggle className={s.pause} />
       </div>
     </section>
   );
@@ -299,7 +306,7 @@ function Values() {
       <div className={s.values}>
         {values.map((v, i) => (
           <Reveal key={v.k} delay={i * 0.08} className={s.valueWrap}>
-            <div className={s.value} tabIndex={0}>
+            <div className={s.value}>
               <svg viewBox="-50 -50 100 100" className={s.valueArt} aria-hidden><Piece kind={v.kind} /></svg>
               <span className={s.valueNo}>0{i + 1}</span>
               <h3>{v.k}</h3>
@@ -416,7 +423,7 @@ function Series() {
             <a className={`${s.sCard} ${s.sMore}`} href="https://www.instagram.com/wiumagazine/" target="_blank" rel="noreferrer">
               <span className={s.sMoreIcon}><ChannelIcon id="instagram" size={34} /></span>
               <h3><span>전체 시리즈는</span><span>인스타그램에서</span></h3>
-              <span className={s.sMoreGo}>@wiumagazine ↗</span>
+              <span className={s.sMoreGo}>@wiumagazine <Arrow out size={18} className={s.goOut} /></span>
             </a>
           </motion.div>
           {!flat && <div className={s.sBar} aria-hidden><motion.i style={{ scaleX: bar }} /></div>}
@@ -463,13 +470,15 @@ function Outro() {
       <Reveal><Symbol size={112} tone="tile" /></Reveal>
       <SplitLines as="h2" className={s.outroTitle} text={'대학으로 가는 길,\n혼자 걷지 않도록'} />
       <Reveal delay={0.1}>
-        <div className={s.outroCh}>
+        <ul className={s.outroCh}>
           {CHANNELS.map(c => (
-            <a key={c.id} href={c.href} target="_blank" rel="noreferrer" className={`lg ${c.id === 'instagram' ? 'lg-tint' : ''} ${s.cta}`}>
-              <ChannelIcon id={c.id} size={18} /> {c.name}
-            </a>
+            <li key={c.id}>
+              <a href={c.href} target="_blank" rel="noreferrer" className={s.chRow}>
+                <ChannelIcon id={c.id} size={22} /><span>{c.name}</span><Arrow out size={20} className={s.goOut} />
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </Reveal>
     </section>
   );

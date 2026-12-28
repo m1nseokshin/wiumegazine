@@ -29,8 +29,9 @@
 }
 
 .tile { position: relative; overflow: hidden; border-radius: var(--radius-lg, 28px); }
-.tBlue { background: var(--brand); color: #fff; }
+.tBlue { background: var(--brand-fill); color: #fff; }
 .tInk { background: #17171a; color: #f2f3f5; }
+:root[data-theme="dark"] .tInk { background: var(--paper-contents); } /* 다크 바탕이 같은 #17171a라 칸이 사라져 보였다 */
 .tSky { background: color-mix(in srgb, var(--brand) 10%, var(--paper)); color: var(--ink); }
 .tSoft { background: var(--paper-contents); color: var(--ink); }
 
@@ -38,10 +39,13 @@
   display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px;
   font-size: 13px; font-weight: 700; background: rgba(255, 255, 255, .18); color: inherit; align-self: flex-start; width: max-content;
 }
+.tBlue .tag { background: rgba(0, 24, 72, .3); } /* 파란 면 위에서 흰 막을 깔면 흰 글자가 흐려져 어두운 막을 쓴다 */
+.pauseRow { display: flex; justify-content: flex-end; margin-top: 12px; }
 
 /* ① 티어 */
 .tier { position: absolute; inset: 0; padding: 28px; display: flex; flex-direction: column; }
 .tierHead { display: flex; align-items: center; gap: 12px; }
+.tierHead .tag { align-self: center; }
 .tierHead b { font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -0.03em; }
 .rows { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
 @media (min-width: 1024px) { .row { min-height: 66px; padding: 10px; border-radius: 20px; } .badge { width: 56px; height: 46px; font-size: 21px; } .chip { height: 42px; padding: 0 17px; font-size: 17px; } }
@@ -49,7 +53,7 @@
 .rowTop { background: rgba(255, 255, 255, .2); }
 .badge {
   flex: none; width: 48px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-  font-size: 19px; font-weight: 800; letter-spacing: -0.02em; background: #fff; color: var(--brand);
+  font-size: 19px; font-weight: 800; letter-spacing: -0.02em; background: #fff; color: var(--brand-fill);
 }
 .lane { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
@@ -57,14 +61,14 @@
   font-size: 15px; font-weight: 700; background: rgba(255, 255, 255, .95); color: #17171a; white-space: nowrap;
 }
 .rowTop .chip { background: #17171a; color: #fff; }
-.chipMore { background: transparent; color: rgba(255, 255, 255, .8); border: 1.5px solid rgba(255, 255, 255, .5); }
+.chipMore { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, .5); }
 .bubble {
   position: absolute; right: 24px; top: 74px; display: flex; align-items: center; gap: 8px;
   padding: 12px 16px; border-radius: 18px 18px 4px 18px; background: #fff; color: #17171a;
   font-size: 15px; font-weight: 700; box-shadow: 0 18px 40px -16px rgba(0, 20, 60, .45);
 }
 .bubble i { font-style: normal; }
-.foot { margin-top: 16px; font-size: 12px; color: rgba(255, 255, 255, .7); }
+.foot { margin-top: 16px; font-size: 12px; color: #fff; }
 @media (max-width: 639px) {
   .tier { padding: 20px; }
   .chip { height: 32px; padding: 0 11px; font-size: 13px; }
@@ -79,7 +83,7 @@
 
 /* ③ 지역 길 */
 .region { position: absolute; inset: 0; }
-.regionTag { position: absolute; left: 24px; top: 20px; z-index: 2; background: var(--brand); color: #fff; }
+.regionTag { position: absolute; left: 24px; top: 20px; z-index: 2; background: var(--brand-fill); color: #fff; }
 .regionNote { position: absolute; right: 24px; top: 24px; z-index: 2; font-size: 14px; font-weight: 700; color: var(--ink-2); }
 .track {
   position: absolute; left: 0; right: 0; top: 50%; height: 88px; translate: 0 -30%;
@@ -99,7 +103,7 @@
   .stopName { font-size: 13px; padding: 6px 11px; }
 }
 
-.tagBrand { background: var(--brand); color: #fff; }
+.tagBrand { background: var(--brand-fill); color: #fff; }
 .footInk { font-size: 12px; color: var(--ink-low); }
 
 /* ② 정시 비중 */
@@ -114,7 +118,7 @@
 .gauge em { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--ink-low); opacity: .5; }
 .stickers { position: absolute; right: 22px; top: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .sticker { padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 800; background: var(--paper); color: var(--ink); box-shadow: 0 10px 24px -12px rgba(0, 20, 60, .35); }
-.stickerB { background: var(--brand); color: #fff; }
+.stickerB { background: var(--brand-fill); color: #fff; }
 
 /* ⑤ 카드뉴스 */
 .cards { position: absolute; inset: 0; padding: 22px 24px; }
@@ -125,7 +129,7 @@
 }
 .cardK { font-size: 11px; font-weight: 700; color: #0066ff; }
 .cardH { margin-top: 8px; font-size: 17px; line-height: 1.3; font-weight: 800; letter-spacing: -0.03em; white-space: pre-line; }
-.cardF { margin-top: auto; display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; color: #868b94; }
+.cardF { margin-top: auto; display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; color: #6b7079; }
 .cardF i { width: 22px; height: 8px; border-radius: 4px; background: #0066ff; }
 .dots { position: absolute; left: 24px; bottom: 22px; display: flex; gap: 6px; }
 .dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .3); transition: width .3s var(--ease-out), background .3s; }
@@ -139,13 +143,14 @@
   position: absolute; right: 18px; bottom: 44px; padding: 8px 12px; border: 3px solid #fff; border-radius: 10px;
   font-size: 17px; font-weight: 800; letter-spacing: 0.02em; color: #fff;
 }
-.ddayNote { position: absolute; left: 24px; bottom: 20px; font-size: 13px; font-weight: 700; color: rgba(255, 255, 255, .75); }
+.ddayNote { position: absolute; left: 24px; bottom: 20px; font-size: 13px; font-weight: 700; color: #fff; }
 
 /* ⑦ 문구 */
 .phrase { position: absolute; inset: 0; padding: 22px 24px; display: flex; flex-direction: column; }
 .phraseTxt { margin-top: auto; min-height: 2.3em; display: flex; align-items: flex-end; flex-wrap: wrap; font-size: clamp(30px, 3vw, 40px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; color: var(--ink); }
 .phraseKo { color: var(--brand); }
 .caret { display: inline-block; width: 3px; height: 1em; margin: 0 0 .08em 4px; background: var(--brand); animation: caret 1s steps(1) infinite; }
+.caretOff { animation: none; }
 @keyframes caret { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
 @media (max-width: 639px) {

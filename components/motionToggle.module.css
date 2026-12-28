@@ -1,0 +1,9 @@
+.btn {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--ink-2); background: var(--fill-1);
+  transition: background-color .2s var(--ease-ui), transform .24s var(--ease-ui);
+}
+@media (hover: hover) { .btn:hover { background: var(--fill-2); } }
+/* 동작 줄이기 설정이면 이미 멈춰 있어서 필요 없다 */
+@media (prefers-reduced-motion: reduce) { .btn { display: none; } }
+.btn:active { opacity: 1; background: var(--fill-3); transform: scale(.94); transition-duration: .1s; }

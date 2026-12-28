@@ -14,12 +14,12 @@ export function Piece({ kind, fill = 'currentColor' }: { kind: Kind; fill?: stri
 
 // 정적 로고(심볼·워드마크). size는 px, tone은 바탕
 export function Symbol({ size = 120, tone = 'blue' }: { size?: number; tone?: 'blue' | 'ink' | 'white' | 'tile' | 'dark' }) {
-  const bg = tone === 'tile' ? 'var(--brand)' : tone === 'dark' ? '#17171a' : 'none';
+  const bg = tone === 'tile' ? 'var(--brand-fill)' : tone === 'dark' ? '#17171a' : 'none';
   const fg = tone === 'blue' ? 'var(--brand)' : tone === 'ink' ? 'var(--ink)' : tone === 'dark' ? '#4d94ff' : '#fff';
   return (
     <svg viewBox="0 0 256 256" width={size} height={size} role="img" aria-label="WIU 심볼">
       {bg !== 'none' && <rect width="256" height="256" rx="60" fill={bg} />}
-      <g fill={fg}>
+      <g style={{ color: fg }}>
         <g transform="translate(128 78) scale(1.15)"><Piece kind="dot" /></g>
         <g transform="translate(78 170) scale(1.15)"><Piece kind="tri" /></g>
         <g transform="translate(178 170) scale(1.15)"><Piece kind="cup" /></g>

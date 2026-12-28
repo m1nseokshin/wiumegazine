@@ -1,10 +1,11 @@
 'use client';
 // 404: "4●4" — 가운데 0 자리의 점(사람)이 통통 튀고, 길(▼)은 방향을 못 잡고 나침반처럼 헤매고, 대학(◡)은 갸웃거린다.
 // 포인터를 움직이면 숫자가 살짝 따라오고, 점을 누르면 높이 뛴다.
-import Link from 'next/link';
-import { motion, useAnimationControls, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
+import { motion, useAnimationControls, useMotionValue, useSpring, useTransform } from 'motion/react';
+import { useReducedMotion } from './reducedMotion';
 import { useEffect } from 'react';
 import { Piece } from './brand';
+import { ButtonLink } from './Button';
 import n from './status.module.css';
 
 export default function NotFound() {
@@ -46,12 +47,12 @@ export default function NotFound() {
       <motion.div className={n.lost} style={{ x: bx, y: by }} aria-hidden>
         <motion.svg viewBox="-40 -40 80 80" className={n.tri}
           animate={reduce ? {} : { rotate: [0, 50, -35, 160, 120, 300, 360] }}
-          transition={{ duration: 5.5, ease: 'easeInOut', repeat: Infinity }}>
+          transition={{ duration: 4.6, ease: 'easeInOut' }}>
           <Piece kind="tri" />
         </motion.svg>
         <motion.svg viewBox="-40 -40 80 80" className={n.cup}
           animate={reduce ? {} : { rotate: [0, -14, 10, -6, 0], y: [0, -6, 0, -3, 0] }}
-          transition={{ duration: 3.2, ease: 'easeInOut', repeat: Infinity }}>
+          transition={{ duration: 3.2, ease: 'easeInOut' }}>
           <Piece kind="cup" />
         </motion.svg>
       </motion.div>
@@ -61,7 +62,7 @@ export default function NotFound() {
         <h1 className={n.title}>길을 잘못 든 것 같아요</h1>
         <p className={n.lead}>주소가 바뀌었거나 없는 페이지예요.</p>
         <div className={n.actions}>
-          <Link href="/" className="lg lg-tint">홈으로</Link>
+          <ButtonLink href="/">홈으로</ButtonLink>
         </div>
       </motion.div>
     </section>
