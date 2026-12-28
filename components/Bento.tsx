@@ -271,7 +271,7 @@ function DdayTile() {
       </div>
       <motion.span className={b.stamp} initial={false} animate={step === 4 ? { opacity: 1, scale: 1, rotate: -12 } : { opacity: 0, scale: 1.8, rotate: -4 }}
         transition={step === 4 ? { type: 'spring', stiffness: 520, damping: 16, delay: 0.25 } : { duration: 0.2 }} aria-hidden>원서 마감</motion.span>
-      <p className={b.ddayNote}>놓치면 끝나는 날짜들</p>
+      <p className={b.ddayNote}>원서부터 시험 당일까지</p>
     </div>
   );
 }

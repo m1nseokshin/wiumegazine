@@ -15,11 +15,10 @@
 .hero { height: calc(var(--vh, 1vh) * 300); position: relative; margin-top: -68px; /* 홈처럼 헤더 밑까지 올려 첫 장면이 화면에 꼭 맞게 한다 */ }
 .heroSticky {
   position: sticky; top: 0; height: calc(var(--vh, 1vh) * 100); overflow: hidden;
-  display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; justify-items: center;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center;
   padding: clamp(84px, calc(var(--vh, 1vh) * 11), 120px) var(--g-margin) 64px;
 }
-.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-low); }
-.wayin { margin-top: 16px; display: flex; gap: .3em; flex-wrap: wrap; justify-content: center; font-size: clamp(32px, 6.2vw, 88px); letter-spacing: -0.045em; line-height: 1; font-weight: 700; }
+.wayin { display: flex; gap: .3em; flex-wrap: wrap; justify-content: center; font-size: clamp(32px, 6.2vw, 88px); letter-spacing: -0.045em; line-height: 1; font-weight: 700; }
 .wayWord { white-space: nowrap; }
 .wayWord b { font-weight: 700; }
 .wayWord i { font-style: normal; }
@@ -35,8 +34,7 @@
 .head { display: grid; grid-template-columns: repeat(var(--g-cols), 1fr); column-gap: var(--g-gutter); margin-bottom: 56px; }
 .head > * { grid-column: 1 / -1; }
 .headCenter { text-align: center; justify-items: center; }
-.no { font-size: 13px; font-weight: 700; color: var(--brand); letter-spacing: .08em; text-transform: uppercase; }
-.kicker { margin-top: 6px; font-size: 15px; font-weight: 700; color: var(--ink-low); }
+.kicker { font-size: 15px; font-weight: 700; color: var(--brand); }
 .title { margin-top: 18px; font-size: clamp(36px, 5.4vw, 72px); line-height: 1.08; letter-spacing: -0.04em; font-weight: 700; }
 .lead { margin-top: 24px; font-size: clamp(17px, 1.5vw, 20px); color: var(--ink-2); max-width: 640px; }
 
@@ -93,7 +91,7 @@
 :root[data-theme="dark"] .pt_ink { background: #0b0b0d; }
 .pillarText { grid-column: 1 / span 8; position: relative; z-index: 1; }
 @media (max-width: 1279px) { .pillarText { grid-column: 1 / -1; } }
-.pillarEn { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.pillarEn { font-size: 15px; font-weight: 700; opacity: .8; }
 .pillar h3 { margin-top: 18px; font-size: clamp(32px, 4.6vw, 64px); line-height: 1.12; letter-spacing: -0.04em; }
 .pillar h3 span { display: block; }
 .pillarBody { margin-top: 22px; max-width: 560px; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.7; opacity: .86; }
@@ -111,11 +109,10 @@
 .valueWrap { display: flex; }
 .value {
   position: relative; flex: 1; overflow: hidden; border-radius: var(--radius-lg); background: var(--paper-contents);
-  padding: 32px 28px 36px; min-height: 340px; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 168px 28px 36px; /* 글 길이가 달라도 제목 줄이 나란히 */
 }
 .valueArt { position: absolute; top: 28px; right: 28px; width: 84px; height: 84px; color: var(--brand); transition: transform .5s var(--ease-ui); }
-.valueNo { font-size: 13px; font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; }
-.value h3 { margin-top: 10px; font-size: clamp(30px, 3vw, 40px); letter-spacing: -0.035em; }
+.value h3 { font-size: clamp(30px, 3vw, 40px); letter-spacing: -0.035em; }
 .value p { margin-top: 12px; color: var(--ink-2); font-size: 16px; line-height: 1.7; }
 /* 누를 수 없는 카드라 파랗게 바꾸거나 띄우지 않고 조각만 돌린다 */
 @media (hover: hover) { .value:hover .valueArt { transform: rotate(-18deg) scale(1.12); } }

@@ -99,7 +99,6 @@ function Hero() {
   return (
     <section ref={ref} className={s.hero} aria-label="WIU 소개">
       <div className={s.heroSticky}>
-        <p className={s.eyebrow}>About WIU</p>
         <h1 className={s.wayin} aria-label="Way Into University">
           {['Way', 'Into', 'University'].map(w => (
             <span key={w} className={s.wayWord}><motion.b style={{ color: brandCol }}>{w[0]}</motion.b>
@@ -126,10 +125,9 @@ function Hero() {
 }
 
 /* ── 섹션 머리 ───────────────────────────────────── */
-function Head({ no, kicker, title, lead, center }: { no: string; kicker: string; title: string; lead?: ReactNode; center?: boolean }) {
+function Head({ kicker, title, lead, center }: { kicker: string; title: string; lead?: ReactNode; center?: boolean }) {
   return (
     <header className={`${s.head} ${center ? s.headCenter : ''}`}>
-      <span className={s.no}>{no}</span>
       <p className={s.kicker}>{kicker}</p>
       <SplitLines as="h2" className={s.title} text={title} />
       {lead && <Reveal><p className={s.lead}>{lead}</p></Reveal>}
@@ -226,7 +224,7 @@ function Gather() {
 function Why() {
   return (
     <section id="why" className={s.section}>
-      <Head no="Why" kicker="왜 WIU인가" title={'정보는 넘치는데\n기준은 없었어요'} />
+      <Head kicker="왜 WIU인가" title={'정보는 넘치는데\n기준은 없었어요'} />
       <FillText text="경쟁률과 입결은 여기저기 흩어져 있고, 어떤 말을 믿어야 할지 헷갈려요. 주변에 물어볼 사람이 있느냐 없느냐에 따라 출발선도 달라져요. WIU는 대학이 직접 공개한 자료를 모아 같은 잣대로 다시 정리해요. 그 기준을 보고 고르는 건 각자의 몫이에요." />
       <Gather />
     </section>
@@ -268,7 +266,7 @@ function PillarCard({ it, i, n, p }: { it: (typeof PILLARS)[number]; i: number; 
     <div className={s.pillarSlot} style={{ top: `calc(88px + ${i * 22}px)` }}>
       <motion.article className={`${s.pillar} ${s['pt_' + it.tone]}`} style={{ scale }}>
         <div className={s.pillarText}>
-          <p className={s.pillarEn}><span className="num">0{i + 1}</span> {it.en} · {it.ko}</p>
+          <p className={s.pillarEn}>{it.ko}</p>
           <h3>{it.title.split('\n').map((l, k) => <span key={k}>{l}</span>)}</h3>
           <p className={s.pillarBody}>{it.text}</p>
           {it.list && <ul className={s.pillarList}>{it.list.map(x => <li key={x}>{x}</li>)}</ul>}
@@ -285,7 +283,7 @@ function Pillars() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   return (
     <section id="mission" className={s.section}>
-      <Head no="Mission" kicker="WIU가 하려는 일" title={'우리가 걷는 길은\n이렇게 생겼어요'} />
+      <Head kicker="WIU가 하려는 일" title={'우리가 걷는 길은\n이렇게 생겼어요'} />
       <div ref={ref} className={s.pillars}>
         {PILLARS.map((it, i) => <PillarCard key={it.en} it={it} i={i} n={PILLARS.length} p={scrollYProgress} />)}
       </div>
@@ -302,13 +300,12 @@ function Values() {
   ];
   return (
     <section id="values" className={s.section}>
-      <Head no="Promise" kicker="우리가 지키는 것" title={'세 가지만은\n꼭 지켜요'} />
+      <Head kicker="우리가 지키는 것" title={'세 가지만은\n꼭 지켜요'} />
       <div className={s.values}>
         {values.map((v, i) => (
           <Reveal key={v.k} delay={i * 0.08} className={s.valueWrap}>
             <div className={s.value}>
               <svg viewBox="-50 -50 100 100" className={s.valueArt} aria-hidden><Piece kind={v.kind} /></svg>
-              <span className={s.valueNo}>0{i + 1}</span>
               <h3>{v.k}</h3>
               <p>{v.p}</p>
             </div>
@@ -376,7 +373,7 @@ const SERIES: { tag: string; name: string; q: string; text: string; kind: Kind; 
   { tag: '카드뉴스', name: '학과 티어', q: '같은 학과,\n우리 학교는 어디쯤일까', text: '입결과 인지도를 함께 놓고 학과마다 높은 순으로 나눠 봐요. 댓글로 받은 의견도 반영해요.', kind: 'tri', tone: 'blue' },
   { tag: '카드뉴스', name: '지역 티어', q: '서울만\n대학이 아니니까', text: '권역마다 대학 지도를 따로 그려요. 거점국립대부터 지역 강소대까지요.', kind: 'cup', tone: 'soft' },
   { tag: '카드뉴스', name: '라이벌', q: '맞수끼리 붙여 보면\n보이는 것', text: '비슷한 듯 다른 두 학교를 입결, 캠퍼스, 분위기로 나란히 비교해요.', kind: 'dot', tone: 'ink' },
-  { tag: '카드뉴스', name: '입시 달력', q: '놓치면 끝나는\n날짜들', text: '원서, 서류, 시험 당일까지 지금 챙겨야 할 것만 골라 알려 드려요.', kind: 'stem', tone: 'sky' },
+  { tag: '카드뉴스', name: '입시 달력', q: '언제 무엇을\n챙겨야 할까', text: '원서, 서류, 시험 당일까지 지금 할 일만 골라 알려 드려요.', kind: 'stem', tone: 'sky' },
   { tag: '영상', name: '학교 역사', q: '그 대학은\n어떻게 시작됐을까', text: '짧은 영상으로 보는 대학의 탄생과 성장 이야기예요.', kind: 'tri', tone: 'blue' }
 ];
 
@@ -404,14 +401,14 @@ function Series() {
   return (
     <section id="series" className={s.seriesSec}>
       <div className={s.wrap}>
-        <Head no="What" kicker="WIU가 만드는 것" title={'궁금했지만\n아무도 정리하지 않던 것들'} />
+        <Head kicker="WIU가 만드는 것" title={'궁금했지만\n아무도 정리하지 않던 것들'} />
       </div>
       <div ref={ref} className={flat ? s.seriesFlat : s.seriesPin} style={flat ? undefined : { height: `calc(var(--vh, 1vh) * 100 + ${shift}px)` }}>
         <div className={flat ? undefined : s.seriesSticky}>
           <motion.div ref={trackRef} className={s.track} style={flat ? undefined : { x }}>
-            {SERIES.map((c, i) => (
+            {SERIES.map(c => (
               <article key={c.name} className={`soft ${s.sCard} ${s['st_' + c.tone]}`}>
-                <div className={s.sTop}><span className={s.sTag}>{c.tag}</span><span className="num">{String(i + 1).padStart(2, '0')}</span></div>
+                <div className={s.sTop}><span className={s.sTag}>{c.tag}</span></div>
                 <svg viewBox="-60 -60 120 120" className={s.sArt} aria-hidden><Piece kind={c.kind} /></svg>
                 <div className={s.sBody}>
                   <p className={s.sName}>{c.name}</p>
@@ -442,7 +439,7 @@ function Origin() {
   ];
   return (
     <section id="logo" className={s.section}>
-      <Head no="Logo" kicker="로고에 담은 이야기" title={'이름 안에\n이미 길이 있었어요'} lead="w, i, u를 하나씩 떼어 보니 길 ▼, 사람 ●, 대학 ◡이 나왔어요. 길을 따라 사람이 대학에 닿는 순서, WIU가 하는 일 그대로예요." />
+      <Head kicker="로고에 담은 이야기" title={'이름 안에\n이미 길이 있었어요'} lead="w, i, u를 하나씩 떼어 보니 길 ▼, 사람 ●, 대학 ◡이 나왔어요. 길을 따라 사람이 대학에 닿는 순서, WIU가 하는 일 그대로예요." />
       <div className={s.origin}>
         {items.map((it, i) => (
           <Reveal key={it.ch} delay={i * 0.08} className={s.originCard}>

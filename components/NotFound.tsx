@@ -62,7 +62,7 @@ export default function NotFound() {
         <h1 className={n.title}>길을 잘못 든 것 같아요</h1>
         <p className={n.lead}>주소가 바뀌었거나 없는 페이지예요.</p>
         <div className={n.actions}>
-          <ButtonLink href="/">홈으로</ButtonLink>
+          <ButtonLink href="/">홈으로 가기</ButtonLink>
         </div>
       </motion.div>
     </section>

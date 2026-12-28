@@ -119,7 +119,6 @@ function Channels() {
   return (
     <section id="channels" className={h.section}>
       <header className={h.head}>
-        <p className={h.kicker}>채널</p>
         <SplitLines as="h2" className={h.h2} text={'어디서든\nWIU를 만나요'} />
       </header>
       <div className={h.cards}>
@@ -144,7 +143,6 @@ function Contact() {
   return (
     <section id="contact" className={h.contact}>
       <Reveal><Symbol size={72} tone="tile" /></Reveal>
-      <p className={h.kicker}>문의</p>
       <SplitLines as="h2" className={h.h2} text={'제안과 제보는\n메일로 보내 주세요'} />
       <Reveal delay={0.1}><p className={h.contactNote}>광고·제휴 제안, 다뤄 줬으면 하는 주제, 잘못된 정보 정정 요청 모두 받아요.</p></Reveal>
       <Reveal delay={0.15}><p className={`num ${h.email}`}>{CONTACT_EMAIL}</p></Reveal>
