@@ -8,19 +8,22 @@ import { Reveal, SplitLines } from './motion';
 import { Symbol } from './brand';
 import ChannelIcon from './ChannelIcon';
 import Bento from './Bento';
-import { CHANNELS, CONTACT_EMAIL, INTRO_VIDEO } from './site';
+import { CHANNELS, CONTACT_EMAIL, INTRO_VIDEO, INTRO_VIDEO_DARK } from './site';
 import h from './home.module.css';
 
 /* ── 인트로 영상 칸 (seed-design.io 방식) ──
    처음엔 화면 전체를 채우고, 내리면 가운데 16:9 둥근 카드로 줄어든다. 줄어드는 동안 바깥은 옅은 회색으로 바뀌어 카드 경계가 드러난다.
-   영상은 흰 화면으로 시작·끝나서 칸 바탕도 흰색. 데스크톱은 contain(잘리는 곳 없음), 모바일은 cover(빈 여백만 잘림). */
+   영상은 빈 바탕으로 시작·끝나서 칸 바탕도 같은 색(밝은 화면 흰색, 다크 #17171a. 영상도 두 벌이다). 데스크톱은 contain(잘리는 곳 없음), 모바일은 cover(빈 여백만 잘림). */
 function IntroStage() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const [vp, setVp] = useState({ w: 1440, h: 900 });
   useEffect(() => {
-    // 모바일 주소창 때문에 innerHeight가 보이는 높이보다 클 수 있어 visualViewport를 우선한다
-    const read = () => setVp({ w: window.innerWidth, h: Math.round(window.visualViewport?.height ?? window.innerHeight) });
+    // 높이는 CSS와 같은 --vh에서 읽는다(layout.tsx). 앱 안 브라우저의 주소줄이 접혀도 칸 크기가 바뀌지 않는다
+    const read = () => {
+      const w = window.innerWidth, h = Math.round((parseFloat(document.documentElement.style.getPropertyValue('--vh')) || window.innerHeight / 100) * 100);
+      setVp(v => (v.w === w && v.h === h ? v : { w, h }));
+    };
     read();
     window.addEventListener('resize', read);
     return () => window.removeEventListener('resize', read);
@@ -52,13 +55,33 @@ function IntroStage() {
   // 동작 줄이기 설정이면 재생하지 않고 원이 자리 잡은 장면(1초)에 멈춰 둔다.
   const still1s = (e: React.SyntheticEvent<HTMLVideoElement>) => { if (reduce) e.currentTarget.currentTime = 1; };
 
+  // 처음에는 <source media>가 시스템 설정에 맞는 영상을 고른다. 헤더 버튼으로 화면 색을 바꿨으면 여기서 맞춰 끼우고, 보던 자리에서 이어 재생한다.
+  const video = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const root = document.documentElement, v = video.current;
+    if (!v) return;
+    const sync = () => {
+      const want = root.dataset.theme === 'dark' ? INTRO_VIDEO_DARK : INTRO_VIDEO;
+      const now = v.currentSrc ? new URL(v.currentSrc).pathname : matchMedia('(prefers-color-scheme: dark)').matches ? INTRO_VIDEO_DARK : INTRO_VIDEO;
+      if (now === want) return;
+      const at = v.currentTime; v.src = want; v.currentTime = at;
+    };
+    sync();
+    const mo = new MutationObserver(sync);
+    mo.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => mo.disconnect();
+  }, []);
+
   return (
     <section ref={ref} className={h.hero} aria-label="WIU 인트로">
       <div className={h.heroSticky}>
         <motion.div className={h.heroBg} style={{ opacity: backdrop }} aria-hidden />
         <motion.div className={h.stage} style={{ width, height, borderRadius: radius, boxShadow: shadow }}>
           {INTRO_VIDEO
-            ? <video onLoadedData={still1s} className={h.video} src={INTRO_VIDEO} autoPlay={!reduce} loop={!reduce} muted playsInline preload="auto" aria-label="WIU 브랜드 인트로 영상" />
+            ? <video ref={video} onLoadedData={still1s} className={h.video} autoPlay={!reduce} loop={!reduce} muted playsInline preload="auto" aria-label="WIU 브랜드 인트로 영상">
+                <source src={INTRO_VIDEO_DARK} media="(prefers-color-scheme: dark)" type="video/mp4" />
+                <source src={INTRO_VIDEO} type="video/mp4" />
+              </video>
             : <div className={h.slot}><span>브랜드 인트로 영상이 들어갈 자리</span></div>}
         </motion.div>
         <motion.div className={h.hint} style={{ opacity: hint }} aria-hidden><span>Scroll</span><i /></motion.div>

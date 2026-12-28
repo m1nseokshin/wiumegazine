@@ -12,11 +12,11 @@
 .wrap { max-width: calc(var(--g-max) + var(--g-margin) * 2); margin: 0 auto; padding: 0 var(--g-margin); }
 
 /* ── 히어로 ── */
-.hero { height: 300vh; position: relative; }
+.hero { height: calc(var(--vh, 1vh) * 300); position: relative; }
 .heroSticky {
-  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  position: sticky; top: 0; height: calc(var(--vh, 1vh) * 100); overflow: hidden;
   display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; justify-items: center;
-  padding: clamp(84px, 11vh, 120px) var(--g-margin) 64px;
+  padding: clamp(84px, calc(var(--vh, 1vh) * 11), 120px) var(--g-margin) 64px;
 }
 .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-low); }
 .wayin { margin-top: 16px; display: flex; gap: .3em; flex-wrap: wrap; justify-content: center; font-size: clamp(32px, 6.2vw, 88px); letter-spacing: -0.045em; line-height: 1; font-weight: 700; }
@@ -45,8 +45,8 @@
 .fill { font-size: clamp(26px, 3.6vw, 48px); line-height: 1.32; letter-spacing: -0.03em; font-weight: 700; max-width: 1080px; }
 
 /* ── 왜 WIU인가: 흩어진 정보가 기준표로 모인다 ── */
-.gather { height: 260vh; position: relative; margin-top: 48px; }
-.gatherSticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-rows: auto 1fr; padding: clamp(88px, 12vh, 120px) 0 48px; }
+.gather { height: calc(var(--vh, 1vh) * 260); position: relative; margin-top: 48px; }
+.gatherSticky { position: sticky; top: 0; height: calc(var(--vh, 1vh) * 100); display: grid; grid-template-rows: auto 1fr; padding: clamp(88px, calc(var(--vh, 1vh) * 12), 120px) 0 48px; }
 .gCaps { position: relative; height: 34px; text-align: center; }
 .gCaps p { position: absolute; inset: 0; font-size: clamp(18px, 1.9vw, 24px); font-weight: 700; letter-spacing: -0.02em; color: var(--ink-2); }
 .gCaps b { color: var(--brand); }
@@ -81,8 +81,8 @@
 .nameNote b { color: var(--ink); }
 
 /* ── 미션·비전·목표: 겹쳐 쌓이는 카드 ── */
-.pillars { position: relative; padding-bottom: 8vh; }
-.pillarSlot { position: sticky; height: 78vh; height: 78svh; min-height: 520px; margin-bottom: 14vh; }
+.pillars { position: relative; padding-bottom: calc(var(--vh, 1vh) * 8); }
+.pillarSlot { position: sticky; height: calc(var(--vh, 1vh) * 78); min-height: 520px; margin-bottom: calc(var(--vh, 1vh) * 14); }
 .pillarSlot:last-child { margin-bottom: 0; }
 .pillar {
   position: relative; height: 100%; border-radius: clamp(28px, 3vw, 44px); overflow: hidden; transform-origin: 50% 0;
@@ -127,11 +127,11 @@
 
 /* ── 사람 ── */
 .people { padding-top: var(--sec); }
-.wide { height: 190vh; position: relative; }
-.wideFrame { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.wide { height: calc(var(--vh, 1vh) * 190); position: relative; }
+.wideFrame { position: sticky; top: 0; height: calc(var(--vh, 1vh) * 100); overflow: hidden; }
 .wideFrame img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 40%; }
 .wideFrame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%); pointer-events: none; }
-.wideCap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 0 var(--g-margin) clamp(40px, 8vh, 88px); color: #fff; max-width: calc(var(--g-max) + var(--g-margin) * 2); margin: 0 auto; }
+.wideCap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 0 var(--g-margin) clamp(40px, calc(var(--vh, 1vh) * 8), 88px); color: #fff; max-width: calc(var(--g-max) + var(--g-margin) * 2); margin: 0 auto; }
 .wideTitle { font-size: clamp(40px, 6vw, 88px); line-height: 1.06; letter-spacing: -0.045em; }
 .wideCap p { margin-top: 18px; max-width: 560px; font-size: clamp(16px, 1.5vw, 20px); color: rgba(255,255,255,.88); }
 .shots { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--g-gutter); padding-top: 120px; }
@@ -149,7 +149,7 @@
 .seriesSec { padding-top: var(--sec); }
 .seriesSec .head { margin-bottom: 40px; }
 .seriesPin { position: relative; }
-.seriesSticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+.seriesSticky { position: sticky; top: 0; height: calc(var(--vh, 1vh) * 100); overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
 .seriesFlat { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 8px; }
 .seriesFlat::-webkit-scrollbar { display: none; }
 .track {
@@ -157,7 +157,7 @@
   padding: 0 max(var(--g-margin), calc((100vw - var(--g-max)) / 2));
 }
 .sCard {
-  scroll-snap-align: center; flex: none; width: clamp(280px, 32vw, 420px); height: min(64vh, 560px); min-height: 440px;
+  scroll-snap-align: center; flex: none; width: clamp(280px, 32vw, 420px); height: min(var(--vh, 1vh) * 64, 560px); min-height: 440px;
   border-radius: var(--radius-lg); padding: 28px; position: relative; overflow: hidden;
   display: flex; flex-direction: column; justify-content: space-between; text-decoration: none;
   transition: transform .5s var(--ease-out);
@@ -214,5 +214,5 @@
   .pillar { height: auto; padding: 28px; transform: none !important; }
   .pillarDim { display: none; }
   .seriesSticky { padding-top: 64px; gap: 16px; }
-  .sCard { height: min(72svh, 300px); min-height: 0; padding: 20px; }
+  .sCard { height: min(var(--vh, 1vh) * 72, 300px); min-height: 0; padding: 20px; }
 }

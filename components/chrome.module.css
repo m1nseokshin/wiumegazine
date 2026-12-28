@@ -134,7 +134,8 @@ a.lang { display: inline-flex; align-items: center; }
 @media (max-width: 767px) {
   .header, .scrolled { padding: 0; }
   .bar, .scrolled .bar {
-    max-width: 100%; border-radius: 0; background: transparent; box-shadow: none;
+    max-width: 100%; border-radius: 0; box-shadow: none;
+    background: transparent !important; /* 다크 모드의 유리 배경(:root[data-theme='dark'] .lg)이 더 구체적이라 강제로 끈다. 안 그러면 다크에서만 회색 띠가 남는다 */
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important; /* 굴절(:root[data-lg] .lg)이 더 구체적이라 강제로 끈다 */
   }
   .bar::before, .scrolled .bar::before { display: none; }

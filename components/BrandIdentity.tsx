@@ -399,7 +399,7 @@ function Series() {
       <div className={s.wrap}>
         <Head no="What" kicker="WIU가 만드는 것" title={'궁금했지만\n아무도 정리하지 않던 것들'} />
       </div>
-      <div ref={ref} className={flat ? s.seriesFlat : s.seriesPin} style={flat ? undefined : { height: `calc(100vh + ${shift}px)` }}>
+      <div ref={ref} className={flat ? s.seriesFlat : s.seriesPin} style={flat ? undefined : { height: `calc(var(--vh, 1vh) * 100 + ${shift}px)` }}>
         <div className={flat ? undefined : s.seriesSticky}>
           <motion.div ref={trackRef} className={s.track} style={flat ? undefined : { x }}>
             {SERIES.map((c, i) => (

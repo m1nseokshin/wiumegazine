@@ -24,3 +24,5 @@ export const asset = (path: string) => `${BASE_PATH}${path}`;
 
 // 홈 첫 화면의 브랜드 인트로 영상. 파일을 public/media에 넣고 경로를 적으면 빈 칸 대신 영상이 나온다.
 export const INTRO_VIDEO = asset('/media/brand/intro.mp4');
+// 다크 모드용. 같은 영상의 흰 바탕만 다크 바탕색(--paper #17171a)으로 바꾼 것이라 길이와 동작이 같다. 다크 바탕색을 바꾸면 이 영상도 다시 만든다.
+export const INTRO_VIDEO_DARK = asset('/media/brand/intro-dark.mp4');
