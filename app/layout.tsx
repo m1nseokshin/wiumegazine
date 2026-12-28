@@ -29,7 +29,7 @@ const THEME_INIT = `try{var t=localStorage.getItem('wiu-theme');if(t!=='light'&&
 // 인스타그램 같은 앱 안 브라우저는 스크롤하면 주소줄이 접히며 웹 화면 높이 자체가 바뀐다. vh도 따라 바뀌어 아래 내용이 백 px 넘게 밀리고 화면이 튀었다(2026-12-29).
 // 그래서 터치 기기에서는 첫 터치나 스크롤 뒤로는 높이만 바뀐 것을 무시하고, 폭이 달라질 때(가로·세로 돌리기)만 다시 잰다.
 // 그 전까지는 따라간다(앱 안 브라우저가 처음에 높이를 작게 알려 줬다가 고치는 때가 있다). 마우스를 쓰는 화면은 창 크기를 늘 따른다.
-const VH_INIT = `(function(){var d=document.documentElement,t=matchMedia('(pointer: coarse)').matches,w=0,u=0,o={passive:true};function s(){var i=d.clientWidth,h=window.innerHeight;if(h<200||(t&&u&&i===w))return;w=i;d.style.setProperty('--vh',h/100+'px')}s();addEventListener('touchstart',function(){u=1},o);addEventListener('scroll',function(){if(scrollY>4)u=1},o);addEventListener('resize',s);addEventListener('load',s)})()`;
+const VH_INIT = `(function(){var d=document.documentElement,t=matchMedia('(pointer: coarse)').matches,w=0,u=0,o={passive:true};function s(){var i=d.clientWidth,h=window.innerHeight;if(h<200||(t&&u&&i===w))return;w=i;d.style.setProperty('--vh',h/100+'px')}s();document.addEventListener('touchstart',function(){u=1},o);addEventListener('scroll',function(){if(scrollY>4)u=1},o);addEventListener('resize',s);addEventListener('load',s)})()`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

@@ -5,8 +5,8 @@
 .header, .footer { --side: 64px; --wide: calc(1280px + 128px); }
 @media (max-width: 1279px) { .header, .footer { --side: 40px; } }
 @media (max-width: 767px) { .header, .footer { --side: 20px; } }
-.header { position: sticky; top: 0; z-index: 50; padding: 0; transition: padding .34s var(--ease-ui); --float: color-mix(in srgb, #fcfcff 80%, transparent); --float-sh: 0 8px 28px -12px rgba(0, 20, 60, .28), 0 0 1px rgba(0, 20, 60, .2); }
-:global(:root[data-theme='dark']) .header { --float: color-mix(in srgb, #2b2b30 80%, transparent); --float-sh: 0 8px 28px -12px rgba(0, 0, 0, .7); }
+.header { position: sticky; top: 0; z-index: 50; padding: 0; transition: padding .34s var(--ease-ui); --float-solid: #fcfcff; --float: color-mix(in srgb, #fcfcff 80%, transparent); --float-sh: 0 8px 28px -12px rgba(0, 20, 60, .28), 0 0 1px rgba(0, 20, 60, .2); }
+:global(:root[data-theme='dark']) .header { --float-solid: #2b2b30; --float: color-mix(in srgb, #2b2b30 80%, transparent); --float-sh: 0 8px 28px -12px rgba(0, 0, 0, .7); }
 .scrolled { padding: 10px clamp(10px, 2vw, 22px); }
 
 .bar {
@@ -117,10 +117,10 @@ a.lang { display: inline-flex; align-items: center; }
   .header, .scrolled { padding: 0; }
   .bar, .scrolled .bar { max-width: 100%; border-radius: 0; box-shadow: none; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .in, .scrolled .in { display: flex; justify-content: space-between; height: 68px; padding: 0 12px; max-width: 100%; }
-  /* 바는 없지만, 내려온 뒤에는 로고와 아이콘 뒤에만 흐린 면을 깔아 본문 글자와 겹쳐도 읽힌다 */
+  /* 바는 없지만, 내려온 뒤에는 로고와 아이콘 뒤에만 면을 깔아 본문 글자와 겹쳐도 읽힌다. 흐림 효과는 앱 안 브라우저의 스크롤에 부담이라 쓰지 않는다 */
   .logo, .mTools { height: 48px; border-radius: 999px; transition: background-color .2s var(--ease-ui), box-shadow .2s var(--ease-ui); }
   .logo { padding: 0 14px; margin-left: -6px; }
-  .scrolled:not(.menuOpen) .logo, .scrolled:not(.menuOpen) .mTools { background: var(--float); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: var(--float-sh); }
+  .scrolled:not(.menuOpen) .logo, .scrolled:not(.menuOpen) .mTools { background: var(--float-solid); box-shadow: var(--float-sh); }
   .nav, .tools { display: none; }
   .logoTxt { display: none; }
   .mTools { display: flex; align-items: center; gap: 4px; padding: 0 2px; }

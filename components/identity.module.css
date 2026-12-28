@@ -16,7 +16,7 @@
 .heroSticky {
   position: sticky; top: 0; height: calc(var(--vh, 1vh) * 100); overflow: hidden;
   display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center;
-  padding: clamp(84px, calc(var(--vh, 1vh) * 11), 120px) var(--g-margin) 64px;
+  padding: clamp(100px, calc(var(--vh, 1vh) * 14), 148px) var(--g-margin) 64px;
 }
 .wayin { display: flex; gap: .3em; flex-wrap: wrap; justify-content: center; font-size: clamp(32px, 6.2vw, 88px); letter-spacing: -0.045em; line-height: 1; font-weight: 700; }
 .wayWord { white-space: nowrap; }
@@ -215,7 +215,7 @@
 /* ── 낮은 화면(가로로 든 휴대폰 등, 높이 560px 이하) ───────────────────
    고정(sticky) 장면이 화면보다 커서 글이 잘리므로, 카드는 고정하지 않고 흐르게 두고 높이 고정값을 줄인다. 2026-12-21 */
 @media (max-height: 560px) {
-  .heroSticky { padding-top: 76px; padding-bottom: 28px; }
+  .heroSticky { padding-top: 84px; padding-bottom: 28px; }
   .pillarSlot { position: relative; top: auto !important; height: auto; min-height: 0; margin-bottom: 16px; }
   .pillar { height: auto; padding: 28px; transform: none !important; }
   .pillarDim { display: none; }

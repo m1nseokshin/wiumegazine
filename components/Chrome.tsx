@@ -121,7 +121,7 @@ export function Header() {
                 </motion.div>
               ))}
               <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.17, type: 'spring', stiffness: 380, damping: 30 }}>
-                <a href={asset('/#contact')} onClick={() => setOpen(false)}>문의</a>
+                <a href={asset('/#contact')} onClick={() => setOpen(false)}>Contact</a>
               </motion.div>
             </nav>
             <motion.div className={c.mFoot} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }}>
