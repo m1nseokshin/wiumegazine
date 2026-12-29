@@ -35,6 +35,23 @@
 .tSky { background: color-mix(in srgb, var(--brand) 10%, var(--paper)); color: var(--ink); }
 .tSoft { background: var(--paper-contents); color: var(--ink); }
 
+/* 누르면 인스타 글이 열리는 칸. 칸 자체의 transform은 motion이 쓰므로 눌림은 scale 속성으로 준다 */
+.tileLink { display: block; transition: scale .24s var(--ease-ui); -webkit-tap-highlight-color: transparent; }
+.go {
+  position: absolute; top: 18px; right: 20px; z-index: 3; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255, 255, 255, .18); color: inherit; transition: background-color .2s var(--ease-ui), color .2s var(--ease-ui);
+}
+.tBlue .go { background: rgba(0, 24, 72, .3); }
+.tSoft .go, .tSky .go { background: var(--fill-1); color: var(--ink-2); }
+.go svg { transition: transform .3s var(--ease-ui); }
+@media (hover: hover) {
+  .tileLink:hover .go { background: #fff; color: #0052cc; }
+  .tSoft.tileLink:hover .go, .tSky.tileLink:hover .go { background: var(--brand-fill); color: #fff; }
+  .tileLink:hover .go svg { transform: translate(2px, -2px); }
+}
+.tileLink:active { opacity: 1; scale: .985; transition-duration: .1s; }
+@media (prefers-reduced-motion: reduce) { .tileLink, .go, .go svg { transition: none; } .tileLink:active { scale: none; } }
+
 .tag {
   display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px;
   font-size: 13px; font-weight: 700; background: rgba(255, 255, 255, .18); color: inherit; align-self: flex-start; width: max-content;
@@ -84,7 +101,7 @@
 /* ③ 지역 길 */
 .region { position: absolute; inset: 0; }
 .regionTag { position: absolute; left: 24px; top: 20px; z-index: 2; background: var(--brand-fill); color: #fff; }
-.regionNote { position: absolute; right: 24px; top: 24px; z-index: 2; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.regionNote { position: absolute; right: 68px; top: 26px; z-index: 2; font-size: 14px; font-weight: 700; color: var(--ink-2); }
 .track {
   position: absolute; left: 0; right: 0; top: 50%; height: 88px; translate: 0 -30%;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
@@ -116,7 +133,7 @@
 .gauge { position: relative; margin: 14px 0 12px; height: 12px; border-radius: 6px; background: var(--divider); }
 .gauge i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--brand); }
 .gauge em { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--ink-low); opacity: .5; }
-.stickers { position: absolute; right: 22px; top: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.stickers { position: absolute; right: 22px; top: 66px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .sticker { padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 800; background: var(--paper); color: var(--ink); box-shadow: 0 10px 24px -12px rgba(0, 20, 60, .35); }
 .stickerB { background: var(--brand-fill); color: #fff; }
 
@@ -155,7 +172,12 @@
 @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
 @media (max-width: 639px) {
   .share, .cards, .dday, .phrase { padding: 20px; }
-  .stickers { right: 16px; top: 16px; }
+  .go { top: 14px; right: 14px; width: 32px; height: 32px; }
+}
+@media (max-width: 359px) {
+  .go { top: 16px; right: 8px; width: 28px; height: 28px; }
+}
+@media (max-width: 639px) {
   .sticker { font-size: 13px; padding: 7px 12px; }
   .deck { width: 78%; top: 50%; translate: -50% -46%; }
   .cardH { font-size: 15px; }

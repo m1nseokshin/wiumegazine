@@ -1,35 +1,46 @@
 'use client';
 // 홈 벤토(2026-12-07 시안): 인트로 영상 아래, 우리 콘텐츠에서 나온 장면들이 타일마다 짧게 반복된다.
 //   ① 티어 ⑥ 로고 ② 정시 비중 ③ 지역 길 ⑤ 카드뉴스 ④ 입시 달력 ⑦ 문구. 숫자·표지는 실제 게시한 것만 쓴다.
+//   콘텐츠 칸(①②③④⑤)은 누르면 그 내용이 실린 인스타 글이 새 창으로 열린다. 오른쪽 위 화살표가 열리는 칸이라는 표시다(2026-12-29 사용자 시험: 다들 눌렀는데 안 열렸다).
 //   화면에 보일 때만 반복하고, '동작 줄이기'나 멈춤 버튼이면 내용이 다 보이는 장면(rest)에 세워 둔다(반쯤 빈 칸·지나간 날짜로 굳지 않게).
 import { AnimatePresence, animate, motion, useAnimationFrame, useInView, useMotionValue, useTransform, type MotionValue } from 'motion/react';
 import { useReducedMotion } from './reducedMotion';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Piece, type Kind } from './brand';
+import { Arrow } from './Button';
 import MotionToggle, { usePaused } from './MotionToggle';
 import b from './bento.module.css';
 
-/* 단계별 머무는 시간(ms)대로 0,1,2…를 돌린다. 안 보이면 멈추고, 동작 줄이기·멈춤이면 rest 단계에 고정. */
-function useStepLoop(durations: number[], active: boolean, rest: number) {
+/* 단계별 머무는 시간(ms)대로 0,1,2…를 돌린다. 안 보이면 멈추고, 동작 줄이기·멈춤이면 rest 단계에 고정. hold면 지금 단계에 그대로 선다. */
+function useStepLoop(durations: number[], active: boolean, rest: number, hold = false) {
   const reduce = useReducedMotion();
   const paused = usePaused();
   const [step, setStep] = useState(0);
   useEffect(() => {
-    if (reduce || !active || paused) return;
+    if (reduce || !active || paused || hold) return;
     const t = setTimeout(() => setStep(s => (s + 1) % durations.length), durations[step]);
     return () => clearTimeout(t);
-  }, [step, active, reduce, paused, durations]);
+  }, [step, active, reduce, paused, hold, durations]);
   useEffect(() => { if (!active && !reduce && !paused) setStep(0); }, [active, reduce, paused]);
   return reduce || paused ? rest : step;
 }
 
-function Tile({ area, tone, i, label, children }: { area: string; tone: string; i: number; label: string; children: ReactNode }) {
+const post = (id: string) => `https://www.instagram.com/p/${id}/`;
+
+type TileProps = { area: string; tone: string; i: number; label: string; children: ReactNode; href?: string; onHold?: (on: boolean) => void };
+function Tile({ area, tone, i, label, children, href, onHold }: TileProps) {
+  const look = {
+    className: `${b.tile} ${b[tone]} ${href ? b.tileLink : ''}`, style: { gridArea: area }, 'data-area': area,
+    initial: { opacity: 0, y: 40, scale: 0.96 }, whileInView: { opacity: 1, y: 0, scale: 1 },
+    viewport: { once: true, amount: 0.25 }, transition: { duration: 0.7, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] as const }
+  };
+  if (!href) return <motion.div {...look} role="img" aria-label={label}>{children}</motion.div>;
   return (
-    <motion.div
-      className={`${b.tile} ${b[tone]}`} style={{ gridArea: area }} data-area={area} aria-label={label} role="img"
-      initial={{ opacity: 0, y: 40, scale: 0.96 }} whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.7, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
-    >{children}</motion.div>
+    <motion.a {...look} href={href} target="_blank" rel="noreferrer" aria-label={`${label}. 인스타그램에서 보기(새 창)`}
+      onPointerEnter={() => onHold?.(true)} onPointerLeave={() => onHold?.(false)} onFocus={e => { if (e.currentTarget.matches(':focus-visible')) onHold?.(true); }} onBlur={() => onHold?.(false)}>
+      {children}
+      <span className={b.go} aria-hidden><Arrow out size={20} /></span>
+    </motion.a>
   );
 }
 
@@ -217,19 +228,23 @@ function ShareTile() {
   );
 }
 
-/* ── ⑤ 카드뉴스: 실제 게시한 표지가 한 장씩 옆으로 넘어간다 ── */
+/* ── ⑤ 카드뉴스: 실제 게시한 표지가 한 장씩 옆으로 넘어간다. 누르면 맨 앞에 보이는 표지의 글이 열리고, 마우스를 올리거나 초점이 오면 넘기기를 멈춘다(누르려는 사이에 바뀌지 않게) ── */
+const CARD_STEPS = [2300, 2300, 2300, 2300];
 const CARDS = [
-  { k: '2027 편입학 · 12월 일정', h: '12월 편입 일정,\n달력 한 장에 담았어요', d: '12.07' },
-  { k: '학과 티어 · 호텔경영', h: '호텔경영\n학과 티어 정리', d: '12.06' },
-  { k: '학과 티어 · 컴퓨터공학', h: '컴퓨터공학\n학과 티어 정리', d: '12.04' },
-  { k: '2026 정시 비중 TOP 10', h: '정시로 절반 뽑는\n대학이 있어요', d: '10.27' }
+  { k: '2027 편입학 · 12월 일정', h: '12월 편입 일정,\n달력 한 장에 담았어요', d: '12.07', id: 'DgoErNLDOiX' },
+  { k: '학과 티어 · 호텔경영', h: '호텔경영\n학과 티어 정리', d: '12.06', id: 'Dgle5NFAWA0' },
+  { k: '학과 티어 · 컴퓨터공학', h: '컴퓨터공학\n학과 티어 정리', d: '12.04', id: 'DggQtXqFSAu' },
+  { k: '2026 정시 비중 TOP 10', h: '정시로 절반 뽑는\n대학이 있어요', d: '10.27', id: 'De-af-VCWj8' }
 ];
 
-function CardsTile() {
+function CardsTile({ i }: { i: number }) {
+  const [hold, setHold] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.3 });
-  const step = useStepLoop([2300, 2300, 2300, 2300], inView, 0);
+  const step = useStepLoop(CARD_STEPS, inView, 0, hold);
+  const front = CARDS[step];
   return (
+    <Tile area="card" tone="tInk" i={i} href={post(front.id)} onHold={setHold} label={`카드뉴스: ${front.h.replace('\n', ' ')}`}>
     <div ref={ref} className={b.cards}>
       <span className={b.tag}>카드뉴스</span>
       <div className={b.deck}>
@@ -250,16 +265,18 @@ function CardsTile() {
       </div>
       <div className={b.dots} aria-hidden>{CARDS.map((_, k) => <i key={k} className={k === step ? b.dotOn : ''} />)}</div>
     </div>
+    </Tile>
   );
 }
 
 /* ── ④ 입시 달력: D-30 → D-day 숫자가 넘어가고, 마지막에 '원서 마감' 도장 ── */
+const DDAY_STEPS = [900, 800, 800, 900, 2600];
 const DDAYS = ['D-30', 'D-14', 'D-7', 'D-1', 'D-day'];
 
 function DdayTile() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.3 });
-  const step = useStepLoop([900, 800, 800, 900, 2600], inView, 0);
+  const step = useStepLoop(DDAY_STEPS, inView, 0);
   return (
     <div ref={ref} className={b.dday}>
       <span className={b.tag}>입시 달력</span>
@@ -307,12 +324,12 @@ export default function Bento() {
   return (
     <section aria-label="WIU가 만드는 것들">
     <div className={b.bento}>
-      <Tile area="tier" tone="tBlue" i={0} label="호텔경영 학과 티어: 학교가 칸마다 내려앉는 장면"><TierTile /></Tile>
+      <Tile area="tier" tone="tBlue" i={0} href={post('Dgle5NFAWA0')} label="호텔경영 학과 티어"><TierTile /></Tile>
       <Tile area="logo" tone="tInk" i={1} label="WIU 로고: 조각이 모여 로고가 되는 장면"><LogoTile /></Tile>
-      <Tile area="count" tone="tSoft" i={2} label="정시 비중: 숙명여대 49.7%, 수시 1,093명·정시 1,078명"><ShareTile /></Tile>
-      <Tile area="region" tone="tSky" i={3} label="지역 티어: 권역을 따라 걷는 장면"><RegionTile /></Tile>
-      <Tile area="card" tone="tInk" i={4} label="카드뉴스: 최근 게시한 표지가 한 장씩 넘어가는 장면"><CardsTile /></Tile>
-      <Tile area="dday" tone="tBlue" i={5} label="입시 달력: D-30부터 D-day까지 넘어가고 원서 마감 도장"><DdayTile /></Tile>
+      <Tile area="count" tone="tSoft" i={2} href={post('De-af-VCWj8')} label="정시 비중 1위 숙명여대 49.7%, 수시 1,093명·정시 1,078명"><ShareTile /></Tile>
+      <Tile area="region" tone="tSky" i={3} href={post('DhIOQCYjcAV')} label="지역 티어: 충청권 종합대학 티어"><RegionTile /></Tile>
+      <CardsTile i={4} />
+      <Tile area="dday" tone="tBlue" i={5} href={post('DgoErNLDOiX')} label="입시 달력: 12월 편입 일정"><DdayTile /></Tile>
       <Tile area="phrase" tone="tSoft" i={6} label="Way Into University, 대학으로 가는 길"><PhraseTile /></Tile>
     </div>
     <div className={b.pauseRow}><MotionToggle /></div>
