@@ -45,7 +45,8 @@ export default function SmoothScroll() {
   useEffect(() => {
     const el = document.getElementById(location.hash.slice(1));
     if (!el) { lenis.current?.scrollTo(0, { immediate: true }); return; }
-    const go = () => lenis.current?.scrollTo(el, { immediate: true, offset: -68 });
+    // resize 먼저: Lenis는 페이지 높이를 기억해 두고 그 안에서만 움직인다. 느린 망에서는 다 펼쳐지기 전 높이가 남아 중간에 멈췄다
+    const go = () => { lenis.current?.resize(); lenis.current?.scrollTo(el, { immediate: true, offset: -68 }); };
     go();
     // 글꼴·그림이 늦게 들어오면 자리가 밀린다 → 다 불러온 뒤 한 번 더 맞춘다. 그사이 직접 움직였으면 그대로 둔다
     const off = new AbortController();
