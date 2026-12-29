@@ -106,7 +106,7 @@ function Intro() {
       <p className={h.kicker}>WIU Magazine</p>
       <SplitLines as="h1" className={h.title} text={'대학으로 가는 길을\n함께 정리해요'} />
       <Reveal delay={0.15}>
-        <p className={h.lead}>WIU(Way Into University)는 입시를 준비하는 사람들을 위한 매거진이에요. 흩어진 경쟁률과 <span className="nowrap">입결(합격생 성적)</span>을 모아, 비교할 수 있는 기준으로 정리해요. 글은 인스타그램에, 영상은 유튜브와 틱톡에 올려요.</p>
+        <p className={h.lead}>WIU(Way Into University)는 입시를 준비하는 사람들을 위한 매거진이에요. 흩어진 경쟁률과 <span className="nowrap">입결(합격생 성적)</span>을 모아, 비교할 수 있는 기준으로 정리해요. 카드뉴스는 인스타그램에서, 영상은 유튜브와 틱톡에서도 볼 수 있어요.</p>
       </Reveal>
       <Reveal delay={0.25}>
         <div className={h.more}><ButtonLink href="/about" arrow>브랜드 이야기 보기</ButtonLink></div>
