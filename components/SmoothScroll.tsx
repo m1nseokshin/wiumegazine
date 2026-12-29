@@ -9,6 +9,14 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 
+let current: Lenis | null = null;   // 헤더·꼬리 로고가 맨 위로 보낼 때 같은 Lenis를 쓴다(따로 스크롤하면 서로 당긴다)
+
+// 지금 보는 페이지의 맨 위로. '동작 줄이기'면 움직임 없이 바로 간다.
+export function toTop() {
+  if (current) current.scrollTo(0, { duration: 0.9 });
+  else window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
 export default function SmoothScroll() {
   const pathname = usePathname();
   const lenis = useRef<Lenis | null>(null);
@@ -25,15 +33,28 @@ export default function SmoothScroll() {
       anchors: { offset: -68 },                          // 헤더 높이만큼 띄워 앵커로 이동
       autoRaf: true
     });
-    lenis.current = l;
+    lenis.current = current = l;
     // 네이티브 부드러운 스크롤과 겹치면 서로 당긴다 → Lenis가 켜진 동안은 끈다
     document.documentElement.style.scrollBehavior = 'auto';
 
-    return () => { l.destroy(); lenis.current = null; document.documentElement.style.scrollBehavior = ''; };
+    return () => { l.destroy(); lenis.current = current = null; document.documentElement.style.scrollBehavior = ''; };
   }, []);
 
-  // 페이지를 옮기면 맨 위로(애니메이션 없이)
-  useEffect(() => { lenis.current?.scrollTo(0, { immediate: true }); }, [pathname]);
+  // 페이지를 옮기면 맨 위로(애니메이션 없이). 주소에 #contact처럼 갈 곳이 있으면 그 구역으로 간다
+  // (늘 맨 위로 보내면 브라우저의 앵커 이동과 겹쳐, About에서 문의를 눌렀을 때 맨 위에 멈추곤 했다)
+  useEffect(() => {
+    const el = document.getElementById(location.hash.slice(1));
+    if (!el) { lenis.current?.scrollTo(0, { immediate: true }); return; }
+    const go = () => lenis.current?.scrollTo(el, { immediate: true, offset: -68 });
+    go();
+    // 글꼴·그림이 늦게 들어오면 자리가 밀린다 → 다 불러온 뒤 한 번 더 맞춘다. 그사이 직접 움직였으면 그대로 둔다
+    const off = new AbortController();
+    const EVENTS = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    EVENTS.forEach(e => window.addEventListener(e, () => off.abort(), { passive: true, signal: off.signal }));
+    const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise<void>(r => window.addEventListener('load', () => r(), { once: true, signal: off.signal }));
+    Promise.all([loaded, document.fonts.ready]).then(() => requestAnimationFrame(() => { if (!off.signal.aborted) go(); off.abort(); }));
+    return () => off.abort();
+  }, [pathname]);
 
   return null;
 }

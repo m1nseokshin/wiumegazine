@@ -4,16 +4,29 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentProps } from 'react';
 import c from './chrome.module.css';
 import ChannelIcon from './ChannelIcon';
 import { LogoMark } from './brand';
+import { toTop } from './SmoothScroll';
 import { CHANNELS, CONTACT_EMAIL, asset } from './site';
 
 const MENU = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' }
 ] as const;
+
+// 페이지 링크. 이미 그 페이지에 있으면 맨 위로 올라간다(로고·메뉴·꼬리 로고 공통).
+function PageLink({ href, onClick, ...rest }: Omit<ComponentProps<typeof Link>, 'href'> & { href: string }) {
+  const here = (usePathname().replace(/\/$/, '') || '/') === href;
+  return <Link href={href} {...rest} onClick={e => {
+    onClick?.(e);
+    if (!here || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // 새 탭으로 여는 누르기는 그대로 둔다
+    e.preventDefault();
+    if (location.hash) history.replaceState(null, '', location.pathname);
+    toTop();
+  }} />;
+}
 
 function ThemeToggle() {
   const [dark, setDark] = useState(false);
@@ -87,9 +100,9 @@ export function Header() {
     <header className={`${c.header} ${scrolled ? c.scrolled : ''} ${open ? c.menuOpen : ''} ${hidden && !open ? c.mHidden : ''}`}>
       <div className={c.bar}>
         <div className={c.in}>
-          <Link href="/" className={c.logo} aria-label="WIU Magazine 홈"><LogoMark height={20} color="var(--accent)" title="WIU" /><span className={c.logoTxt}>WIU Magazine</span></Link>
+          <PageLink href="/" className={c.logo} aria-label="WIU Magazine 홈" onClick={() => setOpen(false)}><LogoMark height={20} color="var(--accent)" title="WIU" /><span className={c.logoTxt}>WIU Magazine</span></PageLink>
           <nav className={c.nav} aria-label="페이지">
-            {MENU.map(x => <Link key={x.href} href={x.href} aria-current={(pathname.replace(/\/$/, '') || '/') === x.href ? 'page' : undefined}>{x.label}</Link>)}
+            {MENU.map(x => <PageLink key={x.href} href={x.href} aria-current={(pathname.replace(/\/$/, '') || '/') === x.href ? 'page' : undefined}>{x.label}</PageLink>)}
           </nav>
           <div className={c.tools}>
             <a className={c.lang} href={asset('/#contact')}>문의</a>
@@ -117,11 +130,11 @@ export function Header() {
             <nav className={c.mNav} aria-label="페이지">
               {MENU.map((x, i) => (
                 <motion.div key={x.href} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 + i * 0.06, type: 'spring', stiffness: 380, damping: 30 }}>
-                  <Link href={x.href} onClick={() => setOpen(false)} aria-current={(pathname.replace(/\/$/, '') || '/') === x.href ? 'page' : undefined}>{x.label}</Link>
+                  <PageLink href={x.href} onClick={() => setOpen(false)} aria-current={(pathname.replace(/\/$/, '') || '/') === x.href ? 'page' : undefined}>{x.label}</PageLink>
                 </motion.div>
               ))}
               <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.17, type: 'spring', stiffness: 380, damping: 30 }}>
-                <a href={asset('/#contact')} onClick={() => setOpen(false)}>Contact</a>
+                <a href={asset('/#contact')} onClick={() => setOpen(false)}>문의</a>
               </motion.div>
             </nav>
             <motion.div className={c.mFoot} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }}>
@@ -141,7 +154,7 @@ export function Footer() {
   return (
     <footer className={`wrap ${c.footer}`}>
       <div className={c.footTop}>
-        <span className={c.footLogo}><LogoMark height={18} color="var(--accent)" title="WIU Magazine" /></span>
+        <PageLink href="/" className={c.footLogo} aria-label="WIU Magazine 홈"><LogoMark height={18} color="var(--accent)" title="WIU" /></PageLink>
         <div className={c.footCh}>
           {CHANNELS.map(ch => (
             <a key={ch.id} href={ch.href} target="_blank" rel="noreferrer" aria-label={ch.name} title={ch.name}><ChannelIcon id={ch.id} size={20} /></a>
