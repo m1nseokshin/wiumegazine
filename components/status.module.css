@@ -8,7 +8,6 @@
 .cup { position: absolute; width: clamp(56px, 7vw, 92px); right: 12%; top: 28%; color: var(--ink); opacity: .9; }
 @media (max-width: 767px) { .tri { left: 6%; top: 12%; } .cup { right: 6%; top: 16%; } }
 .copy { margin-top: clamp(36px, 5vw, 56px); display: flex; flex-direction: column; align-items: center; }
-.kicker { font-size: 14px; font-weight: 700; color: var(--accent); }
 .title { margin-top: 12px; font-size: clamp(30px, 4.4vw, 52px); letter-spacing: -0.04em; line-height: 1.15; font-weight: 700; }
 .lead { margin-top: 14px; max-width: 460px; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.7; color: var(--ink-2); }
 .actions { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }

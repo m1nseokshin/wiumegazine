@@ -106,7 +106,7 @@ function Intro() {
       <p className={h.kicker}>WIU Magazine</p>
       <SplitLines as="h1" className={h.title} text={'대학으로 가는 길을\n함께 정리해요'} />
       <Reveal delay={0.15}>
-        <p className={h.lead}>WIU(Way Into University)는 입시를 준비하는 사람들을 위한 매거진이에요. 흩어진 경쟁률과 입결을 모아, 비교할 수 있는 기준으로 정리해요.</p>
+        <p className={h.lead}>WIU(Way Into University)는 입시를 준비하는 사람들을 위한 매거진이에요. 흩어진 경쟁률과 입결(합격생 성적)을 모아, 비교할 수 있는 기준으로 정리해요.</p>
       </Reveal>
       <Reveal delay={0.25}>
         <div className={h.more}><ButtonLink href="/about" arrow>브랜드 이야기 보기</ButtonLink></div>
@@ -144,14 +144,14 @@ function Contact() {
     <section id="contact" className={h.contact}>
       <Reveal><Symbol size={72} tone="tile" /></Reveal>
       <SplitLines as="h2" className={h.h2} text={'제안과 제보는\n메일로 보내 주세요'} />
-      <Reveal delay={0.1}><p className={h.contactNote}>광고·제휴 제안, 다뤄 줬으면 하는 주제, 잘못된 정보 정정 요청 모두 받아요.</p></Reveal>
+      <Reveal delay={0.1}><p className={h.contactNote}>광고나 제휴, 보고 싶은 주제, 틀린 내용이 있으면 알려 주세요.</p></Reveal>
       <Reveal delay={0.15}><p className={`num ${h.email}`}>{CONTACT_EMAIL}</p></Reveal>
       <Reveal delay={0.2}>
         <div className={`${btnRow} ${h.actions}`}>
           <a className={btn('fill')} href={`mailto:${CONTACT_EMAIL}`}>메일 쓰기</a>
           <CopyButton text={CONTACT_EMAIL} label="주소 복사하기" done="복사했어요" onFail={setBlocked} />
         </div>
-        <p className={h.copyHelp} role="status">{blocked ? '이 브라우저에서는 복사가 막혀 있어요. 위 주소를 길게 누르면 복사할 수 있어요.' : ''}</p>
+        <p className={h.copyHelp} role="status">{blocked ? '이 브라우저에서는 복사가 막혀 있어요. 위 주소를 선택해서 복사할 수 있어요.' : ''}</p>
       </Reveal>
     </section>
   );

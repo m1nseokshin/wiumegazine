@@ -162,7 +162,7 @@ const CHIPS: { t: string; sx: number; sy: number; r: number; drop?: boolean }[] 
   { t: '출처 없는 대학 순위 글', sx: -0.46, sy: 0.7, r: -11, drop: true },
   { t: '수시 교과 등급', sx: 0.5, sy: 0.66, r: -6 },
   { t: '학과 개편 소식', sx: 0.02, sy: -0.86, r: 4 },
-  { t: '선배들의 이야기', sx: 0.04, sy: 0.88, r: -4 }
+  { t: '등록금과 취업률', sx: 0.04, sy: 0.88, r: -4 }
 ];
 
 function GatherChip({ c, p, w, h, chipW }: { c: (typeof CHIPS)[number]; p: MotionValue<number>; w: number; h: number; chipW: number }) {
@@ -225,7 +225,7 @@ function Why() {
   return (
     <section id="why" className={s.section}>
       <Head kicker="왜 WIU인가" title={'정보는 넘치는데\n기준은 없었어요'} />
-      <FillText text="경쟁률과 입결은 여기저기 흩어져 있고, 어떤 말을 믿어야 할지 헷갈려요. 주변에 물어볼 사람이 있느냐 없느냐에 따라 출발선도 달라져요. WIU는 대학이 직접 공개한 자료를 모아 같은 잣대로 다시 정리해요. 그 기준을 보고 고르는 건 각자의 몫이에요." />
+      <FillText text="검색할 때마다 말이 달라서 무엇을 믿어야 할지 헷갈려요. 주변에 물어볼 사람이 있느냐 없느냐에 따라 출발선도 달라져요. WIU는 대학이 직접 공개한 자료를 모아 같은 잣대로 다시 정리해요." />
       <Gather />
     </section>
   );
@@ -248,7 +248,7 @@ function Name() {
 /* ── 미션·비전·목표: 스크롤하면 카드가 겹쳐 쌓인다 ─────────── */
 const PILLARS: { en: string; ko: string; kind: Kind; title: string; text: string; list?: string[]; tone: 'blue' | 'ink' | 'soft' }[] = [
   { en: 'Mission', ko: '미션', kind: 'tri', tone: 'blue', title: '흩어진 입시 정보를\n누구나 비교할 수 있는 기준으로',
-    text: '대학이 공개한 모집요강, 경쟁률, 입결을 직접 모아 한 표에 나란히 놓아요. 검색창을 몇 번씩 열지 않아도 한눈에 비교할 수 있어요.' },
+    text: '대학이 공개한 모집요강, 경쟁률, 입결(합격생 성적)을 직접 모아 한 표에 나란히 놓아요. 검색창을 몇 번씩 열지 않아도 한눈에 비교할 수 있어요.' },
   { en: 'Vision', ko: '비전', kind: 'dot', tone: 'ink', title: '어디에 살든\n같은 정보로 시작하는 입시',
     text: '학원가 옆에 살지 않아도, 물어볼 선배가 없어도 괜찮아요. 휴대폰 하나로 누구나 같은 출발선에 서는 입시를 만들고 싶어요.' },
   { en: 'Goal', ko: '목표', kind: 'cup', tone: 'soft', title: '모든 대학과 학과를\n한 장의 지도 위에',
@@ -294,7 +294,7 @@ function Pillars() {
 /* ── 지키는 것 ─────────────────────────────────── */
 function Values() {
   const values: { k: string; kind: Kind; p: string }[] = [
-    { k: '정확하게', kind: 'tri', p: '확인한 것만 써요. 숫자는 대학이 공개한 자료에서 가져오고, 확실하지 않은 이야기는 싣지 않아요.' },
+    { k: '정확하게', kind: 'tri', p: '확인한 것만 써요. 숫자는 대학이 공개한 자료에서 가져오고, 에디터의 판단이 들어가면 따로 밝혀요.' },
     { k: '다정하게', kind: 'dot', p: '‘지금 안 하면 늦는다’ 같은 말로 겁주지 않아요. 낯선 입시 용어는 처음 보는 사람도 알 수 있게 풀어서 써요.' },
     { k: '대담하게', kind: 'cup', p: '다들 궁금해하면서도 대놓고 말하지 않던 주제를 다뤄요. 티어, 라이벌처럼 민감한 이야기도 피하지 않아요.' }
   ];
@@ -359,7 +359,7 @@ function People() {
       <div className={s.wrap}>
         <div className={s.shots}>
           <Shot src={asset('/media/people/study.jpg')} alt="스터디카페에서 함께 공부하다 웃음이 터진 수험생 두 명" title="막막할 때 꺼내 보는 기준"
-            text="정답을 정해 주지는 않아요. 비교할 수 있는 숫자와 먼저 겪은 사람들의 이야기를 나란히 놓아 둘 뿐이에요. 막막할 때 언제든 펼쳐 볼 수 있게요." shift={40} />
+            text="정답을 정해 주지는 않아요. 비교할 수 있는 숫자를 나란히 놓아 두고, 고르는 건 직접 할 수 있게 해요. 막막할 때 언제든 펼쳐 보세요." shift={40} />
           <Shot src={asset('/media/people/phone.jpg')} alt="휴대폰 화면을 함께 보며 주먹을 쥐고 환하게 웃는 학생 두 명" title="그리고 마침내, 합격하는 날"
             text="긴 준비 끝에 원하는 대학에 닿는 날. 그날 짓게 될 후련한 표정을 떠올리며 하나씩 만들어요." shift={-40} />
         </div>
@@ -370,11 +370,11 @@ function People() {
 
 /* ── 만드는 것: 세로 스크롤을 가로로 흐르게 ─────────── */
 const SERIES: { tag: string; name: string; q: string; text: string; kind: Kind; tone: 'blue' | 'ink' | 'soft' | 'sky' }[] = [
-  { tag: '카드뉴스', name: '학과 티어', q: '같은 학과,\n우리 학교는 어디쯤일까', text: '입결과 인지도를 함께 놓고 학과마다 높은 순으로 나눠 봐요. 댓글로 받은 의견도 반영해요.', kind: 'tri', tone: 'blue' },
-  { tag: '카드뉴스', name: '지역 티어', q: '서울만\n대학이 아니니까', text: '권역마다 대학 지도를 따로 그려요. 거점국립대부터 지역 강소대까지요.', kind: 'cup', tone: 'soft' },
-  { tag: '카드뉴스', name: '라이벌', q: '맞수끼리 붙여 보면\n보이는 것', text: '비슷한 듯 다른 두 학교를 입결, 캠퍼스, 분위기로 나란히 비교해요.', kind: 'dot', tone: 'ink' },
+  { tag: '카드뉴스', name: '학과 티어', q: '같은 학과,\n우리 학교는 어디쯤일까', text: '대학 입결과 보편적인 인식을 참고해 학과마다 티어를 나눠 봐요. 댓글로 받은 의견도 반영해요.', kind: 'tri', tone: 'blue' },
+  { tag: '카드뉴스', name: '지역 티어', q: '서울만\n대학이 아니니까', text: '권역마다 종합대학끼리 비교해요. 과학기술원과 교대는 따로 모아 봐요.', kind: 'cup', tone: 'soft' },
+  { tag: '카드뉴스', name: '라이벌', q: '맞수끼리 붙여 보면\n보이는 것', text: '비슷한 듯 다른 두 학교를 입결, 등록금, 취업률로 나란히 비교해요.', kind: 'dot', tone: 'ink' },
   { tag: '카드뉴스', name: '입시 달력', q: '언제 무엇을\n챙겨야 할까', text: '원서, 서류, 시험 당일까지 지금 할 일만 골라 알려 드려요.', kind: 'stem', tone: 'sky' },
-  { tag: '영상', name: '학교 역사', q: '그 대학은\n어떻게 시작됐을까', text: '짧은 영상으로 보는 대학의 탄생과 성장 이야기예요.', kind: 'tri', tone: 'blue' }
+  { tag: '영상', name: '학교 역사', q: '그 대학은\n어떻게 시작됐을까', text: '대학이 태어나고 자라 온 이야기를 유튜브와 틱톡에서 짧은 영상으로 들려드려요.', kind: 'tri', tone: 'blue' }
 ];
 
 function Series() {
@@ -419,7 +419,7 @@ function Series() {
             ))}
             <a className={`${s.sCard} ${s.sMore}`} href="https://www.instagram.com/wiumagazine/" target="_blank" rel="noreferrer">
               <span className={s.sMoreIcon}><ChannelIcon id="instagram" size={34} /></span>
-              <h3><span>전체 시리즈는</span><span>인스타그램에서</span></h3>
+              <h3><span>카드뉴스는</span><span>인스타그램에서</span></h3>
               <span className={s.sMoreGo}>@wiumagazine <Arrow out size={18} className={s.goOut} /></span>
             </a>
           </motion.div>

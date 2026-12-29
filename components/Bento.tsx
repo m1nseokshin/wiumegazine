@@ -78,7 +78,7 @@ function TierTile() {
           </motion.div>
         )}
       </AnimatePresence>
-      <p className={b.foot}>인스타그램 12월 6일 게시 · 입결과 인지도 기준</p>
+      <p className={b.foot}>인스타그램 12월 6일 게시 · 보편적인 대학 인식 기준</p>
     </div>
   );
 }
@@ -213,7 +213,7 @@ function ShareTile() {
             transition={step === 2 ? { type: 'spring', stiffness: 460, damping: 18, delay: k * 0.18 } : { duration: 0.2 }}>{t}</motion.span>
         ))}
       </div>
-      <p className={b.footInk}>인스타그램 10월 27일 게시 · 대학알리미 2026학년도</p>
+      <p className={b.footInk}>모집 1천 명 이상 대학(본교) 기준 · 대학알리미 2026학년도</p>
     </div>
   );
 }

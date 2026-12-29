@@ -58,8 +58,7 @@ export default function NotFound() {
       </motion.div>
 
       <motion.div className={n.copy} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}>
-        <p className={n.kicker}>404 · 페이지를 찾을 수 없어요</p>
-        <h1 className={n.title}>길을 잘못 든 것 같아요</h1>
+        <h1 className={n.title}>페이지를 찾을 수 없어요</h1>
         <p className={n.lead}>주소가 바뀌었거나 없는 페이지예요.</p>
         <div className={n.actions}>
           <ButtonLink href="/">홈으로 가기</ButtonLink>
