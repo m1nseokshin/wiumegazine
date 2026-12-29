@@ -138,9 +138,9 @@
 /* ④ 입시 달력 */
 .dday { position: absolute; inset: 0; padding: 22px 24px; }
 .ddayNum { position: absolute; left: 24px; right: 24px; top: 50%; translate: 0 -50%; height: 1.1em; font-size: clamp(54px, 5.4vw, 72px); overflow: hidden; }
-.ddayNum b { position: absolute; left: 0; top: 0; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
+.ddayNum b { position: absolute; left: 0; top: 0; white-space: nowrap; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
 .stamp {
-  position: absolute; right: 18px; bottom: 44px; padding: 8px 12px; border: 3px solid #fff; border-radius: 10px;
+  position: absolute; right: 18px; bottom: 54px; padding: 8px 12px; border: 3px solid #fff; border-radius: 10px;
   font-size: 17px; font-weight: 800; letter-spacing: 0.02em; color: #fff;
 }
 .ddayNote { position: absolute; left: 24px; bottom: 20px; font-size: 13px; font-weight: 700; color: #fff; }
@@ -150,7 +150,7 @@
 .phraseTxt { margin-top: auto; min-height: 2.3em; display: flex; align-items: flex-end; flex-wrap: wrap; font-size: clamp(30px, 3vw, 40px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; color: var(--ink); }
 .phraseKo { color: var(--brand); }
 .caret { display: inline-block; width: 3px; height: 1em; margin: 0 0 .08em 4px; background: var(--brand); animation: caret 1s steps(1) infinite; }
-.caretOff { animation: none; }
+.caretOff { display: none; }
 @keyframes caret { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
 @media (max-width: 639px) {
@@ -162,7 +162,7 @@
   .cards .dots { left: 50%; translate: -50% 0; bottom: 18px; }
   .logoCap { left: 16px; bottom: 14px; font-size: 13px; }
   .dday { padding: 16px; }
-  .ddayNum { left: 16px; right: 16px; top: 46%; font-size: 48px; }
-  .stamp { right: 12px; bottom: 40px; padding: 6px 9px; font-size: 14px; border-width: 2.5px; }
-  .ddayNote { left: 16px; bottom: 16px; font-size: 12px; }
+  .ddayNum { left: 16px; right: 16px; top: 46%; font-size: clamp(32px, 10.5vw, 44px); }
+  .stamp { right: 12px; bottom: 62px; padding: 6px 9px; font-size: 14px; border-width: 2.5px; }
+  .ddayNote { left: 16px; right: 16px; bottom: 16px; font-size: 12px; line-height: 1.45; text-wrap: balance; }
 }

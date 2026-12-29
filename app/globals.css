@@ -109,3 +109,6 @@ p, figcaption { text-wrap: pretty; } /* 마지막 줄에 한 낱말만 남지 �
 .skel-card { height: 280px; border-radius: var(--radius-lg); }
 @media (max-width: 1023px) { .skel-cards { grid-template-columns: 1fr; } .skel-card { height: 160px; } }
 @media (prefers-reduced-motion: reduce) { .skel::before { animation: none; } .media-fade { transition: none; } }
+
+/* 낱말과 괄호 풀이가 두 줄로 갈라지지 않게 */
+.nowrap { white-space: nowrap; }

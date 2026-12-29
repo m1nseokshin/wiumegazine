@@ -106,7 +106,7 @@ function Intro() {
       <p className={h.kicker}>WIU Magazine</p>
       <SplitLines as="h1" className={h.title} text={'대학으로 가는 길을\n함께 정리해요'} />
       <Reveal delay={0.15}>
-        <p className={h.lead}>WIU(Way Into University)는 입시를 준비하는 사람들을 위한 매거진이에요. 흩어진 경쟁률과 입결(합격생 성적)을 모아, 비교할 수 있는 기준으로 정리해요.</p>
+        <p className={h.lead}>WIU(Way Into University)는 입시를 준비하는 사람들을 위한 매거진이에요. 흩어진 경쟁률과 <span className="nowrap">입결(합격생 성적)</span>을 모아, 비교할 수 있는 기준으로 정리해요. 글은 인스타그램에, 영상은 유튜브와 틱톡에 올려요.</p>
       </Reveal>
       <Reveal delay={0.25}>
         <div className={h.more}><ButtonLink href="/about" arrow>브랜드 이야기 보기</ButtonLink></div>
@@ -145,7 +145,7 @@ function Contact() {
       <Reveal><Symbol size={72} tone="tile" /></Reveal>
       <SplitLines as="h2" className={h.h2} text={'제안과 제보는\n메일로 보내 주세요'} />
       <Reveal delay={0.1}><p className={h.contactNote}>광고나 제휴, 보고 싶은 주제, 틀린 내용이 있으면 알려 주세요.</p></Reveal>
-      <Reveal delay={0.15}><p className={`num ${h.email}`}>{CONTACT_EMAIL}</p></Reveal>
+      <Reveal delay={0.15}><a className={`num ${h.email}`} href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></Reveal>
       <Reveal delay={0.2}>
         <div className={`${btnRow} ${h.actions}`}>
           <a className={btn('fill')} href={`mailto:${CONTACT_EMAIL}`}>메일 쓰기</a>

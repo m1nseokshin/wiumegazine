@@ -1,15 +1,15 @@
 'use client';
 // 홈 벤토(2026-12-07 시안): 인트로 영상 아래, 우리 콘텐츠에서 나온 장면들이 타일마다 짧게 반복된다.
 //   ① 티어 ⑥ 로고 ② 정시 비중 ③ 지역 길 ⑤ 카드뉴스 ④ 입시 달력 ⑦ 문구. 숫자·표지는 실제 게시한 것만 쓴다.
-//   화면에 보일 때만 반복하고, '동작 줄이기'면 각 타일의 마지막 장면을 멈춘 채 보여 준다.
-import { AnimatePresence, animate, motion, useAnimationFrame, useInView, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from 'motion/react';
+//   화면에 보일 때만 반복하고, '동작 줄이기'나 멈춤 버튼이면 내용이 다 보이는 장면(rest)에 세워 둔다(반쯤 빈 칸·지나간 날짜로 굳지 않게).
+import { AnimatePresence, animate, motion, useAnimationFrame, useInView, useMotionValue, useTransform, type MotionValue } from 'motion/react';
 import { useReducedMotion } from './reducedMotion';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Piece, type Kind } from './brand';
 import MotionToggle, { usePaused } from './MotionToggle';
 import b from './bento.module.css';
 
-/* 단계별 머무는 시간(ms)대로 0,1,2…를 돌린다. 안 보이면 멈추고, 동작 줄이기면 rest 단계에 고정. */
+/* 단계별 머무는 시간(ms)대로 0,1,2…를 돌린다. 안 보이면 멈추고, 동작 줄이기·멈춤이면 rest 단계에 고정. */
 function useStepLoop(durations: number[], active: boolean, rest: number) {
   const reduce = useReducedMotion();
   const paused = usePaused();
@@ -20,7 +20,7 @@ function useStepLoop(durations: number[], active: boolean, rest: number) {
     return () => clearTimeout(t);
   }, [step, active, reduce, paused, durations]);
   useEffect(() => { if (!active && !reduce && !paused) setStep(0); }, [active, reduce, paused]);
-  return reduce ? rest : step;
+  return reduce || paused ? rest : step;
 }
 
 function Tile({ area, tone, i, label, children }: { area: string; tone: string; i: number; label: string; children: ReactNode }) {
@@ -40,7 +40,7 @@ const TIER_ROWS: { t: string; schools: string[]; more?: number }[] = [
   { t: 'B+', schools: ['수원대', '동국대 WISE', '우송대'] },
   { t: 'B', schools: ['경성대', '백석대', '남서울대'], more: 3 }
 ];
-const TIER_STEPS = [700, 850, 850, 850, 1500, 2600, 500]; // 빈 칸 → B → B+ → A → S → 댓글 → 사라짐
+const TIER_STEPS = [500, 600, 600, 600, 1500, 7000, 400]; // 빈 칸 → B → B+ → A → S → 댓글 → 사라짐
 
 function TierTile() {
   const ref = useRef<HTMLDivElement>(null);
@@ -78,7 +78,7 @@ function TierTile() {
           </motion.div>
         )}
       </AnimatePresence>
-      <p className={b.foot}>인스타그램 12월 6일 게시 · 보편적인 대학 인식 기준</p>
+      <p className={b.foot}>인스타그램 12월 6일 게시 · 보편적인 대학 인식을 참고한 에디터 판단</p>
     </div>
   );
 }
@@ -182,27 +182,26 @@ function RegionTile() {
   );
 }
 
-/* ── ② 정시 비중: 막대가 49.7%까지 차오르고, 수시·정시 인원 스티커가 붙는다 (10월 27일 게시) ── */
-const SHARE_STEPS = [500, 2200, 2600, 500];
+/* ── ② 정시 비중: 막대가 49.7%까지 차오르고, 수시·정시 인원 스티커가 붙는다 (10월 27일 게시) ──
+   숫자는 움직이지 않는다. 0부터 세어 올리면 '1위 11.0%'처럼 틀린 숫자가 보이는 순간이 생긴다(2026-12-29 사용자 시험) */
+const SHARE_STEPS = [400, 1600, 7000, 400];
 
 function ShareTile() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.3 });
   const step = useStepLoop(SHARE_STEPS, inView, 2);
   const val = useMotionValue(0);
-  const [txt, setTxt] = useState('49.7');
   useEffect(() => {
     const to = step === 1 || step === 2 ? 49.7 : 0;
     const c = animate(val, to, { duration: step === 1 ? 1.4 : 0.4, ease: [0.22, 1, 0.36, 1] });
     return () => c.stop();
   }, [step, val]);
-  useMotionValueEvent(val, 'change', v => setTxt(v.toFixed(1)));
   const fill = useTransform(val, v => `${v}%`);
   return (
     <div ref={ref} className={b.share}>
       <span className={`${b.tag} ${b.tagBrand}`}>정시 비중</span>
       <div className={b.shareMain}>
-        <p className={b.shareNum}><b className="num">{txt}</b><span>%</span></p>
+        <p className={b.shareNum}><b className="num">49.7</b><span>%</span></p>
         <p className={b.shareWho}>숙명여대 · 정시 비중 1위</p>
         <div className={b.gauge} aria-hidden><motion.i style={{ width: fill }} /><em style={{ left: '50%' }} /></div>
       </div>
@@ -260,7 +259,7 @@ const DDAYS = ['D-30', 'D-14', 'D-7', 'D-1', 'D-day'];
 function DdayTile() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.3 });
-  const step = useStepLoop([900, 800, 800, 900, 2600], inView, 4);
+  const step = useStepLoop([900, 800, 800, 900, 2600], inView, 0);
   return (
     <div ref={ref} className={b.dday}>
       <span className={b.tag}>입시 달력</span>
@@ -271,7 +270,7 @@ function DdayTile() {
       </div>
       <motion.span className={b.stamp} initial={false} animate={step === 4 ? { opacity: 1, scale: 1, rotate: -12 } : { opacity: 0, scale: 1.8, rotate: -4 }}
         transition={step === 4 ? { type: 'spring', stiffness: 520, damping: 16, delay: 0.25 } : { duration: 0.2 }} aria-hidden>원서 마감</motion.span>
-      <p className={b.ddayNote}>원서부터 시험 당일까지</p>
+      <p className={b.ddayNote}>원서 마감까지 남은 날 (예시)</p>
     </div>
   );
 }
@@ -295,7 +294,7 @@ function PhraseTile() {
     else t = setTimeout(() => setState(s => ({ i: (s.i + 1) % PHRASES.length, n: 0, del: false })), 320);
     return () => clearTimeout(t);
   }, [state, inView, reduce]);
-  const text = [...PHRASES[state.i]].slice(0, state.n).join('');
+  const text = [...PHRASES[state.i]].slice(0, reduce ? undefined : state.n).join('');
   return (
     <div ref={ref} className={b.phrase}>
       <span className={`${b.tag} ${b.tagBrand}`}>WIU</span>
